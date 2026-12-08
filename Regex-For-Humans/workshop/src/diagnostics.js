@@ -1,4 +1,4 @@
-/** @typedef {import('./ast.js?v=281ca15f879c').Location & {endColumn?: number}} Location */
+/** @typedef {import('./ast.js?v=00349e515a84').Location & {endColumn?: number}} Location */
 
 export class CompileError extends Error {
   /** @param {string} code @param {string} message @param {Location} location @param {string=} hint */

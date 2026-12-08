@@ -20,11 +20,16 @@ Read coverage compares native matches, captures and cursor behavior on fixed inp
 
 ## Next
 
-1. Publish the verified npm archive and run the direct reader command from a clean directory.
-2. Run first-use sessions when participants are available, then follow the [launch checklist](https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/launch/README.md).
+1. Publish the rebuilt homepage and workshop copy-format update after the complete gate passes.
+2. Publish the verified npm archive and run the direct reader command from a clean directory.
+3. Run first-use sessions when participants are available, then follow the [launch checklist](https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/launch/README.md).
 
 ## Done
 
+- `03bd6af` made the homepage reader hand off verified example verdicts to the workshop. Othmane asked for another visual direction after reviewing the invoice layout.
+- `f2cffbb` keeps the RegExp constructor or Python string format when copying a supported workshop edit. The copy format survives local draft recovery. Focused Chromium, Firefox, WebKit and homepage tests passed. Python edits that need an export review show a message beside the disabled copy button.
+- `a355948` and `c6ebb3e` show the previous and current regex after a rule or flag edit. The comparison resumes from the last valid pattern after a rule error. Pages published the verified build at `3373403`. [Release record](DISTRIBUTION.md)
+- `93aa774` verified the examples and command selectors in the newcomer [issue drafts](https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/launch/issues.md).
 - `b0eb7b3` explains the contents of small groups in the shared short reading. Pages published the verified build at `c744c04`. `0fafa64` points the launch commands to the refreshed npm archive and VSIX. [Release record](DISTRIBUTION.md)
 - `527569d` marks examples that start or stop matching after an edit. `7b8e7f6` fixed a transient Copy regex contrast issue and passed the full gate before Pages published both at `2e8c716`. [Release record](DISTRIBUTION.md)
 - `ee9f979` adds timed reading and tested writing prompts to the [first-use protocol](USABILITY-STUDY.md). The prompts were rehearsed against the live tool. Participant timings remain unmeasured.
@@ -71,7 +76,13 @@ Read coverage compares native matches, captures and cursor behavior on fixed inp
 
 ### Design audit
 
-The original page put a status pill, three adjacent actions and six example chips before the reader. On a phone the workshop put a recipe panel, interface settings and two headings before the paste field. The first screen now leads with the work. A colored underline ties each regex fragment to its English reading and the characters it takes from a sample. The site keeps a neutral dark and light palette around those colors.
+The homepage uses oversized editorial lettering and a charcoal surface for the pattern. On a phone, the paste field, test string and decimal-point action lead into the fragment list.
+
+- Developers can read a JavaScript pattern and try it against their own text.
+- The demo opens on a surprising match. The decimal-point action gives the reader a way to test a specific correction.
+- A wide reading surface puts the pattern and test side by side, with the same sequence stacked on phones.
+- The price example shows a wildcard consuming `x` in `12x34`, then the literal dot rejecting that input and accepting `12.34`.
+- Underlines link the raw source, the English reading and the characters each fragment takes from the example.
 
 ## Needs Othmane
 

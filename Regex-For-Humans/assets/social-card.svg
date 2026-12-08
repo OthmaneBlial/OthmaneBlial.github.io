@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-<title id="title">Regex For Humans reads a hex color regex</title>
-<desc id="desc">Under each fragment of ^#[0-9A-Fa-f]{6}$ is its English meaning and the part of #12aBcF it matches.</desc>
+<title id="title">One dot changes what a price regex matches</title>
+<desc id="desc">The wildcard price pattern matches 12x34. Escaping the dot makes it require a decimal point. The edited regex rejects 12x34 and still matches 12.34.</desc>
 <style>
 .paper{fill:#fff}.edge{fill:none;stroke:#e3e5ee;stroke-width:2}.ink{fill:#0c0e16}.ink2{fill:#444b5f}.ink3{fill:#5f667a}
 .blue{fill:#5a43ef}.wash{fill:#eeebfe}.brace{fill:none;stroke:#5a43ef;stroke-width:1.6}.span{fill:none;stroke:#5f667a;stroke-width:1}
@@ -20,25 +20,15 @@
 </style>
 
 <rect class="paper" width="1200" height="630"/>
-<text x="64" y="138" font-size="64" font-weight="650" class="ink" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">Paste a regex. Read it in English.</text>
-<line x1="64" x2="1136" y1="162" y2="162" class="span"/>
-<g transform="translate(64.0 222) scale(0.940)">
-<text x="32.9" y="92.0" font-size="92.0" textLength="55.2" lengthAdjust="spacingAndGlyphs" class="t-ca" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">^</text>
-<path class="brace ca" fill="none" d="M32.9 113.60000000000001 V119.60000000000001 H88.1 V113.60000000000001"/>
-<text x="60.5" y="185.9" font-size="30.42" text-anchor="middle" class="meaning ink2 sc" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">START</text>
-<text x="161.2" y="92.0" font-size="92.0" textLength="55.2" lengthAdjust="spacingAndGlyphs" class="t-c1" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">#</text>
-<path class="brace c1" fill="none" d="M161.2 113.60000000000001 V119.60000000000001 H216.4 V113.60000000000001"/>
-<text x="188.8" y="185.9" font-size="39" text-anchor="middle" class="meaning ink" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">&quot;#&quot;</text>
-<rect class="w-c1" x="159.2" y="237.6" width="59.3" height="60.5" rx="3"/>
-<text x="188.8" y="280.5" font-size="39" text-anchor="middle" class="t-c1" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">#</text>
-<text x="256.7" y="92.0" font-size="92.0" textLength="772.8" lengthAdjust="spacingAndGlyphs" class="t-c2" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">[0-9A-Fa-f]{6}</text>
-<path class="brace c2" fill="none" d="M256.7 113.60000000000001 V119.60000000000001 H1029.5 V113.60000000000001"/>
-<text x="643.1" y="185.9" font-size="39" text-anchor="middle" class="meaning ink" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">6 hex digits</text>
-<rect class="w-c2" x="553.0" y="237.6" width="180.2" height="60.5" rx="3"/>
-<text x="643.1" y="280.5" font-size="39" text-anchor="middle" class="t-c2" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">12aBcF</text>
-<text x="1076.8" y="92.0" font-size="92.0" textLength="55.2" lengthAdjust="spacingAndGlyphs" class="t-ca" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">$</text>
-<path class="brace ca" fill="none" d="M1076.8 113.60000000000001 V119.60000000000001 H1132.0 V113.60000000000001"/>
-<text x="1104.4" y="185.9" font-size="30.42" text-anchor="middle" class="meaning ink2 sc" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">END</text>
-</g>
-<text x="1136" y="594" font-size="21" text-anchor="end" class="ink2" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">Regex For Humans</text>
+<rect class="edge" x="1" y="1" width="1198" height="628"/>
+<text x="60" y="132" font-size="86" class="ink" font-style="italic" font-family="Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif">Read between the slashes.</text>
+<line class="span" x1="60" x2="1140" y1="204" y2="204"/>
+<line class="span" x1="600" x2="600" y1="218" y2="580.56"/>
+<text x="60" y="279.8" font-size="34" class="ink2" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">Wildcard dot</text>
+<text x="60" y="399.28" font-size="51" class="ink" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">/^\d+<tspan class="t-c2 proof-dot">.</tspan>\d{2}$/u</text>
+<text x="60" y="535.24" font-size="37" class="ink" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">12x34 <tspan class="t-c3" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">Matches</tspan></text>
+<text x="633" y="279.8" font-size="34" class="ink2" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">Literal dot</text>
+<text x="633" y="399.28" font-size="51" class="ink" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">/^\d+<tspan class="t-c2 proof-dot">\.</tspan>\d{2}$/u</text>
+<text x="633" y="535.24" font-size="37" class="ink" font-family="'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace">12x34 <tspan class="t-c4" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">No match</tspan></text>
+<text x="1140" y="592" font-size="24" text-anchor="end" class="ink2" font-family="'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif">Regex For Humans</text>
 </svg>

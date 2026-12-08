@@ -7,19 +7,20 @@ import {
   exportRegex,
   regexToRules,
   toSVG,
-} from "../index.js?v=281ca15f879c";
-import { escapeControls, quoteText } from "../src/display.js?v=281ca15f879c";
-import { LIMITS, splitLines } from "../src/parser.js?v=281ca15f879c";
+} from "../index.js?v=00349e515a84";
+import { escapeControls, quoteText } from "../src/display.js?v=00349e515a84";
+import { LIMITS, splitLines } from "../src/parser.js?v=00349e515a84";
 import {
   PYTHON_IMPORT_NOTE,
   parseRegexClipboard,
   REGEX_LITERAL_INPUT_LIMIT,
-} from "../src/regex-literal.js?v=281ca15f879c";
-import { parseExpectation, readExpectation } from "./expectations.js?v=281ca15f879c";
-import { explanationNotes } from "./explanation-notes.js?v=281ca15f879c";
-import { readExportTarget, saveExportTarget } from "./export-preference.js?v=281ca15f879c";
-import { initializeExtraction } from "./extraction.js?v=281ca15f879c";
-import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=281ca15f879c";
+} from "../src/regex-literal.js?v=00349e515a84";
+import { copyPatternInForm } from "./copy-pattern.js?v=00349e515a84";
+import { parseExpectation, readExpectation } from "./expectations.js?v=00349e515a84";
+import { explanationNotes } from "./explanation-notes.js?v=00349e515a84";
+import { readExportTarget, saveExportTarget } from "./export-preference.js?v=00349e515a84";
+import { initializeExtraction } from "./extraction.js?v=00349e515a84";
+import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=00349e515a84";
 import {
   createFixtureLink,
   draftStorageKey,
@@ -29,24 +30,24 @@ import {
   parseFixture,
   readFixtureLink,
   readReadingLink,
-} from "./fixtures.js?v=281ca15f879c";
-import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=281ca15f879c";
-import { insertRule } from "./insert-rule.js?v=281ca15f879c";
-import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=281ca15f879c";
-import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=281ca15f879c";
-import { repairMatch, wholeInputAnchorExample, wholeInputRules } from "./match-diagnosis.js?v=281ca15f879c";
-import { initializePatternReport } from "./pattern-report.js?v=281ca15f879c";
-import { initializeReplaceTool } from "./replace-tool.js?v=281ca15f879c";
-import { reviewExamples } from "./review-examples.js?v=281ca15f879c";
-import { colorKeys } from "./rosetta.js?v=281ca15f879c";
-import { ruleCompletions } from "./rule-completions.js?v=281ca15f879c";
-import { initializeSyntaxEditor } from "./syntax.js?v=281ca15f879c";
-import { TestRunError, TestRunner } from "./test-runner.js?v=281ca15f879c";
-import { textChanges } from "./text-change.js?v=281ca15f879c";
-import { inferEntry } from "./workspace-entry.js?v=281ca15f879c";
+} from "./fixtures.js?v=00349e515a84";
+import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=00349e515a84";
+import { insertRule } from "./insert-rule.js?v=00349e515a84";
+import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=00349e515a84";
+import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=00349e515a84";
+import { repairMatch, wholeInputAnchorExample, wholeInputRules } from "./match-diagnosis.js?v=00349e515a84";
+import { initializePatternReport } from "./pattern-report.js?v=00349e515a84";
+import { initializeReplaceTool } from "./replace-tool.js?v=00349e515a84";
+import { reviewExamples } from "./review-examples.js?v=00349e515a84";
+import { colorKeys } from "./rosetta.js?v=00349e515a84";
+import { ruleCompletions } from "./rule-completions.js?v=00349e515a84";
+import { initializeSyntaxEditor } from "./syntax.js?v=00349e515a84";
+import { TestRunError, TestRunner } from "./test-runner.js?v=00349e515a84";
+import { textChanges } from "./text-change.js?v=00349e515a84";
+import { inferEntry } from "./workspace-entry.js?v=00349e515a84";
 
 /** @typedef {import("./worker-protocol.d.ts").TestCase} TestCase */
-/** @typedef {import('./library.js?v=281ca15f879c').ProductScenario} ProductScenario */
+/** @typedef {import('./library.js?v=00349e515a84').ProductScenario} ProductScenario */
 /** @typedef {"success" | "neutral" | "error"} CompileState */
 /** @typedef {{line: number, column: number, sourceStart: number, sourceEnd: number}} RuleFocus */
 
@@ -109,6 +110,8 @@ const ui = {
   compileState: requiredElement("compile-state", HTMLSpanElement),
   flagsSummary: requiredElement("flags-summary", HTMLSpanElement),
   copy: requiredElement("copy-button", HTMLButtonElement),
+  copyHint: requiredElement("copy-pattern-hint", HTMLParagraphElement),
+  copyFallback: requiredElement("copy-pattern-manual", HTMLTextAreaElement),
   exportPanel: requiredElement("language-export", HTMLDetailsElement),
   exportTarget: requiredElement("export-target", HTMLSelectElement),
   exportStatus: requiredElement("export-status", HTMLParagraphElement),
@@ -247,8 +250,12 @@ let hasEdits =
   ui.matchMode.value !== "full";
 let copyFeedbackTimer = 0;
 let copySequence = 0;
+/** @type {import('./fixtures.js?v=00349e515a84').WorkshopDraft['clipboardForm']} */
+let clipboardForm;
+/** @type {string|undefined} */
+let copyText;
 const testRunner = new TestRunner(
-  () => new Worker(new URL("./match-worker.js?v=281ca15f879c", import.meta.url), { type: "module" }),
+  () => new Worker(new URL("./match-worker.js?v=00349e515a84", import.meta.url), { type: "module" }),
 );
 const diagnosisRunner = new TestRunner(testRunner.factory);
 const reviewRunner = new TestRunner(testRunner.factory);
@@ -268,7 +275,7 @@ const resetReplacement = initializeReplaceTool(
  * @template {keyof HTMLElementTagNameMap} K
  * @param {K} tag
  * @param {string} [className=""]
- * @param {string | import('./i18n.js?v=281ca15f879c').Message} [text]
+ * @param {string | import('./i18n.js?v=00349e515a84').Message} [text]
  * @returns {HTMLElementTagNameMap[K]}
  */
 function make(tag, className = "", text) {
@@ -327,7 +334,7 @@ function setCompileState(label, state) {
   ui.compileState.dataset.state = state;
 }
 
-/** @param {string | import('./i18n.js?v=281ca15f879c').Message} text @param {boolean} [invalidRules=false] */
+/** @param {string | import('./i18n.js?v=00349e515a84').Message} text @param {boolean} [invalidRules=false] */
 function setDiagnostic(text, invalidRules = false) {
   ui.diagnostic.hidden = !text;
   setText(ui.diagnostic, text || "");
@@ -1016,7 +1023,7 @@ function renderGroupEditor() {
   }
 }
 
-/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=281ca15f879c').Message} text */
+/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=00349e515a84').Message} text */
 function setTestResult(row, text) {
   const result = row.querySelector(".test-result");
   if (result) setText(result, text);
@@ -1182,7 +1189,7 @@ function renderCaptureExplorer(row, result, captures, input) {
   explorer.hidden = false;
 }
 
-/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=281ca15f879c').Message} [label] */
+/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=00349e515a84').Message} [label] */
 function renderMatchPreview(row, input, range, label) {
   const preview = row.querySelector(".match-preview");
   if (!(preview instanceof HTMLSpanElement)) return;
@@ -1952,7 +1959,7 @@ function applyExpectationDraft(sample, text) {
   }
 }
 
-/** @param {import('./fixtures.js?v=281ca15f879c').TestFixture|import('./fixtures.js?v=281ca15f879c').WorkshopDraft} fixture */
+/** @param {import('./fixtures.js?v=00349e515a84').TestFixture|import('./fixtures.js?v=00349e515a84').WorkshopDraft} fixture */
 function applyFixture(fixture) {
   hasEdits = true;
   replaceRules(fixture.rules);
@@ -1979,7 +1986,10 @@ function applyFixture(fixture) {
   for (const sample of testCases) exactCaseText.add(sample.id);
   setScenarioSelection(null);
   renderTests();
-  compileRules();
+  compileRules(
+    false,
+    fixture.format === "regex-for-humans-draft" ? fixture.clipboardForm : undefined,
+  );
 }
 
 function pauseDraft() {
@@ -2028,6 +2038,7 @@ function saveDraft() {
       flags: currentFlags().split("").sort().join(""),
       mode: selectedMatchMode(),
       reverseRegex: ui.reverseRegex.value,
+      clipboardForm,
       example: new URLSearchParams(window.location.search).get("example"),
       cases: testCases.map((sample) => ({
         text: sample.text,
@@ -2210,9 +2221,16 @@ function hidePatternChange() {
   ui.patternChangeAfter.replaceChildren();
 }
 
-/** @param {boolean} [compareEdit] */
-function compileRules(compareEdit = false) {
+function copyButtonLabel() {
+  if (clipboardForm === "constructor") return message("Copy RegExp constructor ↗");
+  if (clipboardForm === "python") return message("Copy Python string ↗");
+  return message("Copy regex ↗");
+}
+
+/** @param {boolean} [compareEdit] @param {typeof clipboardForm} [importedForm] */
+function compileRules(compareEdit = false, importedForm) {
   if (!compareEdit) {
+    clipboardForm = importedForm;
     lastValidPattern = "";
     hidePatternChange();
   }
@@ -2232,7 +2250,11 @@ function compileRules(compareEdit = false) {
     ui.reverseFeedback.textContent = "";
   }
   window.clearTimeout(copyFeedbackTimer);
-  setText(ui.copy, message("Copy regex ↗"));
+  setText(ui.copy, copyButtonLabel());
+  ui.copyHint.hidden = true;
+  ui.copyFallback.hidden = true;
+  ui.copyFallback.value = "";
+  copyText = undefined;
   const rules = ui.rules.value;
   renderedRules = rules;
   /** @type {CompileError|null} */
@@ -2260,7 +2282,9 @@ function compileRules(compareEdit = false) {
     appendColoredSource(0, compiled.source.length);
     ui.output.append(document.createTextNode(`/${compiled.flags}`));
     setText(ui.flagsSummary, flagsDescription(compiled.flags));
-    ui.copy.disabled = false;
+    copyText = copyPatternInForm(compiled, rules, clipboardForm ?? "");
+    ui.copy.disabled = copyText === undefined;
+    ui.copyHint.hidden = copyText !== undefined;
     setCompileState("Compiled", "success");
     setDiagnostic("");
     renderTrace(compiled.segments);
@@ -3068,14 +3092,14 @@ ui.reverseError.addEventListener("click", () => {
   if (reverseErrorPosition !== null)
     selectText(ui.reverseRegex, reverseErrorPosition, reverseErrorPosition + 1);
 });
-/** @param {string} rules @param {string} flags */
-function loadPatternRules(rules, flags) {
+/** @param {string} rules @param {string} flags @param {typeof clipboardForm} [form] */
+function loadPatternRules(rules, flags, form) {
   replaceRules(rules);
   for (const [flag, input] of Object.entries(flagInputs)) input.checked = flags.includes(flag);
   ui.unicodeMode.value = flags.includes("v") ? "v" : "u";
   setScenarioSelection(null);
   hasEdits = true;
-  compileRules();
+  compileRules(false, form);
 }
 
 ui.reverseButton.addEventListener("click", () => {
@@ -3110,7 +3134,9 @@ ui.reverseButton.addEventListener("click", () => {
     ui.reverseFragments.replaceChildren(fragments);
     ui.reverseReading.hidden = false;
     const translated = regexToRules(regex);
-    loadPatternRules(translated.rules, translated.flags);
+    const clipboard =
+      form === "constructor" ? form : form.startsWith("python-") ? "python" : undefined;
+    loadPatternRules(translated.rules, translated.flags, clipboard);
     ui.trace.scrollTop = 0;
     ui.output.parentElement?.scrollTo({ left: 0, behavior: "instant" });
     ui.reverseRegex.setAttribute("aria-invalid", "false");
@@ -3194,7 +3220,7 @@ for (const panel of ["reverse", "review"]) {
       const request = ++latest;
       const reading = "reading" in current ? current.reading : current;
       try {
-        const { readingImage } = await import("./reading-image.js?v=281ca15f879c");
+        const { readingImage } = await import("./reading-image.js?v=00349e515a84");
         const image = await readingImage(
           reading,
           document.documentElement.dataset.theme === "dark",
@@ -3231,56 +3257,55 @@ for (const panel of ["reverse", "review"]) {
   }
 }
 ui.copy.addEventListener("click", async () => {
-  if (!compiled) return;
+  if (!compiled || copyText === undefined) return;
   const result = compiled;
-  const text = `/${result.source}/${result.flags}`;
+  const text = copyText;
   const request = ++copySequence;
   const focused = document.activeElement;
   window.clearTimeout(copyFeedbackTimer);
-  setText(ui.copy, message("Copy regex ↗"));
+  setText(ui.copy, copyButtonLabel());
   setDiagnostic("");
   try {
     await writeClipboard(text);
   } catch {
     if (compiled !== result || request !== copySequence) return;
-    if (document.activeElement !== focused) {
-      setDiagnostic(
-        message("Clipboard access was blocked. Select the pattern and press your copy shortcut."),
-      );
-      return;
-    }
-    const helper = make("textarea");
-    helper.value = text;
-    helper.setAttribute("aria-hidden", "true");
-    helper.style.position = "fixed";
-    helper.style.opacity = "0";
-    document.body.append(helper);
-    helper.select();
+    const canSelect = document.activeElement === focused;
     let copied = false;
-    try {
-      copied = document.execCommand("copy");
-    } catch {
-      /* select for manual copy below */
+    if (canSelect) {
+      const helper = make("textarea");
+      helper.value = text;
+      helper.setAttribute("aria-hidden", "true");
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.append(helper);
+      helper.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        /* select for manual copy below */
+      }
+      helper.remove();
+      if (focused instanceof HTMLElement) focused.focus();
     }
-    helper.remove();
-    if (focused instanceof HTMLElement) focused.focus();
     if (!copied) {
-      const selection = window.getSelection();
-      if (selection) {
+      const selection = canSelect && !clipboardForm ? window.getSelection() : null;
+      if (clipboardForm) {
+        ui.copyFallback.value = text;
+        ui.copyFallback.hidden = false;
+        if (canSelect) selectText(ui.copyFallback, 0, text.length);
+      } else if (selection) {
         const range = document.createRange();
         range.selectNodeContents(ui.output);
         selection.removeAllRanges();
         selection.addRange(range);
-        setDiagnostic(
-          message(
-            "Clipboard access was blocked. The pattern is selected; press your keyboard copy shortcut.",
-          ),
-        );
-      } else {
-        setDiagnostic(
-          message("Clipboard access was blocked. Select the pattern and press your copy shortcut."),
-        );
       }
+      setDiagnostic(
+        message(
+          canSelect && (clipboardForm || selection)
+            ? "Clipboard access was blocked. The pattern is selected; press your keyboard copy shortcut."
+            : "Clipboard access was blocked. Select the pattern and press your copy shortcut.",
+        ),
+      );
       return;
     }
   }
@@ -3288,7 +3313,7 @@ ui.copy.addEventListener("click", async () => {
   setDiagnostic("");
   setText(ui.copy, message("Copied ✓"));
   copyFeedbackTimer = window.setTimeout(() => {
-    setText(ui.copy, message("Copy regex ↗"));
+    setText(ui.copy, copyButtonLabel());
   }, 1800);
 });
 
@@ -3318,7 +3343,7 @@ try {
 initializeDraft(loadedReading);
 
 try {
-  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=281ca15f879c", import.meta.url));
+  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=00349e515a84", import.meta.url));
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const loaded = await response.json();
   if (!Array.isArray(loaded)) throw new Error("Invalid example recipe data");

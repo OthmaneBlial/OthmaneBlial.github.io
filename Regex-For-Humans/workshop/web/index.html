@@ -25,12 +25,12 @@
   <meta name="twitter:image:alt" content="A colorful Regex For Humans card showing clear English rules turning into an explained JavaScript regex.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
   <title>Regex For Humans — Workshop</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=281ca15f879c">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=00349e515a84">
   <link rel="preload" href="./assets/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=281ca15f879c">
-  <script type="module" src="./theme.js?v=281ca15f879c"></script>
-  <script type="module" src="./app.js?v=281ca15f879c"></script>
+  <link rel="stylesheet" href="./styles.css?v=00349e515a84">
+  <script type="module" src="./theme.js?v=00349e515a84"></script>
+  <script type="module" src="./app.js?v=00349e515a84"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to workshop</a>
@@ -76,7 +76,7 @@
         <section class="panel editor-panel" aria-labelledby="rules-title">
           <div class="panel-heading"><div><h2 id="rules-title">Write your rules</h2></div></div>
           <p id="recipe-note" class="recipe-note" hidden></p>
-          <noscript><p class="recipe-note">This workshop needs JavaScript to compile rules and test examples. <a href="./language.html?v=281ca15f879c">Read the syntax guide</a> without JavaScript.</p></noscript>
+          <noscript><p class="recipe-note">This workshop needs JavaScript to compile rules and test examples. <a href="./language.html?v=00349e515a84">Read the syntax guide</a> without JavaScript.</p></noscript>
           <details id="rule-builder" class="reverse-translator rule-builder">
             <summary>Build a rule</summary>
             <p id="builder-help" class="field-hint">Insert a template before the current line or selection, between the outer anchors. Edit it freely in the rule field.</p>
@@ -97,7 +97,7 @@
             <div id="rules-syntax" class="syntax-viewport" aria-hidden="true" hidden></div>
           </div>
           <div class="rule-focus-slot"><p id="rule-focus" class="rule-focus" hidden></p></div>
-          <div class="editor-footer"><p id="rules-help">A controlled language, not a free-form prompt. <a href="./language.html?v=281ca15f879c" target="_blank" rel="noopener noreferrer">Read the syntax ↗</a> · <a href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/COMPLEX-EXAMPLES.md" target="_blank" rel="noopener noreferrer">Complex examples ↗</a></p><span id="rule-count">0 rules</span></div>
+          <div class="editor-footer"><p id="rules-help">A controlled language, not a free-form prompt. <a href="./language.html?v=00349e515a84" target="_blank" rel="noopener noreferrer">Read the syntax ↗</a> · <a href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/COMPLEX-EXAMPLES.md" target="_blank" rel="noopener noreferrer">Complex examples ↗</a></p><span id="rule-count">0 rules</span></div>
           <button id="complete-rule" class="secondary-button" type="button" aria-controls="rule-completions" aria-expanded="false" aria-keyshortcuts="Control+Space" disabled>Complete a rule</button>
           <section id="rule-completions" class="rule-completions" aria-labelledby="completion-label" hidden>
             <label id="completion-label" for="completion-choice">Rule suggestions</label>
@@ -154,6 +154,8 @@
           <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard focus enables native scrolling of clipped regex. -->
           <section class="pattern-box" aria-label="Generated JavaScript regex" tabindex="0"><code id="regex-output">Select a recipe or write a rule</code></section>
           <div class="result-actions"><span id="flags-summary">Unicode mode always on</span><button id="copy-button" class="copy-button" type="button" disabled>Copy regex <span aria-hidden="true">↗</span></button></div>
+          <p id="copy-pattern-hint" class="field-hint" hidden>Open Python in Export to review compatibility before copying these edits.</p>
+          <textarea id="copy-pattern-manual" rows="2" readonly dir="ltr" spellcheck="false" aria-label="Pattern to copy" hidden></textarea>
           <section id="pattern-change" class="pattern-change" aria-label="Last regex edit" hidden>
             <div>
               <span>Before the edit</span>
