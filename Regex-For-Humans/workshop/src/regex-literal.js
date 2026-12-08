@@ -1,5 +1,5 @@
-import { LIMITS } from "./parser.js?v=eb84d9ff3dad";
-import { importPythonNamedRegex } from "./python-regex.js?v=eb84d9ff3dad";
+import { LIMITS } from "./parser.js?v=b33c55047947";
+import { importPythonNamedRegex } from "./python-regex.js?v=b33c55047947";
 
 export const REGEX_LITERAL_INPUT_LIMIT = LIMITS.sourceLength + 8;
 export const PYTHON_IMPORT_NOTE =

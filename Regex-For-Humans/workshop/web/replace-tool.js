@@ -1,10 +1,10 @@
-import { escapeControls } from "../src/display.js?v=eb84d9ff3dad";
-import { captureColumns } from "./extraction.js?v=eb84d9ff3dad";
-import { message, setText } from "./i18n.js?v=eb84d9ff3dad";
-import { replacementPresets } from "./replacement-presets.js?v=eb84d9ff3dad";
-import { replacementTemplates } from "./replacement-template.js?v=eb84d9ff3dad";
-import { TestRunError, TestRunner } from "./test-runner.js?v=eb84d9ff3dad";
-import { textChanges } from "./text-change.js?v=eb84d9ff3dad";
+import { escapeControls } from "../src/display.js?v=b33c55047947";
+import { captureColumns } from "./extraction.js?v=b33c55047947";
+import { message, setText } from "./i18n.js?v=b33c55047947";
+import { replacementPresets } from "./replacement-presets.js?v=b33c55047947";
+import { replacementTemplates } from "./replacement-template.js?v=b33c55047947";
+import { TestRunError, TestRunner } from "./test-runner.js?v=b33c55047947";
+import { textChanges } from "./text-change.js?v=b33c55047947";
 
 /**
  * @param {HTMLFormElement} form

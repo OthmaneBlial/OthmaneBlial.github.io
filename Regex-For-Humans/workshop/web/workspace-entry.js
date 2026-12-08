@@ -1,5 +1,5 @@
-import { compile } from "../index.js?v=eb84d9ff3dad";
-import { parseRegexClipboard } from "../src/regex-literal.js?v=eb84d9ff3dad";
+import { compile } from "../index.js?v=b33c55047947";
+import { parseRegexClipboard } from "../src/regex-literal.js?v=b33c55047947";
 
 /** @param {string} text @param {string} flags @returns {"regex"|"rules"|"recipe"} */
 export function inferEntry(text, flags) {

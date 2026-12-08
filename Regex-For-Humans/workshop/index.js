@@ -1,7 +1,7 @@
-import { compileAst } from "./src/compiler.js?v=eb84d9ff3dad";
-import { fail } from "./src/diagnostics.js?v=eb84d9ff3dad";
-import { modifierGroupStart, supportsModifiers } from "./src/flags.js?v=eb84d9ff3dad";
-import { parse } from "./src/parser.js?v=eb84d9ff3dad";
+import { compileAst } from "./src/compiler.js?v=b33c55047947";
+import { fail } from "./src/diagnostics.js?v=b33c55047947";
+import { modifierGroupStart, supportsModifiers } from "./src/flags.js?v=b33c55047947";
+import { parse } from "./src/parser.js?v=b33c55047947";
 
 /** Compile controlled-English rules into JavaScript regex source, flags and source mapping.
  * @param {string} source @param {{flags?: string | undefined}} [options]
@@ -40,9 +40,9 @@ export function toRegExp(result) {
   return regex;
 }
 
-export { analyze } from "./src/analyze.js?v=eb84d9ff3dad";
-export { CompileError } from "./src/diagnostics.js?v=eb84d9ff3dad";
-export { toSVG } from "./src/diagram.js?v=eb84d9ff3dad";
-export { editGroup } from "./src/edit-group.js?v=eb84d9ff3dad";
-export { exportRegex } from "./src/export.js?v=eb84d9ff3dad";
-export { explain, regexToRules } from "./src/regex-to-rules.js?v=eb84d9ff3dad";
+export { analyze } from "./src/analyze.js?v=b33c55047947";
+export { CompileError } from "./src/diagnostics.js?v=b33c55047947";
+export { toSVG } from "./src/diagram.js?v=b33c55047947";
+export { editGroup } from "./src/edit-group.js?v=b33c55047947";
+export { exportRegex } from "./src/export.js?v=b33c55047947";
+export { explain, regexToRules } from "./src/regex-to-rules.js?v=b33c55047947";

@@ -1,4 +1,4 @@
-import { escapeControls } from "../src/display.js?v=eb84d9ff3dad";
+import { escapeControls } from "../src/display.js?v=b33c55047947";
 
 /** @param {string} value @param {number} width @param {boolean} code */
 function wrap(value, width, code) {

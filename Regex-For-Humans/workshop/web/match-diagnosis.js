@@ -1,10 +1,20 @@
-import { CompileError } from "../src/diagnostics.js?v=eb84d9ff3dad";
-import { explain } from "../src/regex-to-rules.js?v=eb84d9ff3dad";
+import { CompileError } from "../src/diagnostics.js?v=b33c55047947";
+import { explain } from "../src/regex-to-rules.js?v=b33c55047947";
 
 /** @typedef {import("./worker-protocol.d.ts").MatchMode} MatchMode */
 /** @typedef {import("./worker-protocol.d.ts").TestCase} TestCase */
 /** @typedef {import("./worker-protocol.d.ts").Diagnosis} Diagnosis */
 /** @typedef {import("../index.d.ts").RegexFragment} Fragment */
+
+/** Run inside a deadline-controlled worker with a fresh expression.
+ * @param {RegExp} regex @param {string} text
+ */
+export function testTwice(regex, text) {
+  const first = regex.test(text);
+  const secondStart = regex.lastIndex;
+  const second = regex.test(text);
+  return { first, secondStart, second };
+}
 
 /** @param {RegExp} regex @param {MatchMode} mode @param {string} text */
 function firstMatch(regex, mode, text) {

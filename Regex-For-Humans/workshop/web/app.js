@@ -7,19 +7,19 @@ import {
   exportRegex,
   regexToRules,
   toSVG,
-} from "../index.js?v=eb84d9ff3dad";
-import { escapeControls, quoteText } from "../src/display.js?v=eb84d9ff3dad";
-import { LIMITS, splitLines } from "../src/parser.js?v=eb84d9ff3dad";
+} from "../index.js?v=b33c55047947";
+import { escapeControls, quoteText } from "../src/display.js?v=b33c55047947";
+import { LIMITS, splitLines } from "../src/parser.js?v=b33c55047947";
 import {
   PYTHON_IMPORT_NOTE,
   parseRegexClipboard,
   REGEX_LITERAL_INPUT_LIMIT,
-} from "../src/regex-literal.js?v=eb84d9ff3dad";
-import { parseExpectation, readExpectation } from "./expectations.js?v=eb84d9ff3dad";
-import { explanationNotes } from "./explanation-notes.js?v=eb84d9ff3dad";
-import { readExportTarget, saveExportTarget } from "./export-preference.js?v=eb84d9ff3dad";
-import { initializeExtraction } from "./extraction.js?v=eb84d9ff3dad";
-import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=eb84d9ff3dad";
+} from "../src/regex-literal.js?v=b33c55047947";
+import { parseExpectation, readExpectation } from "./expectations.js?v=b33c55047947";
+import { explanationNotes } from "./explanation-notes.js?v=b33c55047947";
+import { readExportTarget, saveExportTarget } from "./export-preference.js?v=b33c55047947";
+import { initializeExtraction } from "./extraction.js?v=b33c55047947";
+import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=b33c55047947";
 import {
   createFixtureLink,
   draftStorageKey,
@@ -29,24 +29,24 @@ import {
   parseFixture,
   readFixtureLink,
   readReadingLink,
-} from "./fixtures.js?v=eb84d9ff3dad";
-import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=eb84d9ff3dad";
-import { insertRule } from "./insert-rule.js?v=eb84d9ff3dad";
-import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=eb84d9ff3dad";
-import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=eb84d9ff3dad";
-import { repairMatch } from "./match-diagnosis.js?v=eb84d9ff3dad";
-import { initializePatternReport } from "./pattern-report.js?v=eb84d9ff3dad";
-import { initializeReplaceTool } from "./replace-tool.js?v=eb84d9ff3dad";
-import { reviewExamples } from "./review-examples.js?v=eb84d9ff3dad";
-import { colorKeys } from "./rosetta.js?v=eb84d9ff3dad";
-import { ruleCompletions } from "./rule-completions.js?v=eb84d9ff3dad";
-import { initializeSyntaxEditor } from "./syntax.js?v=eb84d9ff3dad";
-import { TestRunError, TestRunner } from "./test-runner.js?v=eb84d9ff3dad";
-import { textChanges } from "./text-change.js?v=eb84d9ff3dad";
-import { inferEntry } from "./workspace-entry.js?v=eb84d9ff3dad";
+} from "./fixtures.js?v=b33c55047947";
+import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=b33c55047947";
+import { insertRule } from "./insert-rule.js?v=b33c55047947";
+import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=b33c55047947";
+import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=b33c55047947";
+import { repairMatch } from "./match-diagnosis.js?v=b33c55047947";
+import { initializePatternReport } from "./pattern-report.js?v=b33c55047947";
+import { initializeReplaceTool } from "./replace-tool.js?v=b33c55047947";
+import { reviewExamples } from "./review-examples.js?v=b33c55047947";
+import { colorKeys } from "./rosetta.js?v=b33c55047947";
+import { ruleCompletions } from "./rule-completions.js?v=b33c55047947";
+import { initializeSyntaxEditor } from "./syntax.js?v=b33c55047947";
+import { TestRunError, TestRunner } from "./test-runner.js?v=b33c55047947";
+import { textChanges } from "./text-change.js?v=b33c55047947";
+import { inferEntry } from "./workspace-entry.js?v=b33c55047947";
 
 /** @typedef {import("./worker-protocol.d.ts").TestCase} TestCase */
-/** @typedef {import('./library.js?v=eb84d9ff3dad').ProductScenario} ProductScenario */
+/** @typedef {import('./library.js?v=b33c55047947').ProductScenario} ProductScenario */
 /** @typedef {"success" | "neutral" | "error"} CompileState */
 /** @typedef {{line: number, column: number, sourceStart: number, sourceEnd: number}} RuleFocus */
 
@@ -241,7 +241,7 @@ let hasEdits =
 let copyFeedbackTimer = 0;
 let copySequence = 0;
 const testRunner = new TestRunner(
-  () => new Worker(new URL("./match-worker.js?v=eb84d9ff3dad", import.meta.url), { type: "module" }),
+  () => new Worker(new URL("./match-worker.js?v=b33c55047947", import.meta.url), { type: "module" }),
 );
 const diagnosisRunner = new TestRunner(testRunner.factory);
 const reviewRunner = new TestRunner(testRunner.factory);
@@ -261,7 +261,7 @@ const resetReplacement = initializeReplaceTool(
  * @template {keyof HTMLElementTagNameMap} K
  * @param {K} tag
  * @param {string} [className=""]
- * @param {string | import('./i18n.js?v=eb84d9ff3dad').Message} [text]
+ * @param {string | import('./i18n.js?v=b33c55047947').Message} [text]
  * @returns {HTMLElementTagNameMap[K]}
  */
 function make(tag, className = "", text) {
@@ -320,7 +320,7 @@ function setCompileState(label, state) {
   ui.compileState.dataset.state = state;
 }
 
-/** @param {string | import('./i18n.js?v=eb84d9ff3dad').Message} text @param {boolean} [invalidRules=false] */
+/** @param {string | import('./i18n.js?v=b33c55047947').Message} text @param {boolean} [invalidRules=false] */
 function setDiagnostic(text, invalidRules = false) {
   ui.diagnostic.hidden = !text;
   setText(ui.diagnostic, text || "");
@@ -1009,7 +1009,7 @@ function renderGroupEditor() {
   }
 }
 
-/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=eb84d9ff3dad').Message} text */
+/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=b33c55047947').Message} text */
 function setTestResult(row, text) {
   const result = row.querySelector(".test-result");
   if (result) setText(result, text);
@@ -1175,7 +1175,7 @@ function renderCaptureExplorer(row, result, captures, input) {
   explorer.hidden = false;
 }
 
-/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=eb84d9ff3dad').Message} [label] */
+/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=b33c55047947').Message} [label] */
 function renderMatchPreview(row, input, range, label) {
   const preview = row.querySelector(".match-preview");
   if (!(preview instanceof HTMLSpanElement)) return;
@@ -1230,25 +1230,53 @@ const repairLabels = {
   "lazy-dot": "Try the shortest match first",
 };
 
-/** @param {HTMLDivElement} row @param {TestCase} sample @param {number} captureCount */
-function offerDiagnosis(row, sample, captureCount) {
+/** @param {HTMLDivElement} row @param {TestCase} sample @param {number} captureCount
+ * @param {"mismatch" | "repeat"} [kind]
+ */
+function offerDiagnosis(row, sample, captureCount, kind = "mismatch") {
   const panel = row.querySelector(".match-diagnosis");
   if (!(panel instanceof HTMLElement) || !compiled) return;
   const { source, flags } = compiled;
   const mode = selectedMatchMode();
   const revision = fixtureRevision;
-  const trigger = make("button", "secondary-button", message("Check this mismatch"));
+  const repeat = kind === "repeat";
+  const trigger = make(
+    "button",
+    "secondary-button",
+    message(repeat ? "Run test() twice" : "Check this mismatch"),
+  );
   trigger.type = "button";
   const status = make("p", "");
   status.setAttribute("role", "status");
   trigger.addEventListener("click", async () => {
     trigger.disabled = true;
-    setText(status, message("Checking this mismatch…"));
+    setText(status, message(repeat ? "Checking both calls…" : "Checking this mismatch…"));
     try {
-      const request = { source, flags, mode, cases: [sample], captureCount };
-      const [result] = await diagnosisRunner.run({ ...request, diagnose: true });
+      /** @type {import("./worker-protocol.d.ts").TestPayload} */
+      const request = repeat
+        ? {
+            source,
+            flags,
+            mode: "search",
+            cases: [{ id: sample.id, text: sample.text, expected: sample.expected }],
+          }
+        : { source, flags, mode, cases: [sample], captureCount };
+      const [result] = await diagnosisRunner.run({
+        ...request,
+        diagnose: repeat ? "repeat" : true,
+      });
       if (revision !== fixtureRevision) return;
-      const { progress, wordBoundaryAt, fix } = result?.diagnosis ?? {};
+      const { progress, wordBoundaryAt, fix, repeat: calls } = result?.diagnosis ?? {};
+      if (calls) {
+        setText(
+          status,
+          message(
+            "The first test() returned {first}. The second call started at lastIndex {index} and returned {second}.",
+            { first: String(calls.first), index: calls.secondStart, second: String(calls.second) },
+          ),
+        );
+        return;
+      }
       if (wordBoundaryAt !== undefined) {
         const reason = row.querySelector(".failure-reason");
         if (reason instanceof HTMLElement) reason.hidden = true;
@@ -1351,7 +1379,9 @@ function offerDiagnosis(row, sample, captureCount) {
         message(
           error instanceof TestRunError && error.code === "TIMEOUT"
             ? "This check took too long and was stopped."
-            : "This mismatch could not be checked.",
+            : repeat
+              ? "The two calls could not be checked."
+              : "This mismatch could not be checked.",
         ),
       );
       trigger.disabled = false;
@@ -1455,13 +1485,14 @@ async function updateTestResults() {
   setText(ui.testSummary, message("Checking examples…"));
   ui.testSummary.dataset.state = "neutral";
   try {
+    const { flags } = compiled;
     const captures = compiled.segments.flatMap((segment) =>
       segment.kind === "group" && segment.edge === "start" && segment.capturing ? [segment] : [],
     );
-    const required = failureRequirements(ui.rules.value, compiled.flags);
+    const required = failureRequirements(ui.rules.value, flags);
     const results = await testRunner.run({
       source: compiled.source,
-      flags: compiled.flags,
+      flags,
       mode: selectedMatchMode(),
       cases: testCases.map(({ id, text, expected, expect }) => ({
         id,
@@ -1510,6 +1541,8 @@ async function updateTestResults() {
         explanation.hidden = false;
       }
       if (!evaluation.pass) offerDiagnosis(row, testCases[index], captures.length);
+      else if (evaluation.actual && /[gy]/u.test(flags))
+        offerDiagnosis(row, testCases[index], captures.length, "repeat");
       const checks = row.querySelector(".expectation-checks");
       if (checks) {
         for (const [key, label] of [
@@ -1811,7 +1844,7 @@ function applyExpectationDraft(sample, text) {
   }
 }
 
-/** @param {import('./fixtures.js?v=eb84d9ff3dad').TestFixture|import('./fixtures.js?v=eb84d9ff3dad').WorkshopDraft} fixture */
+/** @param {import('./fixtures.js?v=b33c55047947').TestFixture|import('./fixtures.js?v=b33c55047947').WorkshopDraft} fixture */
 function applyFixture(fixture) {
   hasEdits = true;
   replaceRules(fixture.rules);
@@ -3034,7 +3067,7 @@ for (const panel of ["reverse", "review"]) {
       const request = ++latest;
       const reading = "reading" in current ? current.reading : current;
       try {
-        const { readingImage } = await import("./reading-image.js?v=eb84d9ff3dad");
+        const { readingImage } = await import("./reading-image.js?v=b33c55047947");
         const image = await readingImage(
           reading,
           document.documentElement.dataset.theme === "dark",
@@ -3158,7 +3191,7 @@ try {
 initializeDraft(loadedReading);
 
 try {
-  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=eb84d9ff3dad", import.meta.url));
+  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=b33c55047947", import.meta.url));
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const loaded = await response.json();
   if (!Array.isArray(loaded)) throw new Error("Invalid example recipe data");
