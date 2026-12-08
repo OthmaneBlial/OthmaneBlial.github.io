@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Match the nonempty suffix after the last slash. A lookbehind checks for the slash without including it in the match.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>JavaScript regex for everything after the last slash · Regex For Humans</title>
+  <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/regex/after-last-slash/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=0a4450bde1d9">
+  <link rel="stylesheet" href="../../reference.css">
+  <script src="../../theme.js"></script>
+  <script type="module" src="../../recipe-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">Regex For Humans</a>
+      <nav class="catalog-nav" aria-label="Main navigation"><a href="../../recipes.html">Recipes</a><a href="../../#playground">Reader</a></nav>
+    </div>
+  </header>
+  <main class="wrap reference" id="main" tabindex="-1">
+    <div class="section-head"><h1>JavaScript regex for everything after the last slash</h1><p>Match the nonempty suffix after the last slash. A lookbehind checks for the slash without including it in the match.</p></div>
+        <div class="reference-pattern"><code id="recipe-pattern" dir="ltr"><span class="slash">/</span><span data-c="s">(?&lt;=</span><span data-c="1">\/</span><span data-c="s">)</span><span data-c="2">[^\/]+</span><span data-c="a">$</span><span class="slash">/u</span></code><button class="button" type="button" id="copy-pattern" hidden>Copy regex</button></div>
+    <p id="copy-status" role="status"></p>
+    <section aria-labelledby="tester-title">
+      <h2 id="tester-title">Try it on text</h2>
+      <form id="recipe-test" data-source="(?&lt;=\/)[^\/]+$" data-flags="u" data-mode="search" data-captures="0">
+        <label for="test-text">Test text</label>
+        <textarea id="test-text" maxlength="2000" rows="2" spellcheck="false" disabled>folder/example.txt</textarea>
+        <button class="button" type="submit" disabled>Test</button>
+        <output for="test-text" role="status">Matched &quot;example.txt&quot; at index 7.</output>
+      </form>
+      <noscript><p>Editing and testing text requires JavaScript. The verified examples below are available as text.</p></noscript>
+      <p><a class="text-link" href="../../workshop/?example=after-last-slash">Open editable rules and tests in the workshop ↗</a></p>
+    </section>
+    <section aria-labelledby="reads-title">
+      <h2 id="reads-title">Read each part</h2>
+      <ol class="reference-reading">
+          <li><code data-c="s">(?&lt;=</code> <span>preceded by {</span></li>
+          <li><code data-c="1">\/</code> <span>&quot;/&quot;</span></li>
+          <li><code data-c="s">)</code> <span>}</span></li>
+          <li><code data-c="2">[^\/]+</code> <span>one or more none of: &quot;/&quot;</span></li>
+          <li><code data-c="a">$</code> <span>end</span></li>
+      </ol>
+    </section>
+    <section aria-labelledby="examples-title">
+      <h2 id="examples-title">Examples and limits</h2>
+      <div class="reference-examples"><div><h3>Matches</h3><ul><li><code>&quot;folder/example.txt&quot;</code></li><li><code>&quot;/projects/drafts/April&quot;</code></li></ul></div><div><h3>Rejects</h3><ul><li><code>&quot;filename&quot;</code></li><li><code>&quot;folder/&quot;</code></li></ul></div></div>
+      <p>Finds a nonempty suffix after the last slash. A slash at the end leaves an empty suffix and produces no match.</p>
+    </section>
+    <section aria-labelledby="languages-title">
+      <h2 id="languages-title">Use it in another language</h2>
+      <details><summary>Python</summary><pre><code>import re
+
+regex = re.compile(r&quot;(?&lt;=/)[^/]+\Z&quot;)</code></pre></details>
+        <details><summary>Go</summary><p>Go 1.22 regexp: this engine does not support lookaround assertions.</p></details>
+        <details><summary>Java</summary><pre><code>public final class RegexExample {
+    public static final java.util.regex.Pattern regex = java.util.regex.Pattern.compile(&quot;(?&lt;![\\uD800-\\uDBFF])(?&lt;=/)[^/]+\\z&quot;);
+}</code></pre></details>
+    </section>
+    <nav aria-label="Related recipes"><h2>Related recipes</h2><ul><li><a href="../url/">JavaScript regex for HTTP and HTTPS URLs</a></li><li><a href="../between-two-strings/">JavaScript regex to match text between two strings</a></li></ul></nav>
+  
+  </main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+# The path to 1,000 stars
+
+## Now
+
+Start from the source and public behavior observed on 7 December 2026 at `60847e3`. Ten familiar no-flag patterns all reached the local homepage reader, which added `u` and tested the converted form. The CLI and live workshop refused all ten. The live homepage offered a fixed demo without a regex paste field.
+
+| Measure | Start | Now | Source |
+| --- | ---: | ---: | --- |
+| Stars | 39 | 39 | GitHub repository |
+| Unique repository visitors, 14 days | 2 | 2 | GitHub traffic, 24 views on 8 December |
+| npm downloads, month | 301 | 301 | npm, comparable 30-day count ending 7 December 2026 |
+| Everyday 100 read | 0/50 | 50/50 | `npm run everyday` |
+| Everyday 100 write | 2/35 | 32/35 | `npm run everyday` |
+| Everyday 100 broken | 4/15 | 13/15 | `npm run everyday` |
+| Seconds from landing to first reading | Unmeasured | Unmeasured | First-use timing |
+| Issues opened by strangers | 0 | 0 | GitHub issues |
+
+Read coverage compares native matches, captures and cursor behavior on fixed inputs and derived edge cases. Eight patterns whose editable forms differ or are unavailable have reviewed readings with complete original source ranges. The write score includes the usefulness of suggestions. The broken score credits specific proofs, native prefix evidence and fixes that pass the fixture after applying the change.
+
+## Next
+
+1. Finish `npm run verify` on the release build and publish it to the existing Pages path.
+2. Run the public reader and npm checks, then follow the [launch checklist](https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/launch/README.md).
+
+## Done
+
+- `ad3ebb3` records a real read, edit and test in both video orientations, plus a six-second GIF. The [launch kit](https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/launch/README.md) includes three technical drafts, a Show HN briefing and ten first-issue drafts.
+- `16271cf` prepares 0.1.0, documents the rule compatibility promise and leaves guides out of the npm archive. The retained package passes clean installs on Node 22.23.3 and 25.9.0. The public registry still serves dev.13.
+- `70de7aa` and `e908d32` let readers review and edit a pattern before opening its GitHub issue. Browser tests verified the draft fields and keyboard interactions without creating an issue.
+- `2356037` remembers the export language across the homepage and workshop. `5c6576a` downloads PNG readings.
+- `5e87d39` imports a subset of Python named captures and labels its JavaScript test engine.
+- `681daf5` previews find and replace with named parts. `44c8e1b` extracts captures to CSV or JSON with formula neutralization.
+- `55d71f6` packages an extension tested in VS Code 1.148 on macOS with and without Workspace Trust.
+- `addda22` opens the original regex from a fragment link and preserves an existing draft.
+- `884784a` adds a pull request action with before-and-after examples. Local API tests pass and GitHub Actions remains disabled.
+- `8e62d62` adds `llms.txt` and a verification skill.
+- `03606c5` adds the 36-example JavaScript cheat sheet. `b02aa33` and `0fe453b` add twenty static recipe, syntax and troubleshooting guides.
+- `21a4d9d` leads the README with a practical reading. `ef3b28f` moves the historical research under `docs/research/`.
+- `8ffb3a9` adds a searchable catalog with 42 recipes and `e24c283` gives the workshop a single field for regex, rules or a recipe search.
+- `2f9ffdd` puts the reader first on desktop and phone. `f3c892a` keeps parsing off the ordinary matching worker's initial load.
+- `b1703e6` preserves the clipboard input and sample in homepage reading links. `7e597d6` tests boundary examples for structural review.
+- `b121af7` explains failures and tests repairs. `443ffd1` adds eight recipes and `1182934` adds quoted alternatives on a line.
+- `408218a` rejects oversized draft fields before storage.
+
+- `e3efe87` adds common phrases and explicit repairs for ambiguous optional plurals. The write score rose to 22/35.
+
+- `c1dde1f` brings original-source readings and clipboard formats to the homepage and workshop. Ten homepage and eight workshop checks passed across desktop and phone layouts.
+
+- `ce2715c` adds one-command readings and optional testing from a source checkout. The registry still serves dev.13.
+- `3c9e1d2` adds original-source summaries and fragment offsets. The reviewed legacy cases bring the read score to 50/50.
+
+- `8bb0ee7` adds no-flag translation to the library, CLI, homepage and workshop. The read score rose to 42/50 on native round-trip checks.
+
+- `6fdf7e4` moves homepage test execution and tracing to a time-limited worker and makes sections visible from first paint.
+- `210471e` corrects public reverse-translation claims and condenses the roadmap.
+
+- `8e2fcfc` adds the Everyday 100 fixtures, scoring command and regression floors.
+
+- `60847e3` is the recorded pre-change baseline. Local checks and Node suite passed with 447 passes and four existing skips.
+
+### Design audit
+
+The original page put a status pill, three adjacent actions and six example chips before the reader. On a phone the workshop put a recipe panel, interface settings and two headings before the paste field. The first screen now leads with the work. A colored underline ties each regex fragment to its English reading and the characters it takes from a sample. The site keeps a neutral dark and light palette around those colors.
+
+## Needs Othmane
+
+Follow the [ordered launch checklist](https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/launch/README.md) to publish the tested npm package and extension, run first-use sessions, enable source CI if desired and share the working tool. Domain checks and options are in the [launch kit](https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/launch/domains.md).

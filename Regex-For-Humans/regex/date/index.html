@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Match four digits for the year, 01–12 for the month and 01–31 for the day. Check month length and leap years with calendar logic.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>JavaScript regex for a YYYY-MM-DD date · Regex For Humans</title>
+  <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/regex/date/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=0a4450bde1d9">
+  <link rel="stylesheet" href="../../reference.css">
+  <script src="../../theme.js"></script>
+  <script type="module" src="../../recipe-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">Regex For Humans</a>
+      <nav class="catalog-nav" aria-label="Main navigation"><a href="../../recipes.html">Recipes</a><a href="../../#playground">Reader</a></nav>
+    </div>
+  </header>
+  <main class="wrap reference" id="main" tabindex="-1">
+    <div class="section-head"><h1>JavaScript regex for a YYYY-MM-DD date</h1><p>Match four digits for the year, 01–12 for the month and 01–31 for the day. Check month length and leap years with calendar logic.</p></div>
+        <div class="reference-pattern"><code id="recipe-pattern" dir="ltr"><span class="slash">/</span><span data-c="a">^</span><span data-c="s">(?&lt;year&gt;</span><span data-c="1">\d{4}</span><span data-c="s">)</span><span data-c="2">-</span><span data-c="s">(?&lt;month&gt;</span><span data-c="3">0</span><span data-c="4">[1-9]</span><span data-c="s">|</span><span data-c="5">1</span><span data-c="6">[0-2]</span><span data-c="s">)</span><span data-c="7">-</span><span data-c="s">(?&lt;day&gt;</span><span data-c="8">0</span><span data-c="1">[1-9]</span><span data-c="s">|</span><span data-c="2">[12]</span><span data-c="3">\d</span><span data-c="s">|</span><span data-c="4">3</span><span data-c="5">[01]</span><span data-c="s">)</span><span data-c="a">$</span><span class="slash">/u</span></code><button class="button" type="button" id="copy-pattern" hidden>Copy regex</button></div>
+    <p id="copy-status" role="status"></p>
+    <section aria-labelledby="tester-title">
+      <h2 id="tester-title">Try it on text</h2>
+      <form id="recipe-test" data-source="^(?&lt;year&gt;\d{4})-(?&lt;month&gt;0[1-9]|1[0-2])-(?&lt;day&gt;0[1-9]|[12]\d|3[01])$" data-flags="u" data-mode="full" data-captures="3">
+        <label for="test-text">Test text</label>
+        <textarea id="test-text" maxlength="2000" rows="2" spellcheck="false" disabled>2026-01-01</textarea>
+        <button class="button" type="submit" disabled>Test</button>
+        <output for="test-text" role="status">Matched &quot;2026-01-01&quot; at index 0.</output>
+      </form>
+      <noscript><p>Editing and testing text requires JavaScript. The verified examples below are available as text.</p></noscript>
+      <p><a class="text-link" href="../../workshop/?example=calendar-date">Open editable rules and tests in the workshop ↗</a></p>
+    </section>
+    <section aria-labelledby="reads-title">
+      <h2 id="reads-title">Read each part</h2>
+      <ol class="reference-reading">
+          <li><code data-c="a">^</code> <span>start</span></li>
+          <li><code data-c="s">(?&lt;year&gt;</code> <span>capture &quot;year&quot; {</span></li>
+          <li><code data-c="1">\d{4}</code> <span>4 digits</span></li>
+          <li><code data-c="s">)</code> <span>}</span></li>
+          <li><code data-c="2">-</code> <span>&quot;-&quot;</span></li>
+          <li><code data-c="s">(?&lt;month&gt;</code> <span>capture &quot;month&quot; {</span></li>
+          <li><code data-c="3">0</code> <span>&quot;0&quot;</span></li>
+          <li><code data-c="4">[1-9]</code> <span>range &quot;1&quot; to &quot;9&quot;</span></li>
+          <li><code data-c="s">|</code> <span>group {</span></li>
+          <li><code data-c="5">1</code> <span>&quot;1&quot;</span></li>
+          <li><code data-c="6">[0-2]</code> <span>range &quot;0&quot; to &quot;2&quot;</span></li>
+          <li><code data-c="s">)</code> <span>}</span></li>
+          <li><code data-c="7">-</code> <span>&quot;-&quot;</span></li>
+          <li><code data-c="s">(?&lt;day&gt;</code> <span>capture &quot;day&quot; {</span></li>
+          <li><code data-c="8">0</code> <span>&quot;0&quot;</span></li>
+          <li><code data-c="1">[1-9]</code> <span>range &quot;1&quot; to &quot;9&quot;</span></li>
+          <li><code data-c="s">|</code> <span>group {</span></li>
+          <li><code data-c="2">[12]</code> <span>one of: &quot;1&quot;, &quot;2&quot;</span></li>
+          <li><code data-c="3">\d</code> <span>digit</span></li>
+          <li><code data-c="s">|</code> <span>group {</span></li>
+          <li><code data-c="4">3</code> <span>&quot;3&quot;</span></li>
+          <li><code data-c="5">[01]</code> <span>one of: &quot;0&quot;, &quot;1&quot;</span></li>
+          <li><code data-c="s">)</code> <span>}</span></li>
+          <li><code data-c="a">$</code> <span>end</span></li>
+      </ol>
+    </section>
+    <section aria-labelledby="examples-title">
+      <h2 id="examples-title">Examples and limits</h2>
+      <div class="reference-examples"><div><h3>Matches</h3><ul><li><code>&quot;2026-01-01&quot;</code></li><li><code>&quot;2026-12-31&quot;</code></li><li><code>&quot;1999-09-09&quot;</code></li><li><code>&quot;2026-02-30&quot;</code></li></ul></div><div><h3>Rejects</h3><ul><li><code>&quot;2026-13-01&quot;</code></li><li><code>&quot;2026-00-10&quot;</code></li><li><code>&quot;2026-01-00&quot;</code></li><li><code>&quot;2026-01-32&quot;</code></li><li><code>&quot;2026-1-01&quot;</code></li><li><code>&quot;26-01-01&quot;</code></li><li><code>&quot;2026/01/01&quot;</code></li><li><code>&quot;2026-01-01\n&quot;</code></li></ul></div></div>
+      <p>YYYY-MM-DD with month 01–12 and day 01–31, captured as year, month and day. It does not know month lengths or leap years, so 2026-02-30 still matches.</p>
+    </section>
+    <section aria-labelledby="languages-title">
+      <h2 id="languages-title">Use it in another language</h2>
+      <details><summary>Python</summary><pre><code>import re
+
+regex = re.compile(r&quot;\A(?P&lt;g1&gt;[0-9]{4})-(?P&lt;g2&gt;0[1-9]|1[0-2])-(?P&lt;g3&gt;0[1-9]|[1-2][0-9]|3[0-1])\Z&quot;)</code></pre></details>
+        <details><summary>Go</summary><pre><code>package main
+
+import &quot;regexp&quot;
+
+func main() {
+    regex, err := regexp.Compile(`\A(?P&lt;g1&gt;[0-9]{4})-(?P&lt;g2&gt;0[1-9]|1[0-2])-(?P&lt;g3&gt;0[1-9]|[1-2][0-9]|3[0-1])\z`)
+    if err != nil { panic(err) }
+    _ = regex
+}</code></pre></details>
+        <details><summary>Java</summary><pre><code>public final class RegexExample {
+    public static final java.util.regex.Pattern regex = java.util.regex.Pattern.compile(&quot;\\A(?&lt;g1&gt;[0-9]{4})-(?&lt;g2&gt;0[1-9]|1[0-2])-(?&lt;g3&gt;0[1-9]|[1-2][0-9]|3[0-1])\\z&quot;);
+}</code></pre></details>
+    </section>
+    <nav aria-label="Related recipes"><h2>Related recipes</h2><ul><li><a href="../24-hour-time/">JavaScript regex for 24-hour time</a></li><li><a href="../semver/">JavaScript regex for semantic versions</a></li></ul></nav>
+  
+  </main>
+</body>
+</html>

@@ -2,15 +2,40 @@
 
 [![Regex For Humans: रेगुलर एक्सप्रेशन ^#[0-9A-Fa-f]{6}$, हर टुकड़े के नीचे उसका सरल अंग्रेज़ी अर्थ](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-banner.svg)](https://othmaneblial.github.io/Regex-For-Humans/)
 
-**सरल अंग्रेज़ी में regex लिखें। किसी भी regex को उसी तरह पढ़ें।**
+**सरल अंग्रेज़ी में regex लिखें। समर्थित पैटर्न को नियमों के रूप में पढ़ें।**
 
 छोटे अंग्रेज़ी नियम नेटिव JavaScript `RegExp` में कंपाइल होते हैं, हर नियम का एक दिखने वाला टुकड़ा। कोई regex पेस्ट करें और नियम वापस पाएँ।
 
-**[वर्कशॉप आज़माएँ](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [वेबसाइट](https://othmaneblial.github.io/Regex-For-Humans/) · [npm प्रीव्यू](https://www.npmjs.com/package/regex-for-humans/v/0.1.0-dev.13) · [सिंटैक्स](../LANGUAGE.md)**
+**[वर्कशॉप आज़माएँ](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [वेबसाइट](https://othmaneblial.github.io/Regex-For-Humans/) · [npm](https://www.npmjs.com/package/regex-for-humans) · [सिंटैक्स](../LANGUAGE.md)**
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português do Brasil](README.pt-BR.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · **हिन्दी** · [العربية](README.ar.md) · [اردو](README.ur.md)
 
 </div>
+
+```sh
+printf '%s\n' '/^[A-Z]{2}-\d{4}$/u' |
+  npx --yes regex-for-humans --reverse -
+```
+
+## regex को वापस पढ़ें
+
+कोई ऐसा पैटर्न मिला जिसे कोई पढ़ नहीं पाता? `regexToRules` समर्थित regex को संपादन-योग्य नियमों में बदलता है, और वे नियम फिर उसी regex में कंपाइल होते हैं।
+
+```js
+import { regexToRules } from 'regex-for-humans';
+
+regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
+```
+
+```text
+start
+2 uppercase letter
+"-"
+4 digit
+end
+```
+
+वर्तमान स्रोत का रीडर मूल फ़्लैग बनाए रखता है। Unicode फ़्लैग न होने पर संपादन योग्य नियमों का व्यवहार बदल सकता है और वर्कशॉप इसकी सूचना देती है।
 
 ## नियम लिखें, regex पाएँ
 
@@ -40,25 +65,9 @@ end
 
 [![छह रेसिपी बारी-बारी से: नियम, कंपाइल हुआ regex, हर टुकड़े का अर्थ और उदाहरण में उसका मिलान](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-reel.svg)](https://othmaneblial.github.io/Regex-For-Humans/workshop/)
 
-## regex को वापस पढ़ें
+## असफल मिलान समझें
 
-कोई ऐसा पैटर्न मिला जिसे कोई पढ़ नहीं पाता? `regexToRules` समर्थित regex को संपादन-योग्य नियमों में बदलता है, और वे नियम फिर उसी regex में कंपाइल होते हैं।
-
-```js
-import { regexToRules } from 'regex-for-humans';
-
-regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
-```
-
-```text
-start
-2 uppercase letter
-"-"
-4 digit
-end
-```
-
-[वेबसाइट](https://othmaneblial.github.io/Regex-For-Humans/) पेस्ट किए गए किसी भी regex को वहीं समझाती है। असमर्थित सिंटैक्स उसकी स्थिति के साथ अस्वीकार होता है, चुपचाप हटाया नहीं जाता।
+इनवॉइस नंबर की जाँच दो अंकों के बाद A पर रुकती है। नियम को कम से कम पाँच अंक चाहिए। वर्कशॉप में उदाहरण खोलकर देखें कि मिलान कहाँ रुका। [असफल मिलान की व्याख्या देखें](../FAILURE_EXPLANATIONS.md).
 
 ## जो पकड़ें, उसे नाम दें
 
@@ -89,7 +98,7 @@ toRegExp(compile(rules)).exec('2026-10-10').groups;
 ## इंस्टॉल
 
 ```sh
-npm install regex-for-humans@preview
+npm install regex-for-humans
 ```
 
 ```js
@@ -101,10 +110,10 @@ console.log(toRegExp(result).test('123'));  // true
 ```
 
 ```sh
-printf 'start "ABC"\n3 digits\nend\n' | npx --yes --package=regex-for-humans@preview regex-for-humans --explain
+printf 'start "ABC"\n3 digits\nend\n' | npx --yes regex-for-humans --explain
 ```
 
-Node.js 22+, कोई रनटाइम निर्भरता नहीं, TypeScript घोषणाओं के साथ ESM। लाइब्रेरी, [कमांड लाइन](../CLI.md) और वर्कशॉप एक ही कंपाइलर साझा करते हैं। यह प्रीव्यू है (`0.1.0-dev.13`); [वर्कशॉप](https://othmaneblial.github.io/Regex-For-Humans/workshop/) को इंस्टॉल की ज़रूरत नहीं।
+Node.js 22+, कोई रनटाइम निर्भरता नहीं, TypeScript घोषणाओं के साथ ESM। लाइब्रेरी, [कमांड लाइन](../CLI.md) और वर्कशॉप एक ही कंपाइलर साझा करते हैं। [वर्कशॉप](https://othmaneblial.github.io/Regex-For-Humans/workshop/) को इंस्टॉल की ज़रूरत नहीं।
 
 ## शब्दावली एक नज़र में
 
@@ -121,7 +130,7 @@ Node.js 22+, कोई रनटाइम निर्भरता नहीं,
 
 `either { … }` जैसे ब्लॉक में कोष्ठकों के भीतर हर पंक्ति पर एक नियम होता है। [भाषा गाइड](../LANGUAGE.md) हर नियम, फ़्लैग, Unicode क्लास, lookaround और सीमा बताती है।
 
-## खोलने को तैयार 34 रेसिपी
+## खोलने को तैयार रेसिपी
 
 | रेसिपी | क्या जाँचती है |
 | --- | --- |
@@ -132,7 +141,7 @@ Node.js 22+, कोई रनटाइम निर्भरता नहीं,
 | [लॉग अंश से नामित फ़ील्ड निकालें](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=log-fields) | स्तर और कोड, नाम से |
 | [दोहराया गया शब्द पकड़ें](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=repeated-word) | एक शब्द, फिर वही शब्द |
 
-हर रेसिपी में ऐसे उदाहरण हैं जिन्हें मिलना चाहिए और जिन्हें नहीं मिलना चाहिए, और एक नोट कि वह क्या नहीं जाँचती। [सभी 34 रेसिपी](../RECIPES.md) और **35 स्वीकृत या अस्वीकृत मामलों** वाले चार [जटिल उदाहरण](../COMPLEX-EXAMPLES.md) देखें।
+हर रेसिपी में ऐसे उदाहरण हैं जिन्हें मिलना चाहिए और जिन्हें नहीं मिलना चाहिए, और एक नोट कि वह क्या नहीं जाँचती। [सभी रेसिपी](../RECIPES.md) और **35 स्वीकृत या अस्वीकृत मामलों** वाले चार [जटिल उदाहरण](../COMPLEX-EXAMPLES.md) देखें।
 
 ## आउटपुट पर भरोसा क्यों करें
 

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A lookahead checks what follows the current position without consuming it. Use (?=…) when the next part must be present and (?!…) when it must be absent.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>What does lookahead mean in a regex? · Regex For Humans</title>
+  <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/syntax/lookahead/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=0a4450bde1d9">
+  <link rel="stylesheet" href="../../reference.css">
+  <script src="../../theme.js"></script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">Regex For Humans</a>
+      <nav class="catalog-nav" aria-label="Main navigation"><a href="../../recipes.html">Recipes</a><a href="../../#playground">Reader</a></nav>
+    </div>
+  </header>
+  <main class="wrap reference" id="main" tabindex="-1">
+    <div class="section-head"><h1>What does lookahead mean in a regex?</h1><p>A lookahead checks what follows the current position without consuming it. Use (?=…) when the next part must be present and (?!…) when it must be absent.</p></div>
+    
+    
+    <section>
+      <h2>Example</h2>
+      <div class="reference-pattern"><code><span class="slash">/</span><span data-c="1">\d+</span><span data-c="s">(?=</span><span data-c="2"> USD</span><span data-c="s">)</span><span class="slash">/u</span></code></div>
+      <p>On <code>&quot;Cost 42 USD&quot;</code>, the match is <code>&quot;42&quot;</code>.</p>
+      
+      <p>On <code>&quot;Cost 42 EUR&quot;</code>, there is no match.</p>
+      <p><a class="text-link" href="../../workshop/#tests=eyJmb3JtYXQiOiJyZWdleC1mb3ItaHVtYW5zLXRlc3RzIiwidmVyc2lvbiI6MSwicnVsZXMiOiJkaWdpdHNcbmZvbGxvd2VkIGJ5IHtcbiAgXCIgVVNEXCJcbn0iLCJmbGFncyI6InUiLCJtb2RlIjoic2VhcmNoIiwiY2FzZXMiOlt7InRleHQiOiJDb3N0IDQyIFVTRCIsImV4cGVjdGVkIjp0cnVlfSx7InRleHQiOiJDb3N0IDQyIEVVUiIsImV4cGVjdGVkIjpmYWxzZX1dfQ">Try this example in the workshop ↗</a></p>
+    </section>
+    <figure class="reference-diagram" tabindex="0" aria-label="Scrollable railroad diagram"><img src="./diagram.svg" alt="Railroad diagram of the example above"></figure>
+    <section><h2>Common mistake</h2><p>If you put the currency inside a normal group after the digits, the currency becomes part of the match. The lookahead leaves it out, including the space before USD.</p></section>
+    <nav aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="../../syntax/non-capturing-group/">What does (?:…) mean in a regex?</a></li><li><a href="../../syntax/named-capture/">How do named capture groups work in JavaScript?</a></li><li><a href="../../syntax/backreference/">What does a backreference match?</a></li></ul></nav>
+  
+  </main>
+</body>
+</html>

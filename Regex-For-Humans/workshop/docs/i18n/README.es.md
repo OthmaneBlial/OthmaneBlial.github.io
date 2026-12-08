@@ -2,15 +2,40 @@
 
 [![Regex For Humans: la regex ^#[0-9A-Fa-f]{6}$ con el significado de cada fragmento en inglés sencillo debajo](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-banner.svg)](https://othmaneblial.github.io/Regex-For-Humans/)
 
-**Escribe regex en inglés sencillo. Lee cualquier regex de la misma forma.**
+**Escribe regex en inglés sencillo. Lee los patrones compatibles como reglas.**
 
 Reglas cortas en inglés se compilan en un `RegExp` nativo de JavaScript, con un fragmento visible por regla. Pega una regex y recupera las reglas.
 
-**[Probar el taller](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [Sitio web](https://othmaneblial.github.io/Regex-For-Humans/) · [Versión preliminar en npm](https://www.npmjs.com/package/regex-for-humans/v/0.1.0-dev.13) · [Sintaxis](../LANGUAGE.md)**
+**[Probar el taller](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [Sitio web](https://othmaneblial.github.io/Regex-For-Humans/) · [npm](https://www.npmjs.com/package/regex-for-humans) · [Sintaxis](../LANGUAGE.md)**
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · **Español** · [Français](README.fr.md) · [Português do Brasil](README.pt-BR.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [اردو](README.ur.md)
 
 </div>
+
+```sh
+printf '%s\n' '/^[A-Z]{2}-\d{4}$/u' |
+  npx --yes regex-for-humans --reverse -
+```
+
+## Lee una regex al revés
+
+¿Heredaste un patrón que nadie entiende? `regexToRules` convierte una regex compatible en reglas editables, que vuelven a compilarse en la misma regex.
+
+```js
+import { regexToRules } from 'regex-for-humans';
+
+regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
+```
+
+```text
+start
+2 uppercase letter
+"-"
+4 digit
+end
+```
+
+El lector del código actual conserva las opciones originales. Si falta la opción Unicode, el taller avisa cuando las reglas editables pueden cambiar el resultado.
 
 ## Escribe reglas, obtén una regex
 
@@ -40,25 +65,9 @@ Cada línea tiene un significado documentado y añade un fragmento a la regex, e
 
 [![Seis recetas por turnos: sus reglas, la regex compilada, el significado de cada fragmento y lo que coincidió en un ejemplo](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-reel.svg)](https://othmaneblial.github.io/Regex-For-Humans/workshop/)
 
-## Lee una regex al revés
+## Corregir una coincidencia fallida
 
-¿Heredaste un patrón que nadie entiende? `regexToRules` convierte una regex compatible en reglas editables, que vuelven a compilarse en la misma regex.
-
-```js
-import { regexToRules } from 'regex-for-humans';
-
-regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
-```
-
-```text
-start
-2 uppercase letter
-"-"
-4 digit
-end
-```
-
-El [sitio web](https://othmaneblial.github.io/Regex-For-Humans/) anota en el lugar cualquier regex que pegues. La sintaxis no compatible se rechaza indicando su posición; nunca se descarta en silencio.
+Al comprobar un número de factura, el patrón se detiene ante la A después de dos dígitos. La regla necesita al menos cinco. Abre el ejemplo en el taller para ver dónde se detuvo. [Ver las explicaciones de los fallos](../FAILURE_EXPLANATIONS.md).
 
 ## Nombra lo que capturas
 
@@ -89,7 +98,7 @@ Las capturas son grupos nativos de JavaScript. Escribe `same as capture "year"` 
 ## Instalación
 
 ```sh
-npm install regex-for-humans@preview
+npm install regex-for-humans
 ```
 
 ```js
@@ -101,10 +110,10 @@ console.log(toRegExp(result).test('123'));  // true
 ```
 
 ```sh
-printf 'start "ABC"\n3 digits\nend\n' | npx --yes --package=regex-for-humans@preview regex-for-humans --explain
+printf 'start "ABC"\n3 digits\nend\n' | npx --yes regex-for-humans --explain
 ```
 
-Node.js 22+, sin dependencias en tiempo de ejecución, ESM con declaraciones de TypeScript. La biblioteca, la [línea de comandos](../CLI.md) y el taller comparten un único compilador. Es una versión preliminar (`0.1.0-dev.13`); el [taller](https://othmaneblial.github.io/Regex-For-Humans/workshop/) no necesita instalación.
+Node.js 22+, sin dependencias en tiempo de ejecución, ESM con declaraciones de TypeScript. La biblioteca, la [línea de comandos](../CLI.md) y el taller comparten un único compilador. El [taller](https://othmaneblial.github.io/Regex-For-Humans/workshop/) no necesita instalación.
 
 ## El vocabulario de un vistazo
 
@@ -121,7 +130,7 @@ Node.js 22+, sin dependencias en tiempo de ejecución, ESM con declaraciones de 
 
 Los bloques como `either { … }` llevan una regla por línea dentro de las llaves. La [guía del lenguaje](../LANGUAGE.md) cubre cada regla, flag, clase Unicode, aserción y límite.
 
-## 34 recetas listas para abrir
+## Recetas listas para abrir
 
 | Receta | Qué comprueba |
 | --- | --- |
@@ -132,7 +141,7 @@ Los bloques como `either { … }` llevan una regla por línea dentro de las llav
 | [Extraer campos con nombre de un registro](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=log-fields) | Nivel y código, por nombre |
 | [Detectar una palabra repetida](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=repeated-word) | Una palabra y luego la misma palabra |
 
-Cada receta incluye ejemplos que deben y no deben coincidir, y una nota sobre lo que no comprueba. Consulta [las 34 recetas](../RECIPES.md) y cuatro [ejemplos complejos](../COMPLEX-EXAMPLES.md) con **35 casos aceptados o rechazados**.
+Cada receta incluye ejemplos que deben y no deben coincidir, y una nota sobre lo que no comprueba. Consulta [todas las recetas](../RECIPES.md) y cuatro [ejemplos complejos](../COMPLEX-EXAMPLES.md) con **35 casos aceptados o rechazados**.
 
 ## Por qué fiarte del resultado
 

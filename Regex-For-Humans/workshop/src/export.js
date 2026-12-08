@@ -1,11 +1,11 @@
-import { PATH_SEGMENT_EXCLUDED, PATH_SEGMENT_SOURCE } from "./ast.js?v=19abb3a01efd";
-import { compileAst } from "./compiler.js?v=19abb3a01efd";
-import { fail } from "./diagnostics.js?v=19abb3a01efd";
-import { LIMITS, parse } from "./parser.js?v=19abb3a01efd";
+import { PATH_SEGMENT_EXCLUDED, PATH_SEGMENT_SOURCE } from "./ast.js?v=229ec118cbd2";
+import { compileAst } from "./compiler.js?v=229ec118cbd2";
+import { fail } from "./diagnostics.js?v=229ec118cbd2";
+import { LIMITS, parse } from "./parser.js?v=229ec118cbd2";
 
 /** @typedef {import('../index.d.ts').ExportTarget} Target */
-/** @typedef {import('./ast.js?v=19abb3a01efd').RuleNode} Node */
-/** @typedef {import('./ast.js?v=19abb3a01efd').ClassMember} Member */
+/** @typedef {import('./ast.js?v=229ec118cbd2').RuleNode} Node */
+/** @typedef {import('./ast.js?v=229ec118cbd2').ClassMember} Member */
 /** @typedef {[number, number]} Interval */
 /** @typedef {{intervals: Interval[], strings: string[]}} Members */
 
@@ -148,7 +148,7 @@ function shorthand(value) {
   return /^\\[DWS]$/u.test(value) ? subtraction(SCALARS, ranges) : ranges;
 }
 
-/** @param {import('./ast.js?v=19abb3a01efd').Repetition|null} repetition @returns {[number, number]} */
+/** @param {import('./ast.js?v=229ec118cbd2').Repetition|null} repetition @returns {[number, number]} */
 function bounds(repetition) {
   if (!repetition) return [1, 1];
   if (repetition.kind === "exact") return [repetition.min, repetition.min];
@@ -157,7 +157,7 @@ function bounds(repetition) {
   return [repetition.kind === "oneOrMore" ? 1 : 0, Infinity];
 }
 
-/** @param {import('./ast.js?v=19abb3a01efd').Repetition|null} repetition */
+/** @param {import('./ast.js?v=229ec118cbd2').Repetition|null} repetition */
 function quantify(repetition) {
   if (!repetition) return "";
   const [lo, hi] = bounds(repetition);
@@ -195,6 +195,50 @@ function captureSet(nodes, mandatory, possibleOnly = false) {
   return result;
 }
 
+/** Controls and bidi characters must always remain escaped in generated snippets. */
+const UNSAFE_SNIPPET_CHAR = /[\p{Control}\u2028-\u202e\u2066-\u2069]/u;
+
+/** Escape a source string as a readable, injection-safe literal for each target language.
+ * @param {Target} target @param {string} source @param {string} flags @param {string} quoted
+ */
+function formatPattern(target, source, flags, quoted) {
+  const safe = !UNSAFE_SNIPPET_CHAR.test(source);
+  switch (target) {
+    case "javascript":
+    case "typescript":
+      return source.length > 0 && safe && !/<\/script/iu.test(source)
+        ? `/${source}/${flags}`
+        : `new RegExp(${quoted}, ${JSON.stringify(flags)})`;
+    case "python":
+      if (safe && !source.endsWith("\\")) {
+        if (!source.includes('"')) return `r"${source}"`;
+        if (!source.includes("'")) return `r'${source}'`;
+      }
+      return quoted;
+    case "rust":
+      if (safe) {
+        if (!source.includes('"')) return `r"${source}"`;
+        if (!source.includes('"#')) return `r#"${source}"#`;
+        if (!source.includes('"##')) return `r##"${source}"##`;
+      }
+      return quoted;
+    case "go":
+      return safe && !source.includes("`") ? `\`${source}\`` : quoted;
+    case "csharp":
+      return safe ? `@"${source.replaceAll('"', '""')}"` : quoted;
+    case "ruby":
+      return source.length > 0 && safe && !/#[{@$]/u.test(source) && !source.includes("/")
+        ? `/${source}/`
+        : `Regexp.new(${quoted})`;
+    case "php":
+      return safe
+        ? `'${`~${source}~${flags}`.replace(/\\(?=[\\']|$)|'/gu, (match) => `\\${match}`)}'`
+        : JSON.stringify(`~${source}~${flags}`);
+    case "java":
+      return quoted;
+  }
+}
+
 /** Generate quoted source code separately from the AST's target-engine translation.
  * @param {Target} target @param {string} source @param {string} flags
  */
@@ -209,25 +253,26 @@ function snippet(target, source, flags) {
       (c) =>
         `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}\\u${c.charCodeAt(1).toString(16).padStart(4, "0")}`,
     );
+  const pattern = formatPattern(target, source, flags, quoted);
   switch (target) {
     case "javascript":
-      return `const regex = new RegExp(${quoted}, ${JSON.stringify(flags)});`;
+      return `const regex = ${pattern};`;
     case "typescript":
-      return `const regex: RegExp = new RegExp(${quoted}, ${JSON.stringify(flags)});`;
+      return `const regex: RegExp = ${pattern};`;
     case "python":
-      return `import re\n\nregex = re.compile(${quoted})`;
+      return `import re\n\nregex = re.compile(${pattern})`;
     case "ruby":
-      return `regex = Regexp.new(${quoted})`;
+      return `regex = ${pattern}`;
     case "php":
-      return `<?php\n\n$regex = ${JSON.stringify(`~${source}~${flags}`)};`;
+      return `<?php\n\n$regex = ${pattern};`;
     case "csharp":
-      return `var regex = new System.Text.RegularExpressions.Regex(${quoted}, System.Text.RegularExpressions.RegexOptions.CultureInvariant, System.TimeSpan.FromMilliseconds(1200));`;
+      return `var regex = new System.Text.RegularExpressions.Regex(${pattern}, System.Text.RegularExpressions.RegexOptions.CultureInvariant, System.TimeSpan.FromMilliseconds(1200));`;
     case "java":
-      return `public final class RegexExample {\n    public static final java.util.regex.Pattern regex = java.util.regex.Pattern.compile(${quoted});\n}`;
+      return `public final class RegexExample {\n    public static final java.util.regex.Pattern regex = java.util.regex.Pattern.compile(${pattern});\n}`;
     case "go":
-      return `package main\n\nimport "regexp"\n\nfunc main() {\n    regex, err := regexp.Compile(${quoted})\n    if err != nil { panic(err) }\n    _ = regex\n}`;
+      return `package main\n\nimport "regexp"\n\nfunc main() {\n    regex, err := regexp.Compile(${pattern})\n    if err != nil { panic(err) }\n    _ = regex\n}`;
     case "rust":
-      return `use regex::Regex;\n\nfn main() -> Result<(), regex::Error> {\n    let _regex = Regex::new(${quoted})?;\n    Ok(())\n}`;
+      return `use regex::Regex;\n\nfn main() -> Result<(), regex::Error> {\n    let _regex = Regex::new(${pattern})?;\n    Ok(())\n}`;
   }
 }
 
@@ -309,12 +354,12 @@ export function exportRegex(rules, options = {}) {
     );
   }
 
-  /** @param {string} code @param {string} message @param {import('./ast.js?v=19abb3a01efd').Location} location @param {string} hint @returns {never} */
+  /** @param {string} code @param {string} message @param {import('./ast.js?v=229ec118cbd2').Location} location @param {string} hint @returns {never} */
   function unsupported(code, message, location, hint) {
     return fail(code, `${ENGINES[target]}: ${message}`, location, hint);
   }
 
-  /** @param {string} character @param {import('./ast.js?v=19abb3a01efd').Location} location */
+  /** @param {string} character @param {import('./ast.js?v=229ec118cbd2').Location} location */
   function scalar(character, location) {
     const cp = character.codePointAt(0);
     if (cp === undefined) throw new TypeError("An empty string is not a scalar.");
@@ -340,16 +385,51 @@ export function exportRegex(rules, options = {}) {
     return `\\x{${hex}}`;
   }
 
+  /** @param {number} cp @param {boolean} inClass */
+  function formatCodePoint(cp, inClass) {
+    if (cp === 0x09) return "\\t";
+    if (cp === 0x0a) return "\\n";
+    if (cp === 0x0d) return "\\r";
+    if (cp >= 0x20 && cp <= 0x7e) {
+      const char = String.fromCodePoint(cp);
+      const special = inClass
+        ? target === "php" || target === "rust"
+          ? /[\\[\]\-^&~]/u
+          : target === "ruby"
+            ? /[\\[\]\-^&/]/u
+            : /[\\[\]\-^&]/u
+        : target === "php"
+          ? /[\\^$.|?*+()[\]{}~]/u
+          : target === "ruby"
+            ? /[\\^$.|?*+()[\]{}/]/u
+            : /[\\^$.|?*+()[\]{}]/u;
+      return special.test(char) ? `\\${char}` : char;
+    }
+    return escapeScalar(cp);
+  }
+
   /** @param {Interval[]} ranges */
   function classSource(ranges) {
     if (!ranges.length)
       return target === "csharp"
         ? "[^\\u0000-\\uffff]"
         : `[^${escapeScalar(0)}-${escapeScalar(0x10ffff)}]`;
-    /** @param {Interval[]} entries */
-    const bracket = (entries) =>
-      `[${entries.map(([a, b]) => (a === b ? escapeScalar(a) : `${escapeScalar(a)}-${escapeScalar(b)}`)).join("")}]`;
-    if (target !== "csharp") return bracket(ranges);
+    /** @param {Interval[]} entries @param {boolean} [negated] */
+    const bracket = (entries, negated = false) =>
+      `[${negated ? "^" : ""}${entries
+        .map(([a, b]) =>
+          a === b
+            ? formatCodePoint(a, true)
+            : `${formatCodePoint(a, true)}-${formatCodePoint(b, true)}`,
+        )
+        .join("")}]`;
+    if (target !== "csharp") {
+      if (ranges.some(([, hi]) => hi === 0x10ffff)) {
+        const excluded = subtraction(SCALARS, ranges);
+        if (excluded.length > 0 && excluded.length < ranges.length) return bracket(excluded, true);
+      }
+      return bracket(ranges);
+    }
     const bmp = intersection(ranges, [
       [0, 0xd7ff],
       [0xe000, 0xffff],
@@ -368,10 +448,12 @@ export function exportRegex(rules, options = {}) {
         branches.push(escapeScalar(last) + bracket([[0xdc00, upper]]));
       }
     }
-    return `(?:${branches.join("|")})`;
+    return branches.length === 1 && branches[0].startsWith("[")
+      ? branches[0]
+      : `(?:${branches.join("|")})`;
   }
 
-  /** @param {string} value @param {import('./ast.js?v=19abb3a01efd').Location} location */
+  /** @param {string} value @param {import('./ast.js?v=229ec118cbd2').Location} location */
   function literal(value, location) {
     return [...value]
       .map((c) => {
@@ -379,12 +461,12 @@ export function exportRegex(rules, options = {}) {
         return target === "csharp" && cp > 0xffff
           ? escapeScalar(0xd800 + ((cp - 0x10000) >> 10)) +
               escapeScalar(0xdc00 + ((cp - 0x10000) & 1023))
-          : escapeScalar(cp);
+          : formatCodePoint(cp, false);
       })
       .join("");
   }
 
-  /** @param {Member[]} members @param {import('./ast.js?v=19abb3a01efd').ClassSetOperation} operation @param {boolean} negative @returns {Members} */
+  /** @param {Member[]} members @param {import('./ast.js?v=229ec118cbd2').ClassSetOperation} operation @param {boolean} negative @returns {Members} */
   function setMembers(members, operation, negative) {
     const sets = members.map((member) => {
       if (member.kind === "set")
@@ -497,8 +579,8 @@ export function exportRegex(rules, options = {}) {
     );
   }
 
-  /** @param {Node[]} nodes @param {Set<number>} guaranteed @param {number} repeatProduct @returns {string} */
-  function emit(nodes, guaranteed = new Set(), repeatProduct = 1) {
+  /** @param {Node[]} nodes @param {Set<number>} guaranteed @param {number} repeatProduct @param {boolean} [enclosed] @returns {string} */
+  function emit(nodes, guaranteed = new Set(), repeatProduct = 1, enclosed = false) {
     let result = "";
     for (const node of nodes) {
       let repetition = "repetition" in node ? node.repetition : null;
@@ -539,14 +621,21 @@ export function exportRegex(rules, options = {}) {
               "Make enclosed captures participate in every iteration or keep the ECMAScript target.",
             );
         }
-        const bodies = contents.map((part) => emit(part, new Set(guaranteed), product));
-        const opening =
-          node.kind === "group" && node.capturing
+        const canOmitParens =
+          node.kind === "group"
+            ? !node.capturing && !repetition
+            : enclosed && nodes.length === 1 && !repetition;
+        const bodies = contents.map((part) =>
+          emit(part, new Set(guaranteed), product, !canOmitParens && node.kind === "group"),
+        );
+        const opening = canOmitParens
+          ? ""
+          : node.kind === "group" && node.capturing
             ? target === "python" || target === "rust" || target === "go"
               ? `(?P<g${node.captureIndex}>`
               : `(?<g${node.captureIndex}>`
             : "(?:";
-        value = `${opening}${bodies.join("|")})`;
+        value = `${opening}${bodies.join("|")}${canOmitParens ? "" : ")"}`;
       } else if (node.kind === "assertion") {
         if (target === "rust" || target === "go")
           unsupported(
@@ -647,7 +736,7 @@ export function exportRegex(rules, options = {}) {
               node.referenceLocation,
               "Ensure the referenced capture participates on every path, or keep the ECMAScript target.",
             );
-        } else value = `(?:${reference})`;
+        } else value = reference;
       } else if (node.atomType === "unicodeProperty") {
         unsupported(
           "EXPORT_UNICODE_PROPERTY",
@@ -655,14 +744,25 @@ export function exportRegex(rules, options = {}) {
           node.propertyLocation,
           "Use explicit ranges/finite strings, or keep the ECMAScript target for native Unicode properties.",
         );
-      } else if (node.atomType === "literal") value = `(?:${literal(node.value, node.location)})`;
-      else if (node.atomType === "characterClass") {
+      } else if (node.atomType === "literal") {
+        const escapedLiteral = literal(node.value, node.location);
+        const codePoints = [...node.value];
+        const singleUnit =
+          codePoints.length === 1 &&
+          !(target === "csharp" && (codePoints[0].codePointAt(0) ?? 0) > 0xffff);
+        value = repetition && !singleUnit ? `(?:${escapedLiteral})` : escapedLiteral;
+      } else if (node.atomType === "characterClass") {
         const set = setMembers(node.members, node.operation ?? "union", node.negative);
         const strings = [...set.strings].sort((a, b) => [...b].length - [...a].length);
         const choices = strings.filter(Boolean).map((s) => literal(s, node.location));
         if (set.intervals.length) choices.push(classSource(set.intervals));
         if (strings.includes("")) choices.push("");
-        value = choices.length ? `(?:${choices.join("|")})` : classSource([]);
+        value =
+          choices.length === 0
+            ? classSource([])
+            : choices.length === 1 && set.intervals.length > 0 && strings.length === 0
+              ? choices[0]
+              : `(?:${choices.join("|")})`;
       } else if (node.atomType === "charSet") {
         const ranges = union(
           node.value.map((c) => {
@@ -686,8 +786,13 @@ export function exportRegex(rules, options = {}) {
     }
     return result;
   }
-  const prefix = target === "java" || target === "csharp" ? "(?<![\\uD800-\\uDBFF])" : "";
-  /** @param {Node[]} nodes @returns {import('./ast.js?v=19abb3a01efd').BoundaryNode|undefined} */
+  const startsAtInput =
+    parsed.nodes[0]?.kind === "anchor" &&
+    parsed.nodes[0].edge === "start" &&
+    parsed.nodes[0].mode === "input";
+  const prefix =
+    (target === "java" || target === "csharp") && !startsAtInput ? "(?<![\\uD800-\\uDBFF])" : "";
+  /** @param {Node[]} nodes @returns {import('./ast.js?v=229ec118cbd2').BoundaryNode|undefined} */
   function nullableBoundary(nodes) {
     for (const node of nodes) {
       if (node.kind === "boundary" && node.negative) return node;

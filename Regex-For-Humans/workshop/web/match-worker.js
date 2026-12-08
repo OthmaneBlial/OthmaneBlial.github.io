@@ -1,8 +1,8 @@
-import { escapeControls, quoteText } from "../src/display.js?v=19abb3a01efd";
-import { LIMITS } from "../src/limits.js?v=19abb3a01efd";
-import { expectationChecks, readExpectation } from "./expectations.js?v=19abb3a01efd";
-import { OUTPUT_LIMIT_MESSAGE, OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=19abb3a01efd";
-import { replaceBounded } from "./replacement.js?v=19abb3a01efd";
+import { escapeControls, quoteText } from "../src/display.js?v=229ec118cbd2";
+import { LIMITS } from "../src/limits.js?v=229ec118cbd2";
+import { expectationChecks, readExpectation } from "./expectations.js?v=229ec118cbd2";
+import { OUTPUT_LIMIT_MESSAGE, OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=229ec118cbd2";
+import { replaceBounded } from "./replacement.js?v=229ec118cbd2";
 
 /** @typedef {import("./worker-protocol.d.ts").TestRequest} TestRequest */
 /** @typedef {import("./worker-protocol.d.ts").WorkerReply} WorkerReply */
@@ -13,8 +13,8 @@ const MAX_TEXT_LENGTH = 2048;
 const MAX_MATCHES = 100;
 
 /** @param {MessageEvent<TestRequest>} event */
-self.onmessage = (event) => {
-  const { id, source, flags, mode, cases, captureCount } = event.data ?? {};
+self.onmessage = async (event) => {
+  const { id, source, flags, mode, cases, captureCount, diagnose } = event.data ?? {};
   try {
     if (
       typeof source !== "string" ||
@@ -27,6 +27,8 @@ self.onmessage = (event) => {
     if (!Array.isArray(cases) || cases.length > MAX_CASES || !["full", "search"].includes(mode)) {
       throw new Error("Invalid example test request.");
     }
+    if (diagnose !== undefined && (diagnose !== true || cases.length !== 1))
+      throw new Error("Diagnose one example at a time.");
     if (
       captureCount !== undefined &&
       (!Number.isSafeInteger(captureCount) || captureCount < 0 || captureCount > 100)
@@ -58,6 +60,9 @@ self.onmessage = (event) => {
         throw new Error("Detailed match expectations require capture metadata.");
       expectations.set(sample.id, expected);
     }
+    const diagnoseMatch = diagnose
+      ? (await import("./match-diagnosis.js?v=229ec118cbd2")).diagnoseMatch
+      : undefined;
     const explore = captureCount !== undefined;
     let indicesAvailable = false;
     if (explore) {
@@ -146,15 +151,28 @@ self.onmessage = (event) => {
         expected === undefined
           ? undefined
           : expectationChecks(expected, matches, replacement, !matchesTruncated);
+      const pass = actual === sample.expected && Object.values(checks ?? {}).every(Boolean);
       return {
         id: sample.id,
         actual,
-        pass: actual === sample.expected && Object.values(checks ?? {}).every(Boolean),
+        pass,
         detail,
         matchRange: match ? { start: match.index, end: match.index + match[0].length } : null,
         ...(checks === undefined ? {} : { checks }),
         ...(replacement === undefined ? {} : { replacement }),
         ...(preciseMatches ? { matchesTruncated } : {}),
+        ...(diagnoseMatch
+          ? {
+              diagnosis: pass
+                ? {}
+                : diagnoseMatch(
+                    new RegExp(source, flags),
+                    mode,
+                    { ...sample, expect: expected },
+                    actual,
+                  ),
+            }
+          : {}),
         ...(explore
           ? {
               matches,

@@ -1,7 +1,7 @@
-import { classMayContainStrings, classMayMatchEmpty, PATH_SEGMENT_SOURCE } from "./ast.js?v=19abb3a01efd";
-import { quoteText } from "./display.js?v=19abb3a01efd";
+import { classMayContainStrings, classMayMatchEmpty, PATH_SEGMENT_SOURCE } from "./ast.js?v=229ec118cbd2";
+import { quoteText } from "./display.js?v=229ec118cbd2";
 
-/** @param {import('./ast.js?v=19abb3a01efd').ClassMember} member @returns {string} */
+/** @param {import('./ast.js?v=229ec118cbd2').ClassMember} member @returns {string} */
 function describeClassMember(member) {
   if (member.kind === "range")
     return `code points ${quoteText(member.from)} through ${quoteText(member.to)} (inclusive)`;
@@ -26,7 +26,7 @@ function describeClassMember(member) {
   return quoteText(member.value);
 }
 
-/** @param {import('./ast.js?v=19abb3a01efd').Repetition|null} repetition @param {boolean} optional */
+/** @param {import('./ast.js?v=229ec118cbd2').Repetition|null} repetition @param {boolean} optional */
 function repetitionText(repetition, optional) {
   if (!repetition) return "";
   switch (repetition.kind) {
@@ -46,7 +46,7 @@ function repetitionText(repetition, optional) {
   }
 }
 
-/** @param {import('./ast.js?v=19abb3a01efd').RuleNode} node @param {string} flags @param {boolean} [hasFollowingRule] */
+/** @param {import('./ast.js?v=229ec118cbd2').RuleNode} node @param {string} flags @param {boolean} [hasFollowingRule] */
 export function explainNode(node, flags, hasFollowingRule = false) {
   const meaning = describeNode(node, flags, hasFollowingRule);
   if (node.kind === "anchor" || !node.repetition?.lazy) return meaning;
@@ -59,7 +59,7 @@ export function explainNode(node, flags, hasFollowingRule = false) {
   );
 }
 
-/** @param {import('./ast.js?v=19abb3a01efd').RuleNode} node @param {string} flags @param {boolean} hasFollowingRule */
+/** @param {import('./ast.js?v=229ec118cbd2').RuleNode} node @param {string} flags @param {boolean} hasFollowingRule */
 function describeNode(node, flags, hasFollowingRule) {
   if (node.kind === "boundary")
     return `${node.negative ? "Require the same" : "Require different"} word/non-word status on either side of the current position, without consuming characters. Word characters are ASCII letters, digits and underscore; input edges are non-word.${flags.includes("i") ? " With i, Unicode characters folding to ASCII word characters also count." : ""} This is not natural-language word segmentation.`;
@@ -73,7 +73,7 @@ function describeNode(node, flags, hasFollowingRule) {
   }
 
   const caseNote = flags.includes("i") ? ", ignoring case (i)" : "";
-  const optional = /^(?:lazy\s+)?optional\s/iu.test(node.text);
+  const optional = /^(?:lazy\s+)?(?:optional|maybe)\s/iu.test(node.text);
 
   if (node.kind === "backreference") {
     return (
@@ -183,6 +183,9 @@ function describeNode(node, flags, hasFollowingRule) {
       const shorthandMeanings = {
         [PATH_SEGMENT_SOURCE]:
           "Path segment character: excludes slash, backslash, NUL and line breaks.",
+        "[A-Za-z0-9]": flags.includes("i")
+          ? "ASCII letter or digit. With i, a few Unicode equivalents also match."
+          : "ASCII letter or digit.",
         "\\w":
           "Word character: ASCII letter, digit or underscore. With i, a few Unicode equivalents match.",
         "\\W": flags.includes("i")

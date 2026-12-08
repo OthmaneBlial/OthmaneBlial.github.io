@@ -1,6 +1,6 @@
-import { compile } from "../index.js?v=19abb3a01efd";
-import { escapeControls, quoteText } from "../src/display.js?v=19abb3a01efd";
-import { parseFixture } from "./fixtures.js?v=19abb3a01efd";
+import { compile } from "../index.js?v=229ec118cbd2";
+import { escapeControls, quoteText } from "../src/display.js?v=229ec118cbd2";
+import { parseFixture } from "./fixtures.js?v=229ec118cbd2";
 
 /** @param {string} text @param {string} language */
 function fenced(text, language) {
@@ -8,6 +8,36 @@ function fenced(text, language) {
   for (const run of text.matchAll(/`+/gu)) width = Math.max(width, run[0].length + 1);
   const delimiter = "`".repeat(width);
   return `${delimiter}${language}\n${text}\n${delimiter}`;
+}
+
+/** @param {string} text */
+function safeMarkdownText(text) {
+  return escapeControls(text).replace(
+    /[&<>|`[\]\\*_~]/gu,
+    (character) => `&#${character.charCodeAt(0)};`,
+  );
+}
+
+/** @param {import("../index.d.ts").RegexExplanation} reading */
+export function readingMarkdown(reading) {
+  const pattern = `/${reading.source}/${reading.flags}`;
+  const rows = reading.fragments.map(
+    ({ source, meaning }) =>
+      `| <code>${safeMarkdownText(source)}</code> | ${safeMarkdownText(meaning)} |`,
+  );
+  return (
+    [
+      fenced(escapeControls(pattern), "javascript"),
+      safeMarkdownText(reading.summary),
+      ["| Fragment | Meaning |", "| --- | --- |", ...rows].join("\n"),
+    ].join("\n\n") + "\n"
+  );
+}
+
+/** @param {import("../index.d.ts").RegexExplanation} reading @param {string} language */
+export function readingComment(reading, language) {
+  const comment = language === "python" || language === "ruby" ? "#" : "//";
+  return `${comment} ${escapeControls(reading.summary)}\n`;
 }
 
 /** Preserve JSON values while exposing controls without escaping formatting newlines.

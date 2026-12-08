@@ -4,25 +4,25 @@ import {
   PATH_SEGMENT_EXCLUDED,
   PATH_SEGMENT_SOURCE,
   UNICODE_STRING_PROPERTIES,
-} from "./ast.js?v=19abb3a01efd";
-import { fail } from "./diagnostics.js?v=19abb3a01efd";
-import { quoteText } from "./display.js?v=19abb3a01efd";
-import { LIMITS } from "./limits.js?v=19abb3a01efd";
+} from "./ast.js?v=229ec118cbd2";
+import { fail } from "./diagnostics.js?v=229ec118cbd2";
+import { quoteText } from "./display.js?v=229ec118cbd2";
+import { LIMITS } from "./limits.js?v=229ec118cbd2";
 
 export { LIMITS };
 
-/** @typedef {import('./ast.js?v=19abb3a01efd').Location} Location */
-/** @typedef {import('./ast.js?v=19abb3a01efd').Repetition} Repetition */
-/** @typedef {import('./ast.js?v=19abb3a01efd').AtomNode} AtomNode */
-/** @typedef {import('./ast.js?v=19abb3a01efd').ClassMember} ClassMember */
-/** @typedef {import('./ast.js?v=19abb3a01efd').ClassAtomNode} ClassAtomNode */
-/** @typedef {import('./ast.js?v=19abb3a01efd').GroupNode} GroupNode */
-/** @typedef {import('./ast.js?v=19abb3a01efd').AlternationNode} AlternationNode */
-/** @typedef {import('./ast.js?v=19abb3a01efd').AssertionNode} AssertionNode */
-/** @typedef {import('./ast.js?v=19abb3a01efd').BoundaryNode} BoundaryNode */
-/** @typedef {import('./ast.js?v=19abb3a01efd').BackreferenceNode} BackreferenceNode */
-/** @typedef {import('./ast.js?v=19abb3a01efd').RuleNode} RuleNode */
-/** @typedef {import('./ast.js?v=19abb3a01efd').ParsedRules} ParsedRules */
+/** @typedef {import('./ast.js?v=229ec118cbd2').Location} Location */
+/** @typedef {import('./ast.js?v=229ec118cbd2').Repetition} Repetition */
+/** @typedef {import('./ast.js?v=229ec118cbd2').AtomNode} AtomNode */
+/** @typedef {import('./ast.js?v=229ec118cbd2').ClassMember} ClassMember */
+/** @typedef {import('./ast.js?v=229ec118cbd2').ClassAtomNode} ClassAtomNode */
+/** @typedef {import('./ast.js?v=229ec118cbd2').GroupNode} GroupNode */
+/** @typedef {import('./ast.js?v=229ec118cbd2').AlternationNode} AlternationNode */
+/** @typedef {import('./ast.js?v=229ec118cbd2').AssertionNode} AssertionNode */
+/** @typedef {import('./ast.js?v=229ec118cbd2').BoundaryNode} BoundaryNode */
+/** @typedef {import('./ast.js?v=229ec118cbd2').BackreferenceNode} BackreferenceNode */
+/** @typedef {import('./ast.js?v=229ec118cbd2').RuleNode} RuleNode */
+/** @typedef {import('./ast.js?v=229ec118cbd2').ParsedRules} ParsedRules */
 
 /** @param {string} source @returns {string[]} */
 export function splitLines(source) {
@@ -82,6 +82,7 @@ export function validateSourceLength(source) {
 
 const SHORTHANDS = new Map([
   ["word", "\\w"],
+  ["alphanumeric", "[A-Za-z0-9]"],
   ["word character", "\\w"],
   ["word characters", "\\w"],
   ["not word", "\\W"],
@@ -103,17 +104,38 @@ const SHORTHANDS = new Map([
   ["path segment characters", PATH_SEGMENT_SOURCE],
 ]);
 
+const SHORTHAND_ALIASES = new Map([
+  ["a digit", "digit"],
+  ["number", "digit"],
+  ["numbers", "digits"],
+  ["whitespace", "space"],
+  ["capital letter", "uppercase letter"],
+  ["capital letters", "uppercase letters"],
+  ["letter or digit", "alphanumeric"],
+]);
+
+const PLURAL_SHORTHANDS = new Map([
+  ["digits", "digit"],
+  ["hex digits", "hex digit"],
+  ["letters", "letter"],
+  ["lowercase letters", "lowercase letter"],
+  ["uppercase letters", "uppercase letter"],
+  ["spaces", "space"],
+  ["word characters", "word character"],
+  ["path segment characters", "path segment character"],
+]);
+
 // Workshop suggestions use the parser's own vocabulary; acceptance still goes through parse.
-export const SHORTHAND_RULES = Object.freeze([...SHORTHANDS.keys()]);
+export const SHORTHAND_RULES = Object.freeze([...SHORTHANDS.keys(), ...SHORTHAND_ALIASES.keys()]);
 export const BACKREFERENCE_RULE = "same as capture";
 const BACKREFERENCE_PREFIX = new RegExp(`^${BACKREFERENCE_RULE}(?:\\s+|$)`, "iu");
 
-const START_ANCHOR = /^(line start|start)(?:,\s*|\s+|$)/i;
+const START_ANCHOR = /^(line start|start|(?:begins|starts) with)(?:,\s*|\s+|$)/i;
 const DUPLICATE_START_ANCHOR_MESSAGE = "Use only one start anchor.";
 const QUOTE_STYLES = /^['`“”‘’]/u;
 const QUOTE_HINT = 'Use JSON double quotes for quoted text, such as `"A"`.';
-const OPTIONAL_PREFIX = /^optional(?=\s|$)\s*/iu;
-const SEQUENCE_PREFIX = /^(zero or more|one or more)(?=\s|$)\s*/iu;
+const OPTIONAL_PREFIX = /^(?:optional|maybe)(?=\s|$)\s*/iu;
+const SEQUENCE_PREFIX = /^(zero or more|one or more|any number of)(?=\s|$)\s*/iu;
 const AT_LEAST_PREFIX = /^(at least(?:\s+|$))(?:(\S+)(?:\s+|$))?/iu;
 const AT_LEAST_HINT = "Use `at least 3 digits`, with the minimum count before the item.";
 const CAPTURE_NAME = /^[$_\p{ID_Start}](?:[$\p{ID_Continue}]|\u200c|\u200d)*$/u;
@@ -305,6 +327,43 @@ function readStringCodePoints(text, location, rawLine) {
   return points;
 }
 
+/** @param {string} text @param {Location} location @param {string} rawLine @param {RegExp} separator
+ * @returns {AtomNode[] | null}
+ */
+function readLiteralChoices(text, location, rawLine, separator) {
+  /** @type {AtomNode[]} */
+  const choices = [];
+  let cursor = 0;
+  while (text[cursor] === '"') {
+    const start = { line: location.line, column: location.column + cursor };
+    const quoted = readQuoted(rawLine.slice(start.column - 1), start);
+    if (!quoted.value) return null;
+    choices.push(
+      atom("literal", quoted.value, null, start, text.slice(cursor, cursor + quoted.length)),
+    );
+    cursor += quoted.length;
+    if (cursor === text.length) return choices.length > 1 ? choices : null;
+    const delimiter = separator.exec(text.slice(cursor));
+    if (!delimiter) return null;
+    cursor += delimiter[0].length;
+  }
+  return null;
+}
+
+/** @param {AtomNode[]} choices @param {Repetition|null} repetition @param {Location} location @param {string} text
+ * @returns {AlternationNode}
+ */
+function literalAlternation(choices, repetition, location, text) {
+  return {
+    kind: "alternation",
+    branches: choices.map((choice) => [choice]),
+    repetition,
+    location,
+    endLocation: { line: location.line, column: location.column + text.length },
+    text,
+  };
+}
+
 /** @param {string} text @param {Location} location @param {string} rawLine @returns {AtomNode|GroupNode|AlternationNode|AssertionNode|BoundaryNode|BackreferenceNode} */
 function parseAtom(text, location, rawLine) {
   const lazy = /^lazy(?:\s+|$)/iu.exec(text);
@@ -343,8 +402,14 @@ function parseItem(text, location, rawLine, inClass = false) {
   const optional = OPTIONAL_PREFIX.exec(remaining);
   const sequence = SEQUENCE_PREFIX.exec(remaining);
   const atLeast = AT_LEAST_PREFIX.exec(remaining);
-  const count = COUNT_PREFIX.exec(remaining);
-  const range = /^(between\s+)(\S+)(\s+and\s+)(\S+)\s+/iu.exec(remaining);
+  const exactPrefix = /^exactly\s+/iu.exec(remaining)?.[0].length ?? 0;
+  const count = COUNT_PREFIX.exec(remaining.slice(exactPrefix));
+  const minimum = /^([+-]?(?:\p{Nd}|\.\p{Nd})\S*)\s+or more(?:\s+|$)/iu.exec(remaining);
+  const ceiling = /^(up to\s+)(\S+)(?:\s+|$)/iu.exec(remaining);
+  const span = /^([+-]?(?:\p{Nd}|\.\p{Nd})\S*)(\s+to\s+)(\S+)\s+/iu.exec(remaining);
+  const range =
+    /^(between\s+)(\S+)(\s+and\s+)(\S+)\s+/iu.exec(remaining) ??
+    (span ? [span[0], "", ...span.slice(1)] : null);
   if (optional) {
     repetition = { kind: "range", min: 0, max: 1 };
     offset = optional[0].length;
@@ -358,7 +423,7 @@ function parseItem(text, location, rawLine, inClass = false) {
     }
   } else if (sequence) {
     repetition = {
-      kind: sequence[1].toLowerCase() === "zero or more" ? "zeroOrMore" : "oneOrMore",
+      kind: sequence[1].toLowerCase() === "one or more" ? "oneOrMore" : "zeroOrMore",
     };
     offset = sequence[0].length;
     if (offset === remaining.length) {
@@ -389,6 +454,19 @@ function parseItem(text, location, rawLine, inClass = false) {
     if (offset === remaining.length) {
       fail("INVALID_REPETITION", "A repetition modifier needs an item.", location, AT_LEAST_HINT);
     }
+  } else if (minimum) {
+    repetition = { kind: "atLeast", min: parseCount(minimum[1], location) };
+    offset = minimum[0].length;
+  } else if (ceiling) {
+    repetition = {
+      kind: "range",
+      min: 0,
+      max: parseCount(ceiling[2], {
+        line: location.line,
+        column: location.column + ceiling[1].length,
+      }),
+    };
+    offset = ceiling[0].length;
   } else if (range) {
     const min = parseCount(range[2], {
       line: location.line,
@@ -412,8 +490,11 @@ function parseItem(text, location, rawLine, inClass = false) {
     repetition = { kind: "range", min, max };
     offset = range[0].length;
   } else if (count) {
-    repetition = { kind: "exact", min: parseCount(count[1], location) };
-    offset = count[0].length;
+    repetition = {
+      kind: "exact",
+      min: parseCount(count[1], { line: location.line, column: location.column + exactPrefix }),
+    };
+    offset = exactPrefix + count[0].length;
   } else if (/^between(?:\s|$)/iu.test(remaining)) {
     fail(
       "INVALID_REPETITION",
@@ -437,6 +518,7 @@ function parseItem(text, location, rawLine, inClass = false) {
   const anotherAtLeast = AT_LEAST_PREFIX.test(remaining);
   if (
     COUNT_PREFIX.test(remaining) ||
+    /^(?:up to|exactly)(?:\s|$)/iu.test(remaining) ||
     anotherRange ||
     anotherOptional ||
     anotherSequence ||
@@ -839,8 +921,8 @@ function parseItem(text, location, rawLine, inClass = false) {
     };
   }
 
-  const textWithout = /^text without:\s*/i.exec(remaining);
-  if (textWithout || /^any text$/i.test(remaining)) {
+  const textWithout = /^(?:text without:\s*|anything until\s+(?="))/iu.exec(remaining);
+  if (textWithout || /^(?:any text|anything)$/iu.test(remaining)) {
     if (repetition) {
       fail(
         "DUPLICATE_REPETITION",
@@ -866,25 +948,24 @@ function parseItem(text, location, rawLine, inClass = false) {
   }
 
   if (/^any character$/i.test(remaining)) return atom("wildcard", ".", repetition, location, text);
-  for (const [phrase, token] of SHORTHANDS) {
-    if (remaining.toLowerCase() === phrase) {
-      if (
-        [
-          "digits",
-          "hex digits",
-          "letters",
-          "lowercase letters",
-          "uppercase letters",
-          "spaces",
-          "word characters",
-          "path segment characters",
-        ].includes(phrase) &&
-        !repetition
-      )
-        repetition = { kind: "oneOrMore" };
-      return atom("shorthand", token, repetition, location, text);
+  const normalized = remaining.toLowerCase();
+  const shorthand = SHORTHAND_ALIASES.get(normalized) ?? normalized;
+  const token = SHORTHANDS.get(shorthand);
+  if (token) {
+    const singular = PLURAL_SHORTHANDS.get(shorthand);
+    if (singular && optional) {
+      fail(
+        "AMBIGUOUS_OPTIONAL",
+        "An optional plural could mean zero or one item, or zero or more.",
+        location,
+        `Use \`optional ${singular}\` or \`zero or more ${shorthand}\`.`,
+      );
     }
+    if (singular && !repetition) repetition = { kind: "oneOrMore" };
+    return atom("shorthand", token, repetition, location, text);
   }
+  if (normalized === "tab" || normalized === "newline" || normalized === "new line")
+    return atom("literal", normalized === "tab" ? "\t" : "\n", repetition, location, text);
 
   if (remaining.startsWith('"')) {
     const quoted = readQuoted(rawLine.slice(location.column - 1 + offset), {
@@ -893,6 +974,15 @@ function parseItem(text, location, rawLine, inClass = false) {
     });
     if (quoted.length !== remaining.length) {
       const trailing = remaining.slice(quoted.length);
+      if (!inClass && /^\s+or\s+"/iu.test(trailing)) {
+        const choices = readLiteralChoices(
+          remaining,
+          { line: location.line, column: location.column + offset },
+          rawLine,
+          /^\s+or\s+/iu,
+        );
+        if (choices) return literalAlternation(choices, repetition, location, text);
+      }
       const leadingWhitespace = trailing.length - trailing.trimStart().length;
       fail("TRAILING_TEXT", "Unexpected text after the quoted literal.", {
         line: location.line,
@@ -910,23 +1000,26 @@ function parseItem(text, location, rawLine, inClass = false) {
     return atom("literal", quoted.value, repetition, location, text);
   }
 
-  const listPrefix = /^(one of:|none of:)\s*/i.exec(remaining);
+  const listPrefix = /^(one of:|none of:|anything except(?=\s+"))\s*/iu.exec(remaining);
   if (listPrefix) {
-    const values = readCharacterList(
-      remaining.slice(listPrefix[0].length),
-      {
-        line: location.line,
-        column: location.column + offset + listPrefix[0].length,
-      },
-      rawLine,
-    );
+    const items = remaining.slice(listPrefix[0].length);
+    const itemsLocation = {
+      line: location.line,
+      column: location.column + offset + listPrefix[0].length,
+    };
+    if (!inClass && listPrefix[1].toLowerCase() === "one of:" && items.startsWith('"')) {
+      const choices = readLiteralChoices(items, itemsLocation, rawLine, /^\s*,\s*/u);
+      if (choices?.some((choice) => choice.atomType === "literal" && [...choice.value].length > 1))
+        return literalAlternation(choices, repetition, location, text);
+    }
+    const values = readCharacterList(items, itemsLocation, rawLine);
     return atom(
       "charSet",
       values,
       repetition,
       location,
       text,
-      listPrefix[1].toLowerCase() === "none of:",
+      listPrefix[1].toLowerCase() !== "one of:",
     );
   }
 
@@ -934,23 +1027,25 @@ function parseItem(text, location, rawLine, inClass = false) {
     "UNKNOWN_RULE",
     `Unsupported rule: ${quoteText(text)}.`,
     { line: location.line, column: location.column + offset },
-    QUOTE_STYLES.test(remaining)
-      ? QUOTE_HINT
-      : /^hex(?:\s|$)/i.test(remaining)
-        ? "Use `hex digit` for one character or `hex digits` for one or more."
-        : /^lowercase(?:\s|$)/i.test(remaining)
-          ? "Use `lowercase letter` for one ASCII lowercase letter or `lowercase letters` for one or more."
-          : /^uppercase(?:\s|$)/i.test(remaining)
-            ? "Use `uppercase letter` for one ASCII uppercase letter or `uppercase letters` for one or more."
-            : /^letters?(?:\s|$)/i.test(remaining)
-              ? "Use `letter` for one ASCII letter or `letters` for one or more."
-              : /^path(?:\s|$)/i.test(remaining)
-                ? "Use `path segment character` for one character or `path segment characters` for one or more."
-                : /^spaces?(?:\s|$)/i.test(remaining)
-                  ? "Use `space` for one whitespace character or `spaces` for one or more, including line breaks."
-                  : /^words?(?:\s|$)/i.test(remaining)
-                    ? "Use `word character` for one ASCII letter, digit or underscore, or `word characters` for one or more."
-                    : "Try `line start`, `any text` or `3 digits`.",
+    /^repeat\s+"/iu.test(remaining)
+      ? `Use \`same as capture ${remaining.replace(/^repeat\s+/iu, "")}\` to match the text stored in a capture.`
+      : QUOTE_STYLES.test(remaining)
+        ? QUOTE_HINT
+        : /^hex(?:\s|$)/i.test(remaining)
+          ? "Use `hex digit` for one character or `hex digits` for one or more."
+          : /^lowercase(?:\s|$)/i.test(remaining)
+            ? "Use `lowercase letter` for one ASCII lowercase letter or `lowercase letters` for one or more."
+            : /^uppercase(?:\s|$)/i.test(remaining)
+              ? "Use `uppercase letter` for one ASCII uppercase letter or `uppercase letters` for one or more."
+              : /^letters?(?:\s|$)/i.test(remaining)
+                ? "Use `letter` for one ASCII letter or `letters` for one or more."
+                : /^path(?:\s|$)/i.test(remaining)
+                  ? "Use `path segment character` for one character or `path segment characters` for one or more."
+                  : /^spaces?(?:\s|$)/i.test(remaining)
+                    ? "Use `space` for one whitespace character or `spaces` for one or more, including line breaks."
+                    : /^words?(?:\s|$)/i.test(remaining)
+                      ? "Use `word character` for one ASCII letter, digit or underscore, or `word characters` for one or more."
+                      : "Try `line start`, `any text` or `3 digits`.",
   );
 }
 
@@ -1212,6 +1307,14 @@ export function parse(source) {
       if (START_ANCHOR.test(text)) {
         fail("DUPLICATE_ANCHOR", DUPLICATE_START_ANCHOR_MESSAGE, location());
       }
+      if (!text && phrase.toLowerCase().endsWith(" with")) {
+        fail(
+          "MISSING_PREFIX",
+          "Write an item after starts with.",
+          location(),
+          'Use `starts with "INV-"` or `start` on its own.',
+        );
+      }
       if (!text) continue;
     }
 
@@ -1226,17 +1329,27 @@ export function parse(source) {
     }
     if (sawEnd) fail("MISPLACED_ANCHOR", "End anchor must be the last rule.", location());
 
+    const ending = /^ends with\s+/iu.exec(text);
+    const endingLocation = location();
+    if (ending) {
+      text = text.slice(ending[0].length);
+      column += ending[0].length;
+    }
     const node = parseAtom(text, location(), raw);
+    const isGroup =
+      node.kind === "group" || node.kind === "alternation" || node.kind === "assertion";
+    const inlineChoice = node.kind === "alternation" && node.branches.length > 0;
+    if (ending && ((isGroup && !inlineChoice) || node.kind === "boundary"))
+      fail("INVALID_ENDING", "Use an item after ends with.", endingLocation);
     if (node.kind === "atom" && node.atomType === "characterClass" && node.operation)
       index = readSetBlock(node, lines, index, groups.length);
-    if (node.kind === "group" || node.kind === "alternation" || node.kind === "assertion") {
-      if (groups.length >= LIMITS.groupDepth) {
-        fail(
-          "GROUP_DEPTH_LIMIT",
-          `Groups cannot nest more than ${LIMITS.groupDepth} levels.`,
-          location(),
-        );
-      }
+    if (isGroup && groups.length >= LIMITS.groupDepth)
+      fail(
+        "GROUP_DEPTH_LIMIT",
+        `Groups cannot nest more than ${LIMITS.groupDepth} levels.`,
+        location(),
+      );
+    if (isGroup && !inlineChoice) {
       if (node.kind === "group" && node.capturing) {
         node.captureIndex = ++captureCount;
         captures.push(node);
@@ -1258,6 +1371,11 @@ export function parse(source) {
       nodes.push(node);
       if (node.kind === "backreference")
         references.push({ node, openGroups: groups.map((frame) => frame.node) });
+      if (ending) {
+        anchorMode = anchorMode === "line" ? "mixed" : (anchorMode ?? "input");
+        nodes.push(anchor("end", "input", endingLocation, ending[0].trimEnd()));
+        sawEnd = true;
+      }
     }
   }
 

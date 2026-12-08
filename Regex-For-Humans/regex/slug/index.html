@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Match lowercase ASCII letters and digits, with single hyphens between words. Test generated slugs for collisions in your application.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>JavaScript regex for a URL slug · Regex For Humans</title>
+  <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/regex/slug/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=0a4450bde1d9">
+  <link rel="stylesheet" href="../../reference.css">
+  <script src="../../theme.js"></script>
+  <script type="module" src="../../recipe-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">Regex For Humans</a>
+      <nav class="catalog-nav" aria-label="Main navigation"><a href="../../recipes.html">Recipes</a><a href="../../#playground">Reader</a></nav>
+    </div>
+  </header>
+  <main class="wrap reference" id="main" tabindex="-1">
+    <div class="section-head"><h1>JavaScript regex for a URL slug</h1><p>Match lowercase ASCII letters and digits, with single hyphens between words. Test generated slugs for collisions in your application.</p></div>
+        <div class="reference-pattern"><code id="recipe-pattern" dir="ltr"><span class="slash">/</span><span data-c="a">^</span><span data-c="1">[a-z\d]+</span><span data-c="s">(?:</span><span data-c="2">-</span><span data-c="3">[a-z\d]+</span><span data-c="s">)*</span><span data-c="a">$</span><span class="slash">/u</span></code><button class="button" type="button" id="copy-pattern" hidden>Copy regex</button></div>
+    <p id="copy-status" role="status"></p>
+    <section aria-labelledby="tester-title">
+      <h2 id="tester-title">Try it on text</h2>
+      <form id="recipe-test" data-source="^[a-z\d]+(?:-[a-z\d]+)*$" data-flags="u" data-mode="full" data-captures="0">
+        <label for="test-text">Test text</label>
+        <textarea id="test-text" maxlength="2000" rows="2" spellcheck="false" disabled>hello-world</textarea>
+        <button class="button" type="submit" disabled>Test</button>
+        <output for="test-text" role="status">Matched &quot;hello-world&quot; at index 0.</output>
+      </form>
+      <noscript><p>Editing and testing text requires JavaScript. The verified examples below are available as text.</p></noscript>
+      <p><a class="text-link" href="../../workshop/?example=slug">Open editable rules and tests in the workshop ↗</a></p>
+    </section>
+    <section aria-labelledby="reads-title">
+      <h2 id="reads-title">Read each part</h2>
+      <ol class="reference-reading">
+          <li><code data-c="a">^</code> <span>start</span></li>
+          <li><code data-c="1">[a-z\d]+</code> <span>one or more character class: range &quot;a&quot; to &quot;z&quot;, digit</span></li>
+          <li><code data-c="s">(?:</code> <span>zero or more group {</span></li>
+          <li><code data-c="2">-</code> <span>&quot;-&quot;</span></li>
+          <li><code data-c="3">[a-z\d]+</code> <span>one or more character class: range &quot;a&quot; to &quot;z&quot;, digit</span></li>
+          <li><code data-c="s">)*</code> <span>}</span></li>
+          <li><code data-c="a">$</code> <span>end</span></li>
+      </ol>
+    </section>
+    <section aria-labelledby="examples-title">
+      <h2 id="examples-title">Examples and limits</h2>
+      <div class="reference-examples"><div><h3>Matches</h3><ul><li><code>&quot;hello-world&quot;</code></li><li><code>&quot;release-2026&quot;</code></li><li><code>&quot;7&quot;</code></li></ul></div><div><h3>Rejects</h3><ul><li><code>&quot;Hello&quot;</code></li><li><code>&quot;-hello&quot;</code></li><li><code>&quot;hello-&quot;</code></li><li><code>&quot;hello--world&quot;</code></li><li><code>&quot;&quot;</code></li></ul></div></div>
+      <p>ASCII letters and digits separated by single hyphens; no leading, trailing or repeated hyphen. Ignore case broadens the letter set.</p>
+    </section>
+    <section aria-labelledby="languages-title">
+      <h2 id="languages-title">Use it in another language</h2>
+      <details><summary>Python</summary><pre><code>import re
+
+regex = re.compile(r&quot;\A[0-9a-z]+(?:-[0-9a-z]+)*\Z&quot;)</code></pre></details>
+        <details><summary>Go</summary><pre><code>package main
+
+import &quot;regexp&quot;
+
+func main() {
+    regex, err := regexp.Compile(`\A[0-9a-z]+(?:-[0-9a-z]+)*\z`)
+    if err != nil { panic(err) }
+    _ = regex
+}</code></pre></details>
+        <details><summary>Java</summary><pre><code>public final class RegexExample {
+    public static final java.util.regex.Pattern regex = java.util.regex.Pattern.compile(&quot;\\A[0-9a-z]+(?:-[0-9a-z]+)*\\z&quot;);
+}</code></pre></details>
+    </section>
+    <nav aria-label="Related recipes"><h2>Related recipes</h2><ul><li><a href="../url/">JavaScript regex for HTTP and HTTPS URLs</a></li><li><a href="../after-last-slash/">JavaScript regex for everything after the last slash</a></li></ul></nav>
+  
+  </main>
+</body>
+</html>

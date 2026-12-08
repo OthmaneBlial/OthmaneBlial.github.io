@@ -722,23 +722,331 @@ export const translations = {
     "¿Ya tienes una regex? Tradúcela ↙",
     "Vous avez déjà une regex ? Traduisez-la ↙",
   ],
-  "Paste a JavaScript regex literal with": [
-    "粘贴带有以下标志的 JavaScript 正则字面量：",
-    "Pega una regex literal de JavaScript con",
-    "Collez une regex littérale JavaScript avec",
+  "Paste a JavaScript regex literal such as": [
+    "粘贴 JavaScript 正则字面量，例如",
+    "Pega una regex literal de JavaScript como",
+    "Collez une regex littérale JavaScript, par exemple",
   ],
   or: ["或", "o", "ou"],
   ", such as": ["，例如", ", como", ", par exemple"],
-  ". Supported patterns become editable rules with their flags; unsupported syntax is explained. Limit: 16,392 UTF-16 code units, including outer whitespace. Press Ctrl/Cmd + Enter in this field to translate.":
+  ". Supported patterns become editable rules. The translator flags possible changes in Unicode matching. Limit: 16,392 UTF-16 code units, including outer whitespace. Press Ctrl/Cmd + Enter in this field to translate.":
     [
-      "。支持的模式会转换为可编辑规则，并保留标志；不支持的语法会给出说明。限制为 16,392 个 UTF-16 代码单元，包括首尾空白。在此字段按 Ctrl/Cmd + Enter 进行转换。",
-      ". Los patrones admitidos se convierten en reglas editables con sus indicadores; la sintaxis no admitida se explica. Límite: 16.392 unidades UTF-16, incluidos los espacios exteriores. Pulsa Ctrl/Cmd + Enter en este campo para traducir.",
-      ". Les motifs pris en charge deviennent des règles modifiables avec leurs indicateurs ; la syntaxe non prise en charge est expliquée. Limite : 16 392 unités UTF-16, espaces extérieurs inclus. Appuyez sur Ctrl/Cmd + Entrée dans ce champ pour traduire.",
+      "。支持的模式会转换成可编辑规则。转换器会提示 Unicode 匹配可能出现的变化。限制为 16,392 个 UTF-16 代码单元，包括首尾空白。在此字段按 Ctrl/Cmd + Enter 进行转换。",
+      ". Los patrones admitidos se convierten en reglas editables. El traductor indica posibles cambios al activar Unicode. Límite: 16.392 unidades UTF-16, incluidos los espacios exteriores. Pulsa Ctrl/Cmd + Enter en este campo para traducir.",
+      ". Les motifs pris en charge deviennent des règles modifiables. La traduction signale les différences possibles dues au mode Unicode. Limite de 16 392 unités UTF-16, espaces extérieurs inclus. Appuyez sur Ctrl/Cmd + Entrée dans ce champ pour traduire.",
+    ],
+  "The editable rules use Unicode. Character counts and case-insensitive matches can differ from the original.":
+    [
+      "可编辑规则使用 Unicode 模式。字符计数和不区分大小写的匹配可能与原正则不同。",
+      "Las reglas editables usan Unicode. El recuento de caracteres y las coincidencias sin distinguir mayúsculas pueden cambiar.",
+      "Les règles modifiables utilisent Unicode. Le comptage des caractères et les correspondances sans distinction de casse peuvent changer.",
+    ],
+  "The editable rules use Unicode. An emoji counts as one character there and can span two matching units in the original.":
+    [
+      "可编辑规则使用 Unicode 模式。一个表情符号算一个字符，但原正则可能把它视为两个匹配单位。",
+      "Las reglas editables usan Unicode. Un emoji cuenta como un carácter en las reglas y puede ocupar dos unidades en el patrón original.",
+      "Les règles modifiables utilisent Unicode. Un emoji compte pour un caractère dans les règles et peut occuper deux unités dans le motif d’origine.",
+    ],
+  "The editable rules use Unicode. Case-insensitive matching can differ for some non-ASCII letters.":
+    [
+      "可编辑规则使用 Unicode 模式。部分非 ASCII 字母的不区分大小写匹配可能不同。",
+      "Las reglas editables usan Unicode. Algunas letras fuera de ASCII se pueden comparar de forma diferente con el indicador i.",
+      "Les règles modifiables utilisent Unicode. Avec l’indicateur i, le traitement de certaines lettres hors ASCII peut changer.",
     ],
   "JavaScript regex literal": [
     "JavaScript 正则字面量",
     "Regex literal de JavaScript",
     "Regex littérale JavaScript",
+  ],
+  "Regex workshop": ["正则工作台", "Taller de expresiones regulares", "Atelier regex"],
+  "Download reading image": [
+    "下载解读图片",
+    "Descargar imagen de la explicación",
+    "Télécharger l’image de la lecture",
+  ],
+  "Reading image ready.": [
+    "解读图片已就绪。",
+    "La imagen está lista.",
+    "L’image de la lecture est prête.",
+  ],
+  "This reading is too long to save as one image. Copy the Markdown reading instead.": [
+    "解读过长，无法保存为一张图片。可以复制 Markdown 格式的解读。",
+    "La explicación es demasiado larga para una sola imagen. Puedes copiarla en Markdown.",
+    "La lecture est trop longue pour une seule image. Vous pouvez la copier en Markdown.",
+  ],
+  Replace: ["替换", "Reemplazar", "Remplacer"],
+  "Find and replace": ["查找与替换", "Buscar y reemplazar", "Rechercher et remplacer"],
+  "Start from a replacement": ["使用替换示例", "Empezar con un ejemplo", "Partir d’un exemple"],
+  "Current pattern": ["当前表达式", "Expresión actual", "Expression actuelle"],
+  "Text to change": ["待修改的文本", "Texto que quieres cambiar", "Texte à modifier"],
+  "Replace with": ["替换为", "Reemplazar por", "Remplacer par"],
+  "Use a named capture such as {last} in the replacement. Text stays in this browser.": [
+    "在替换文本中使用 {last} 等命名捕获。文本保留在此浏览器中。",
+    "Usa una captura con nombre como {last} en el reemplazo. El texto se queda en este navegador.",
+    "Utilisez une capture nommée comme {last} dans le remplacement. Le texte reste dans ce navigateur.",
+  ],
+  "Replace all matches": [
+    "替换所有匹配项",
+    "Reemplazar todas las coincidencias",
+    "Remplacer toutes les occurrences",
+  ],
+  "Preview replacement": [
+    "预览替换",
+    "Previsualizar el reemplazo",
+    "Prévisualiser le remplacement",
+  ],
+  "Replacement preview": ["替换预览", "Vista previa del reemplazo", "Aperçu du remplacement"],
+  Before: ["替换前", "Antes", "Avant"],
+  After: ["替换后", "Después", "Après"],
+  "JavaScript pattern used": [
+    "使用的 JavaScript 表达式",
+    "Expresión JavaScript usada",
+    "Expression JavaScript utilisée",
+  ],
+  "Replacement format": ["替换格式", "Formato del reemplazo", "Format du remplacement"],
+  "Python (same capture names)": [
+    "Python（相同的捕获名称）",
+    "Python (mismos nombres de captura)",
+    "Python (mêmes noms de capture)",
+  ],
+  "Numbered groups": ["编号捕获组", "Grupos numerados", "Groupes numérotés"],
+  "Copy replacement": ["复制替换文本", "Copiar el reemplazo", "Copier le remplacement"],
+  "Copy result": ["复制结果", "Copiar el resultado", "Copier le résultat"],
+  "Swap first and last names": [
+    "交换名和姓",
+    "Intercambiar nombre y apellido",
+    "Inverser le prénom et le nom",
+  ],
+  "Wrap each line in quotes": [
+    "为每行添加引号",
+    "Poner cada línea entre comillas",
+    "Mettre chaque ligne entre guillemets",
+  ],
+  "Add a prefix to each line": [
+    "为每行添加前缀",
+    "Añadir un prefijo a cada línea",
+    "Ajouter un préfixe à chaque ligne",
+  ],
+  "Put the year first in a date": [
+    "将日期中的年份放在最前面",
+    "Poner primero el año en una fecha",
+    "Placer l’année en premier dans une date",
+  ],
+  "Remove blank lines": ["删除空行", "Eliminar líneas en blanco", "Supprimer les lignes vides"],
+  "Numbered replacement is unavailable for this template.": [
+    "此模板不支持编号替换。",
+    "Este patrón de reemplazo no admite grupos numerados.",
+    "Ce modèle ne permet pas le remplacement avec des groupes numérotés.",
+  ],
+  "This text exceeds 2,048 UTF-16 code units. Shorten it to preview replacements.": [
+    "文本超过 2,048 个 UTF-16 代码单元。请缩短文本以预览替换。",
+    "El texto supera las 2048 unidades UTF-16. Acórtalo para previsualizar el reemplazo.",
+    "Le texte dépasse 2 048 unités UTF-16. Raccourcissez-le pour prévisualiser le remplacement.",
+  ],
+  "The replacement made no changes.": [
+    "替换没有更改任何内容。",
+    "El reemplazo no produjo cambios.",
+    "Le remplacement n’a rien changé.",
+  ],
+  "Replacement preview ready.": [
+    "替换预览已就绪。",
+    "La vista previa está lista.",
+    "L’aperçu du remplacement est prêt.",
+  ],
+  "Clipboard access was blocked. Select the result to copy it.": [
+    "无法访问剪贴板。请选择结果后复制。",
+    "Se bloqueó el portapapeles. Selecciona el resultado para copiarlo.",
+    "L’accès au presse-papiers est bloqué. Sélectionnez le résultat pour le copier.",
+  ],
+  Extract: ["提取", "Extraer", "Extraire"],
+  "Extract matches from text": [
+    "从文本中提取匹配项",
+    "Extraer coincidencias del texto",
+    "Extraire les correspondances du texte",
+  ],
+  "Text to extract from": ["待提取的文本", "Texto para extraer", "Texte à analyser"],
+  "Uses your current regex. Up to 2,048 UTF-16 code units and 100 matches. Your text stays in this browser.":
+    [
+      "使用当前正则表达式。最多 2,048 个 UTF-16 代码单元和 100 个匹配项。文本保留在此浏览器中。",
+      "Usa la expresión actual. Hasta 2048 unidades UTF-16 y 100 coincidencias. Tu texto se queda en este navegador.",
+      "Utilise l’expression actuelle. Jusqu’à 2 048 unités UTF-16 et 100 correspondances. Votre texte reste dans ce navigateur.",
+    ],
+  "Extract matches": ["提取匹配项", "Extraer coincidencias", "Extraire les correspondances"],
+  "Copy as CSV": ["复制为 CSV", "Copiar como CSV", "Copier en CSV"],
+  "Copy as JSON": ["复制为 JSON", "Copiar como JSON", "Copier en JSON"],
+  "Extracted matches": ["已提取的匹配项", "Coincidencias extraídas", "Correspondances extraites"],
+  Match: ["匹配项", "Coincidencia", "Correspondance"],
+  "No match": ["未找到匹配项", "Sin coincidencias", "Aucune correspondance"],
+  "Extracted {count} matches.": [
+    "已提取 {count} 个匹配项。",
+    "Coincidencias extraídas: {count}.",
+    "Correspondances extraites : {count}.",
+  ],
+  "This text exceeds 2,048 UTF-16 code units. Shorten it to extract matches.": [
+    "文本超过 2,048 个 UTF-16 代码单元。请缩短文本后再提取。",
+    "El texto supera las 2048 unidades UTF-16. Acórtalo para extraer coincidencias.",
+    "Le texte dépasse 2 048 unités UTF-16. Raccourcissez-le pour extraire les correspondances.",
+  ],
+  "100-match limit reached. The table contains the first 100 matches.": [
+    "已达到 100 项上限。表格包含前 100 个匹配项。",
+    "Se alcanzó el límite de 100 coincidencias. La tabla contiene las 100 primeras.",
+    "La limite de 100 correspondances est atteinte. Le tableau contient les 100 premières.",
+  ],
+  "Clipboard access was blocked. Select the table to copy it.": [
+    "无法访问剪贴板。请选择表格后复制。",
+    "Se bloqueó el acceso al portapapeles. Selecciona la tabla para copiarla.",
+    "L’accès au presse-papiers est bloqué. Sélectionnez le tableau pour le copier.",
+  ],
+  "Paste a regex, write rules, or look up a recipe": [
+    "粘贴正则、编写规则或查找配方",
+    "Pega una regex, escribe reglas o busca una receta",
+    "Collez une regex, écrivez des règles ou cherchez une recette",
+  ],
+  "Use as": ["使用方式", "Usar como", "Utiliser comme"],
+  "Detect automatically": ["自动识别", "Detectar automáticamente", "Détection automatique"],
+  "JavaScript regex": ["JavaScript 正则", "Regex de JavaScript", "Regex JavaScript"],
+  "English rules": ["英文规则", "Reglas en inglés", "Règles en anglais"],
+  "Recipe search": ["搜索配方", "Búsqueda de recetas", "Recherche de recettes"],
+  Open: ["打开", "Abrir", "Ouvrir"],
+  "Read as a JavaScript regex.": [
+    "按 JavaScript 正则解读。",
+    "Leer como una regex de JavaScript.",
+    "Lire comme une regex JavaScript.",
+  ],
+  "Use as English rules.": [
+    "作为英文规则使用。",
+    "Usar como reglas en inglés.",
+    "Utiliser comme règles en anglais.",
+  ],
+  "Search the recipes.": ["搜索配方。", "Buscar en las recetas.", "Chercher dans les recettes."],
+  "This input is too long to open.": [
+    "这段输入太长，无法打开。",
+    "El texto es demasiado largo para abrirlo.",
+    "Ce texte est trop long pour être ouvert.",
+  ],
+  "Workshop actions": ["工作台操作", "Acciones del taller", "Actions de l’atelier"],
+  "Test and fix": ["测试和修复", "Probar y corregir", "Tester et corriger"],
+  Export: ["导出", "Exportar", "Exporter"],
+  Share: ["分享", "Compartir", "Partager"],
+  Recipes: ["配方", "Recetas", "Recettes"],
+  "Language help": ["语言帮助", "Ayuda sobre el idioma", "Aide sur les langues"],
+  "Check boundary examples": [
+    "检查边界示例",
+    "Comprobar ejemplos límite",
+    "Tester des cas limites",
+  ],
+  "Copy Markdown reading": [
+    "复制 Markdown 解读",
+    "Copiar la explicación en Markdown",
+    "Copier la lecture en Markdown",
+  ],
+  "Copy code comment": [
+    "复制代码注释",
+    "Copiar el comentario de código",
+    "Copier le commentaire de code",
+  ],
+  "Reading copied.": ["已复制解读。", "Explicación copiada.", "Lecture copiée."],
+  "Could not copy the reading.": [
+    "无法复制解读。",
+    "No se pudo copiar la explicación.",
+    "Impossible de copier la lecture.",
+  ],
+  "Checking generated examples…": [
+    "正在检查生成的示例…",
+    "Comprobando ejemplos generados…",
+    "Vérification des exemples générés…",
+  ],
+  "Accepted by this pattern": ["此模式接受", "Aceptados por este patrón", "Acceptés par ce motif"],
+  "Rejected by this pattern": ["此模式拒绝", "Rechazados por este patrón", "Rejetés par ce motif"],
+  "None found in this batch.": [
+    "这批示例中没有找到。",
+    "No se encontró ninguno en este grupo.",
+    "Aucun trouvé dans ce lot.",
+  ],
+  "Checked with the JavaScript engine.": [
+    "已使用 JavaScript 引擎验证。",
+    "Comprobados con el motor JavaScript.",
+    "Vérifiés avec le moteur JavaScript.",
+  ],
+  "These examples could not be checked.": [
+    "无法检查这些示例。",
+    "No se pudieron comprobar estos ejemplos.",
+    "Impossible de vérifier ces exemples.",
+  ],
+  "Check this mismatch": ["检查匹配差异", "Revisar esta discrepancia", "Examiner cet écart"],
+  "Checking this mismatch…": [
+    "正在检查匹配差异…",
+    "Revisando esta discrepancia…",
+    "Analyse de cet écart…",
+  ],
+  "Got as far as {prefix}. The next check, {fragment}, could not continue at {found}.": [
+    "已匹配到 {prefix}。下一个片段 {fragment} 在 {found} 处停止。",
+    "La coincidencia llegó hasta {prefix}. La siguiente comprobación, {fragment}, se detuvo en {found}.",
+    "La correspondance a atteint {prefix}. La vérification suivante, {fragment}, s’est arrêtée à {found}.",
+  ],
+  "the end of the input": ["输入末尾", "el final del texto", "la fin du texte"],
+  "Stopped here: ": ["在此停止：", "Se detuvo aquí: ", "Arrêt ici : "],
+  "No more precise explanation for this example.": [
+    "此示例没有更精确的解释。",
+    "No hay una explicación más precisa para este ejemplo.",
+    "Aucune explication plus précise pour cet exemple.",
+  ],
+  "Verified for this example: {change}": [
+    "已对此示例验证：{change}",
+    "Verificado para este ejemplo: {change}",
+    "Vérifié sur cet exemple : {change}",
+  ],
+  "Apply this change": ["应用此修改", "Aplicar este cambio", "Appliquer cette modification"],
+  "This check took too long and was stopped.": [
+    "检查超时并已停止。",
+    "La comprobación tardó demasiado y se detuvo.",
+    "La vérification a été interrompue après un délai trop long.",
+  ],
+  "This mismatch could not be checked.": [
+    "无法检查此匹配差异。",
+    "No se pudo revisar esta discrepancia.",
+    "Impossible d’examiner cet écart.",
+  ],
+  "Ignore letter case": ["忽略大小写", "Ignorar mayúsculas y minúsculas", "Ignorer la casse"],
+  "Match at the edges of a line": [
+    "在行首和行尾匹配",
+    "Buscar en los extremos de una línea",
+    "Vérifier le début et la fin d’une ligne",
+  ],
+  "Remove trailing whitespace from the example": [
+    "删除示例末尾的空白",
+    "Quitar los espacios finales del ejemplo",
+    "Supprimer les espaces en fin d’exemple",
+  ],
+  "Require the entire input": [
+    "要求匹配整个输入",
+    "Exigir una coincidencia de todo el texto",
+    "Exiger une correspondance sur tout le texte",
+  ],
+  "Apply the anchors to every alternative": [
+    "将锚点应用于每个选项",
+    "Aplicar las anclas a cada alternativa",
+    "Appliquer les ancres à chaque alternative",
+  ],
+  "Include a hyphen in the character class": [
+    "在字符类中加入连字符",
+    "Incluir un guion en la clase de caracteres",
+    "Inclure un trait d’union dans la classe de caractères",
+  ],
+  "Match a literal dot": [
+    "匹配句点本身",
+    "Buscar un punto literal",
+    "Rechercher un point littéral",
+  ],
+  "Try the shortest match first": [
+    "先尝试最短匹配",
+    "Probar primero la coincidencia más corta",
+    "Essayer d’abord la correspondance la plus courte",
+  ],
+  "Load recipe and examples: {recipe}": [
+    "载入配方及示例：{recipe}",
+    "Cargar receta y ejemplos: {recipe}",
+    "Charger la recette et ses exemples : {recipe}",
   ],
   "Translate to rules": ["转换为规则", "Traducir a reglas", "Traduire en règles"],
   "Go to regex error": ["定位正则错误", "Ir al error de la regex", "Aller à l’erreur de la regex"],
@@ -1501,6 +1809,94 @@ export const translations = {
       "恰好 40 或 64 个 ASCII 十六进制字符，对应 SHA-1 或 SHA-256 对象名称格式。不检查算法、对象是否存在或缩写名称。",
       "Exactamente 40 o 64 caracteres hexadecimales ASCII para formas de nombres SHA-1 o SHA-256. No comprueba el algoritmo, la existencia del objeto ni nombres abreviados.",
       "Exactement 40 ou 64 caractères hexadécimaux ASCII pour les formes de noms d’objets SHA-1 ou SHA-256. Ne vérifie pas l’algorithme, l’existence de l’objet ni les noms abrégés.",
+    ],
+  "Check an email address shape": [
+    "检查电子邮件地址格式",
+    "Comprobar el formato de un correo electrónico",
+    "Vérifier la forme d’une adresse e-mail",
+  ],
+  "Checks for a local part, @ and a dotted ASCII domain. Only a confirmation message proves someone can receive mail at the address.":
+    [
+      "检查本地部分、@ 和带点的 ASCII 域名。只有发送确认邮件才能验证该地址可以收信。",
+      "Comprueba la parte local, la arroba y un dominio ASCII con puntos. Solo un mensaje de confirmación demuestra que se puede recibir correo en la dirección.",
+      "Vérifie la partie locale, le @ et un domaine ASCII contenant un point. Seul un message de confirmation prouve que cette adresse peut recevoir du courrier.",
+    ],
+  "Check an HTTP or HTTPS URL shape": [
+    "检查 HTTP 或 HTTPS 网址格式",
+    "Comprobar el formato de una URL HTTP o HTTPS",
+    "Vérifier la forme d’une URL HTTP ou HTTPS",
+  ],
+  "Accepts a lowercase HTTP or HTTPS scheme, an ASCII hostname or localhost, and an optional port and path. Use a URL parser for full validation and port ranges.":
+    [
+      "接受小写的 HTTP 或 HTTPS 协议、ASCII 主机名或 localhost，以及可选的端口和路径。使用 URL 解析器进行完整验证并检查端口范围。",
+      "Admite un esquema HTTP o HTTPS en minúsculas, un host ASCII o localhost y un puerto y una ruta opcionales. Usa un analizador de URL para la validación completa y los rangos de puertos.",
+      "Accepte un schéma HTTP ou HTTPS en minuscules, un hôte ASCII ou localhost, ainsi qu’un port et un chemin facultatifs. Utilisez un analyseur d’URL pour la validation complète et la plage de ports.",
+    ],
+  "Require a capital, a digit, and eight characters": [
+    "要求至少八个字符及一个大写字母和一个数字",
+    "Exigir una mayúscula, un dígito y ocho caracteres",
+    "Exiger une majuscule, un chiffre et huit caractères",
+  ],
+  "Demonstrates two lookaheads and a minimum length. Counts Unicode code points and excludes line breaks. A shape check does not measure password strength.":
+    [
+      "演示两个前瞻断言和最小长度。按 Unicode 码点计数，排除换行符。格式检查无法衡量密码强度。",
+      "Muestra dos aserciones de anticipación y una longitud mínima. Cuenta puntos de código Unicode y excluye saltos de línea. El formato no mide la fortaleza de la contraseña.",
+      "Illustre deux assertions d’anticipation et une longueur minimale. Compte les points de code Unicode et exclut les sauts de ligne. La forme ne mesure pas la robustesse du mot de passe.",
+    ],
+  "Find whitespace at both ends": [
+    "查找首尾空白",
+    "Buscar espacios en los extremos",
+    "Repérer les espaces aux extrémités",
+  ],
+  "Finds whitespace at either input edge. Replace every match with an empty string to trim and preserve interior whitespace.":
+    [
+      "查找输入开头或结尾的空白。将所有匹配替换为空字符串，可删除首尾空白并保留内部空白。",
+      "Encuentra espacios en los extremos. Sustituye cada coincidencia por una cadena vacía para recortar el texto y conservar los espacios interiores.",
+      "Repère les espaces au début ou à la fin de la saisie. Remplacez chaque correspondance par une chaîne vide pour conserver les espaces internes.",
+    ],
+  "Capture text between two markers": [
+    "捕获两个标记之间的文本",
+    "Capturar texto entre dos delimitadores",
+    "Capturer le texte entre deux délimiteurs",
+  ],
+  "Captures the shortest text between BEGIN[ and ]END on one line. The first closing marker ends the capture.":
+    [
+      "捕获同一行中 BEGIN[ 和 ]END 之间最短的文本。捕获在第一个结束标记处停止。",
+      "Captura el texto más corto entre BEGIN[ y ]END en una sola línea. El primer delimitador de cierre termina la captura.",
+      "Capture le texte le plus court entre BEGIN[ et ]END sur une seule ligne. Le premier marqueur de fermeture termine la capture.",
+    ],
+  "Match text between double quotes": [
+    "匹配双引号之间的文本",
+    "Reconocer texto entre comillas dobles",
+    "Reconnaître le texte entre guillemets doubles",
+  ],
+  "Accepts a complete quoted field, including an empty field. An embedded quote ends the field. Use a string or CSV parser when escape rules matter.":
+    [
+      "接受带双引号的完整字段，也允许空字段。遇到内部引号时结束字段。需要处理转义规则时，请使用字符串或 CSV 解析器。",
+      "Admite un campo completo entre comillas, incluso vacío. Una comilla interna cierra el campo. Usa un analizador de cadenas o de CSV cuando importen las reglas de escape.",
+      "Accepte un champ complet entre guillemets, même vide. Un guillemet interne termine le champ. Utilisez un analyseur de chaînes ou de CSV pour gérer les échappements.",
+    ],
+  "Find a line that appears again": [
+    "查找后面重复出现的行",
+    "Encontrar una línea que se repite más adelante",
+    "Repérer une ligne qui se répète plus loin",
+  ],
+  "Finds a nonempty line followed by another identical line. This example uses LF line endings and case-sensitive comparison.":
+    [
+      "查找后面再次出现的非空行。此示例使用 LF 换行符并区分大小写。",
+      "Busca una línea no vacía seguida más adelante de otra idéntica. Este ejemplo usa saltos de línea LF y distingue mayúsculas de minúsculas.",
+      "Repère une ligne non vide suivie plus loin d’une ligne identique. Cet exemple utilise les fins de ligne LF et tient compte de la casse.",
+    ],
+  "Read the text after the last slash": [
+    "读取最后一个斜杠之后的文本",
+    "Leer el texto después de la última barra",
+    "Lire le texte après la dernière barre oblique",
+  ],
+  "Finds a nonempty suffix after the last slash. A slash at the end leaves an empty suffix and produces no match.":
+    [
+      "查找最后一个斜杠之后的非空后缀。如果输入以斜杠结尾，后缀为空，不会匹配。",
+      "Busca un sufijo no vacío después de la última barra. Una barra al final deja el sufijo vacío y no produce coincidencias.",
+      "Repère un suffixe non vide après la dernière barre oblique. Une barre oblique finale laisse un suffixe vide et ne produit aucune correspondance.",
     ],
   "Match two repeated words": [
     "匹配两个重复单词",

@@ -1,4 +1,4 @@
-import { LIMITS } from "../src/limits.js?v=19abb3a01efd";
+import { LIMITS } from "../src/limits.js?v=229ec118cbd2";
 
 /** @typedef {"text"|"keyword"|"string"|"capture"|"quantifier"|"assertion"|"alternation"|"comment"|"invalid"} TokenKind */
 /** @typedef {{start: number, end: number, kind: TokenKind}} SyntaxToken */
@@ -6,11 +6,11 @@ import { LIMITS } from "../src/limits.js?v=19abb3a01efd";
 
 const gap = String.raw`[^\S\r\n\u2028\u2029]+`;
 const pieces = new RegExp(
-  `(?:not${gap})?(?:followed|preceded)${gap}by|(?:not${gap})?word${gap}boundary|line${gap}(?:start|end)|same${gap}as${gap}capture|(?:zero|one)${gap}or${gap}more|at${gap}least|[+-]?[\\p{Nd}]+(?:\\.[\\p{Nd}]*)?|[\\p{L}\\p{N}_]+|[^\\S\\r\\n\\u2028\\u2029]+|.`,
+  `(?:not${gap})?(?:followed|preceded)${gap}by|(?:not${gap})?word${gap}boundary|line${gap}(?:start|end)|(?:begins|starts|ends)${gap}with|same${gap}as${gap}capture|(?:zero|one)${gap}or${gap}more|at${gap}least|any${gap}number${gap}of|up${gap}to|[+-]?[\\p{Nd}]+(?:\\.[\\p{Nd}]*)?|[\\p{L}\\p{N}_]+|[^\\S\\r\\n\\u2028\\u2029]+|.`,
   "iyu",
 );
 const keywords = new Set(
-  "word character characters not digit digits letter letters uppercase lowercase hex space spaces path segment any text except one of none unicode property range to class string strings set union intersection subtraction code point sequence with flags".split(
+  "word character characters not digit digits number numbers letter letters uppercase lowercase capital hex space spaces whitespace tab newline new alphanumeric anything until path segment any text except one of none unicode property range to class string strings set union intersection subtraction code point sequence with flags".split(
     " ",
   ),
 );
@@ -18,6 +18,9 @@ const captures = new Set(["capture", "group", "same as capture"]);
 const assertions = new Set([
   "start",
   "end",
+  "starts with",
+  "begins with",
+  "ends with",
   "line start",
   "line end",
   "word boundary",
@@ -30,6 +33,10 @@ const assertions = new Set([
 const quantifiers = new Set([
   "lazy",
   "optional",
+  "maybe",
+  "exactly",
+  "up to",
+  "any number of",
   "between",
   "and",
   "at least",
@@ -90,7 +97,7 @@ export function tokenizeRules(source, diagnostic = null) {
       const phrase = text.toLowerCase().replace(/\s+/gu, " ");
       if (captures.has(phrase)) kind = "capture";
       else if (assertions.has(phrase)) kind = "assertion";
-      else if (phrase === "either") kind = "alternation";
+      else if (phrase === "either" || phrase === "or") kind = "alternation";
       else if (quantifiers.has(phrase) || /^[+-]?[0-9]+(?:\.[0-9]*)?$/u.test(phrase))
         kind = previous === "same as capture" ? "capture" : "quantifier";
       else if (keywords.has(phrase) || /^[{}:,]$/u.test(phrase)) kind = "keyword";

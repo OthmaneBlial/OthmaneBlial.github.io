@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.0
+
+- Paste `/^\d{4}$/` into the browser or pass it to the CLI. The reading explains the original regex with its original flags. For supported patterns, open editable rules and see when Unicode mode can change the matches.
+- Test a pattern against your own text. The workshop can show where an anchored match stopped and check a possible repair against the failing example. Match tests run in a time-limited worker.
+- Search 42 recipes, import supported Python named captures, preview replacements, and extract matches as CSV or JSON. Share a reading by link or download it as Markdown or PNG.
+- Use `explain(regex)` to get an English summary and source positions. Build the VS Code extension to read literals where you find them, or use the GitHub Action to show changed literals in a pull request.
+- Install a slimmer npm archive. Guides and translations live in the repository.
+
+**Compatibility.** Documented, unambiguous rules keep their matching behavior on the same supported JavaScript runtime. Public ESM exports, TypeScript result shapes and CLI options keep their documented behavior. Changes to those contracts will ship with release notes and migration instructions. Compiled regex source may become shorter while preserving documented matching behavior. Native features such as scoped flags depend on the target JavaScript engine.
+
+**One rule to update before upgrading.** An ambiguous phrase such as `optional digits` now produces a diagnostic. Use `optional digit` for zero or one, or `zero or more digits` for zero or more.
+
 ## 0.1.0-dev.13 (21 November 2026)
 
 - Emit a numbered reference as `\1` instead of `(?:\1)` when nothing that could be a digit follows it, as in `(\w+)\s\1`. The `(?:\1)` boundary stays where a digit may follow, because `\10` would be a different reference.

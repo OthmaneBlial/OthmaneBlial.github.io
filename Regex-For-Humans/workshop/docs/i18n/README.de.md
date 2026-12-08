@@ -2,15 +2,40 @@
 
 [![Regex For Humans: der Regex ^#[0-9A-Fa-f]{6}$ mit der Bedeutung jedes Fragments in einfachem Englisch darunter](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-banner.svg)](https://othmaneblial.github.io/Regex-For-Humans/)
 
-**Regex in einfachem Englisch schreiben. Jeden Regex genauso lesen.**
+**Regex in einfachem Englisch schreiben. Unterstützte Muster als Regeln lesen.**
 
 Kurze englische Regeln werden zu einem nativen JavaScript-`RegExp`, ein sichtbares Fragment pro Regel. Einen Regex einfügen und die Regeln zurückbekommen.
 
-**[Werkstatt ausprobieren](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [Website](https://othmaneblial.github.io/Regex-For-Humans/) · [npm-Vorschau](https://www.npmjs.com/package/regex-for-humans/v/0.1.0-dev.13) · [Syntax](../LANGUAGE.md)**
+**[Werkstatt ausprobieren](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [Website](https://othmaneblial.github.io/Regex-For-Humans/) · [npm](https://www.npmjs.com/package/regex-for-humans) · [Syntax](../LANGUAGE.md)**
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português do Brasil](README.pt-BR.md) · [日本語](README.ja.md) · **Deutsch** · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [اردو](README.ur.md)
 
 </div>
+
+```sh
+printf '%s\n' '/^[A-Z]{2}-\d{4}$/u' |
+  npx --yes regex-for-humans --reverse -
+```
+
+## Einen Regex zurücklesen
+
+Ein Muster geerbt, das niemand lesen kann? `regexToRules` macht aus einem unterstützten Regex bearbeitbare Regeln, die wieder genau diesen Regex ergeben.
+
+```js
+import { regexToRules } from 'regex-for-humans';
+
+regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
+```
+
+```text
+start
+2 uppercase letter
+"-"
+4 digit
+end
+```
+
+Die Leseansicht im aktuellen Quellcode behält die ursprünglichen Flags bei. Bei Mustern ohne Unicode-Flag weist die Werkstatt auf mögliche Unterschiede in den bearbeitbaren Regeln hin.
 
 ## Regeln schreiben, Regex erhalten
 
@@ -40,25 +65,9 @@ Jede Zeile hat eine dokumentierte Bedeutung und fügt dem Regex der Reihe nach e
 
 [![Sechs Rezepte nacheinander: Regeln, kompilierter Regex, die Bedeutung jedes Fragments und was es in einem Beispiel getroffen hat](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-reel.svg)](https://othmaneblial.github.io/Regex-For-Humans/workshop/)
 
-## Einen Regex zurücklesen
+## Einen fehlgeschlagenen Treffer verstehen
 
-Ein Muster geerbt, das niemand lesen kann? `regexToRules` macht aus einem unterstützten Regex bearbeitbare Regeln, die wieder genau diesen Regex ergeben.
-
-```js
-import { regexToRules } from 'regex-for-humans';
-
-regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
-```
-
-```text
-start
-2 uppercase letter
-"-"
-4 digit
-end
-```
-
-Die [Website](https://othmaneblial.github.io/Regex-For-Humans/) erklärt jeden eingefügten Regex direkt vor Ort. Nicht unterstützte Syntax wird mit ihrer Position abgelehnt und nie stillschweigend weggelassen.
+Beim Prüfen einer Rechnungsnummer stoppt das Muster nach zwei Ziffern am A. Die Regel verlangt mindestens fünf. Öffne das Beispiel im Workshop, um die Stelle zu sehen. [Erklärungen zu fehlgeschlagenen Treffern](../FAILURE_EXPLANATIONS.md).
 
 ## Benennen, was erfasst wird
 
@@ -89,7 +98,7 @@ Erfassungen sind native JavaScript-Gruppen. Mit `same as capture "year"` wird de
 ## Installation
 
 ```sh
-npm install regex-for-humans@preview
+npm install regex-for-humans
 ```
 
 ```js
@@ -101,10 +110,10 @@ console.log(toRegExp(result).test('123'));  // true
 ```
 
 ```sh
-printf 'start "ABC"\n3 digits\nend\n' | npx --yes --package=regex-for-humans@preview regex-for-humans --explain
+printf 'start "ABC"\n3 digits\nend\n' | npx --yes regex-for-humans --explain
 ```
 
-Node.js 22+, keine Laufzeitabhängigkeiten, ESM mit TypeScript-Deklarationen. Bibliothek, [Kommandozeile](../CLI.md) und Werkstatt nutzen denselben Compiler. Dies ist eine Vorschau (`0.1.0-dev.13`); die [Werkstatt](https://othmaneblial.github.io/Regex-For-Humans/workshop/) braucht keine Installation.
+Node.js 22+, keine Laufzeitabhängigkeiten, ESM mit TypeScript-Deklarationen. Bibliothek, [Kommandozeile](../CLI.md) und Werkstatt nutzen denselben Compiler. Die [Werkstatt](https://othmaneblial.github.io/Regex-For-Humans/workshop/) braucht keine Installation.
 
 ## Das Vokabular auf einen Blick
 
@@ -121,7 +130,7 @@ Node.js 22+, keine Laufzeitabhängigkeiten, ESM mit TypeScript-Deklarationen. Bi
 
 Blöcke wie `either { … }` enthalten eine Regel pro Zeile zwischen den Klammern. Der [Sprachleitfaden](../LANGUAGE.md) beschreibt jede Regel, jedes Flag, Unicode-Klassen, Lookarounds und Grenzen.
 
-## 34 Rezepte zum Öffnen
+## Rezepte zum Öffnen
 
 | Rezept | Was es prüft |
 | --- | --- |
@@ -132,7 +141,7 @@ Blöcke wie `either { … }` enthalten eine Regel pro Zeile zwischen den Klammer
 | [Benannte Felder aus einem Log lesen](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=log-fields) | Level und Code, mit Namen |
 | [Ein wiederholtes Wort finden](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=repeated-word) | Ein Wort, dann dasselbe Wort noch einmal |
 
-Jedes Rezept bringt Beispiele mit, die passen und nicht passen müssen, und einen Hinweis, was es nicht prüft. Siehe [alle 34 Rezepte](../RECIPES.md) und vier [komplexe Beispiele](../COMPLEX-EXAMPLES.md) mit **35 akzeptierten oder abgelehnten Fällen**.
+Jedes Rezept bringt Beispiele mit, die passen und nicht passen müssen, und einen Hinweis, was es nicht prüft. Siehe [alle Rezepte](../RECIPES.md) und vier [komplexe Beispiele](../COMPLEX-EXAMPLES.md) mit **35 akzeptierten oder abgelehnten Fällen**.
 
 ## Warum man dem Ergebnis trauen kann
 

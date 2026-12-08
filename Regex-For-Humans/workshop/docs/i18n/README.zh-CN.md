@@ -2,15 +2,40 @@
 
 [![Regex For Humans：正则 ^#[0-9A-Fa-f]{6}$，每个片段下方写着它的简明英语含义](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-banner.svg)](https://othmaneblial.github.io/Regex-For-Humans/)
 
-**用简明英语写正则。用同样的方式读懂任何正则。**
+**用简明英语写正则。将支持的正则读成规则。**
 
 简短的英语规则会编译成原生 JavaScript `RegExp`，每条规则对应一个可见片段。粘贴一个正则，也能拿回规则。
 
-**[试用工作台](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [网站](https://othmaneblial.github.io/Regex-For-Humans/) · [npm 预览版](https://www.npmjs.com/package/regex-for-humans/v/0.1.0-dev.13) · [语法](../LANGUAGE.md)**
+**[试用工作台](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [网站](https://othmaneblial.github.io/Regex-For-Humans/) · [npm](https://www.npmjs.com/package/regex-for-humans) · [语法](../LANGUAGE.md)**
 
 [English](../../README.md) · **简体中文** · [Español](README.es.md) · [Français](README.fr.md) · [Português do Brasil](README.pt-BR.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [اردو](README.ur.md)
 
 </div>
+
+```sh
+printf '%s\n' '/^[A-Z]{2}-\d{4}$/u' |
+  npx --yes regex-for-humans --reverse -
+```
+
+## 把正则读回规则
+
+接手了一个没人看得懂的模式？`regexToRules` 会把受支持的正则转换成可编辑的规则，这些规则会重新编译成同一个正则。
+
+```js
+import { regexToRules } from 'regex-for-humans';
+
+regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
+```
+
+```text
+start
+2 uppercase letter
+"-"
+4 digit
+end
+```
+
+当前源码中的阅读器保留原始标志。原正则没有 Unicode 标志时，工作台会提示可编辑规则可能带来的行为差异。
 
 ## 写规则，得正则
 
@@ -40,25 +65,9 @@ end
 
 [![六个配方轮流展示：规则、编译出的正则、每个片段的含义，以及它在示例中匹配到的内容](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-reel.svg)](https://othmaneblial.github.io/Regex-For-Humans/workshop/)
 
-## 把正则读回规则
+## 修复未匹配的示例
 
-接手了一个没人看得懂的模式？`regexToRules` 会把受支持的正则转换成可编辑的规则，这些规则会重新编译成同一个正则。
-
-```js
-import { regexToRules } from 'regex-for-humans';
-
-regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
-```
-
-```text
-start
-2 uppercase letter
-"-"
-4 digit
-end
-```
-
-[网站](https://othmaneblial.github.io/Regex-For-Humans/) 会就地注解你粘贴的任何正则。不受支持的语法会连同位置一起被拒绝，绝不会被悄悄丢掉。
+检查发票编号时，模式在读到两个数字后的 A 处停止。规则还需要至少五个数字。请在工作台中打开示例查看停止的位置。 [查看失败示例说明](../FAILURE_EXPLANATIONS.md).
 
 ## 为捕获的部分命名
 
@@ -89,7 +98,7 @@ toRegExp(compile(rules)).exec('2026-10-10').groups;
 ## 安装
 
 ```sh
-npm install regex-for-humans@preview
+npm install regex-for-humans
 ```
 
 ```js
@@ -101,10 +110,10 @@ console.log(toRegExp(result).test('123'));  // true
 ```
 
 ```sh
-printf 'start "ABC"\n3 digits\nend\n' | npx --yes --package=regex-for-humans@preview regex-for-humans --explain
+printf 'start "ABC"\n3 digits\nend\n' | npx --yes regex-for-humans --explain
 ```
 
-需要 Node.js 22+，没有运行时依赖，ESM 并附带 TypeScript 声明。库、[命令行](../CLI.md)和工作台共用同一个编译器。这是预览版（`0.1.0-dev.13`）；[工作台](https://othmaneblial.github.io/Regex-For-Humans/workshop/)无需安装。
+需要 Node.js 22+，没有运行时依赖，ESM 并附带 TypeScript 声明。库、[命令行](../CLI.md)和工作台共用同一个编译器。[工作台](https://othmaneblial.github.io/Regex-For-Humans/workshop/)无需安装。
 
 ## 词汇一览
 
@@ -121,7 +130,7 @@ printf 'start "ABC"\n3 digits\nend\n' | npx --yes --package=regex-for-humans@pre
 
 像 `either { … }` 这样的块，花括号内每行一条规则。[语言指南](../LANGUAGE.md)涵盖每条规则、标志、Unicode 类、环视断言和限制。
 
-## 34 个现成配方
+## 现成配方
 
 | 配方 | 检查什么 |
 | --- | --- |
@@ -132,7 +141,7 @@ printf 'start "ABC"\n3 digits\nend\n' | npx --yes --package=regex-for-humans@pre
 | [从日志片段提取命名字段](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=log-fields) | 按名称提取级别和代码 |
 | [匹配重复的单词](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=repeated-word) | 一个单词，后面跟着同一个单词 |
 
-每个配方都带有必须匹配和必须不匹配的示例，以及一条说明它不检查什么的备注。查看[全部 34 个配方](../RECIPES.md)，以及包含 **35 个接受或拒绝用例**的四个[复杂示例](../COMPLEX-EXAMPLES.md)。
+每个配方都带有必须匹配和必须不匹配的示例，以及一条说明它不检查什么的备注。查看[全部配方](../RECIPES.md)，以及包含 **35 个接受或拒绝用例**的四个[复杂示例](../COMPLEX-EXAMPLES.md)。
 
 ## 为什么可以信任输出
 

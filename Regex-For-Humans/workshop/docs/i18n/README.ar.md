@@ -4,11 +4,11 @@
 
 [![Regex For Humans: التعبير ^#[0-9A-Fa-f]{6}$ وتحت كل جزء منه معناه بإنجليزية بسيطة](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-banner.svg)](https://othmaneblial.github.io/Regex-For-Humans/)
 
-**اكتب التعبيرات المنتظمة بإنجليزية بسيطة. واقرأ أي تعبير بالطريقة نفسها.**
+**اكتب التعبيرات المنتظمة بإنجليزية بسيطة. واقرأ الأنماط المدعومة على هيئة قواعد.**
 
 تتحول قواعد إنجليزية قصيرة إلى <code dir="ltr">RegExp</code> أصلي في JavaScript، لكل قاعدة جزء ظاهر. الصق تعبيرًا منتظمًا واستعد قواعده.
 
-**[جرّب الورشة](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [الموقع](https://othmaneblial.github.io/Regex-For-Humans/) · [النسخة التجريبية على npm](https://www.npmjs.com/package/regex-for-humans/v/0.1.0-dev.13) · [الصياغة](../LANGUAGE.md)**
+**[جرّب الورشة](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [الموقع](https://othmaneblial.github.io/Regex-For-Humans/) · [npm](https://www.npmjs.com/package/regex-for-humans) · [الصياغة](../LANGUAGE.md)**
 
 <div dir="ltr" align="center">
 
@@ -17,6 +17,43 @@
 </div>
 
 </div>
+
+<div dir="ltr" align="left">
+
+```sh
+printf '%s\n' '/^[A-Z]{2}-\d{4}$/u' |
+  npx --yes regex-for-humans --reverse -
+```
+
+</div>
+
+## اقرأ التعبير عكسيًا
+
+ورثت نمطًا لا يقرؤه أحد؟ تحوّل <code dir="ltr">regexToRules</code> التعبير المدعوم إلى قواعد قابلة للتعديل، وتُترجم هذه القواعد مرة أخرى إلى التعبير نفسه.
+
+<div dir="ltr" align="left">
+
+```js
+import { regexToRules } from 'regex-for-humans';
+
+regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
+```
+
+</div>
+
+<div dir="ltr" align="left">
+
+```text
+start
+2 uppercase letter
+"-"
+4 digit
+end
+```
+
+</div>
+
+تحافظ قراءة التعبير في نسخة المصدر الحالية على الرايات الأصلية. قد تختلف القواعد القابلة للتعديل عند غياب راية Unicode، ويعرض المحرر تنبيهًا بذلك.
 
 ## اكتب القواعد، واحصل على التعبير
 
@@ -54,33 +91,9 @@ end
 
 [![ست وصفات بالتتابع: القواعد، والتعبير الناتج، ومعنى كل جزء، وما طابقه في مثال](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-reel.svg)](https://othmaneblial.github.io/Regex-For-Humans/workshop/)
 
-## اقرأ التعبير عكسيًا
+## افهم سبب فشل المطابقة
 
-ورثت نمطًا لا يقرؤه أحد؟ تحوّل <code dir="ltr">regexToRules</code> التعبير المدعوم إلى قواعد قابلة للتعديل، وتُترجم هذه القواعد مرة أخرى إلى التعبير نفسه.
-
-<div dir="ltr" align="left">
-
-```js
-import { regexToRules } from 'regex-for-humans';
-
-regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
-```
-
-</div>
-
-<div dir="ltr" align="left">
-
-```text
-start
-2 uppercase letter
-"-"
-4 digit
-end
-```
-
-</div>
-
-يشرح [الموقع](https://othmaneblial.github.io/Regex-For-Humans/) أي تعبير تلصقه في مكانه. وتُرفض الصياغة غير المدعومة مع موضعها، ولا تُحذف بصمت أبدًا.
+عند فحص رقم فاتورة، يتوقف النمط عند الحرف A بعد رقمين. تتطلب القاعدة خمسة أرقام على الأقل. افتح المثال في الورشة لترى موضع التوقف. [دليل الأمثلة التي لم تتطابق](../FAILURE_EXPLANATIONS.md).
 
 ## سمِّ ما تلتقطه
 
@@ -121,7 +134,7 @@ toRegExp(compile(rules)).exec('2026-10-10').groups;
 <div dir="ltr" align="left">
 
 ```sh
-npm install regex-for-humans@preview
+npm install regex-for-humans
 ```
 
 </div>
@@ -141,12 +154,12 @@ console.log(toRegExp(result).test('123'));  // true
 <div dir="ltr" align="left">
 
 ```sh
-printf 'start "ABC"\n3 digits\nend\n' | npx --yes --package=regex-for-humans@preview regex-for-humans --explain
+printf 'start "ABC"\n3 digits\nend\n' | npx --yes regex-for-humans --explain
 ```
 
 </div>
 
-يتطلب Node.js 22+، دون اعتماديات وقت التشغيل، بصيغة ESM مع تعريفات TypeScript. تشترك المكتبة و[سطر الأوامر](../CLI.md) والورشة في مترجم واحد. هذه نسخة تجريبية (<code dir="ltr">0.1.0-dev.13</code>)، و[الورشة](https://othmaneblial.github.io/Regex-For-Humans/workshop/) لا تحتاج إلى تثبيت.
+يتطلب Node.js 22+، دون اعتماديات وقت التشغيل، بصيغة ESM مع تعريفات TypeScript. تشترك المكتبة و[سطر الأوامر](../CLI.md) والورشة في مترجم واحد. [الورشة](https://othmaneblial.github.io/Regex-For-Humans/workshop/) لا تحتاج إلى تثبيت.
 
 ## المفردات في لمحة
 
@@ -163,7 +176,7 @@ printf 'start "ABC"\n3 digits\nend\n' | npx --yes --package=regex-for-humans@pre
 
 تضم الكتل مثل <code dir="ltr">either { … }</code> قاعدة واحدة في كل سطر بين القوسين. يشرح [دليل اللغة](../LANGUAGE.md) كل قاعدة وعلامة وفئة Unicode وتأكيد وحدّ.
 
-## 34 وصفة جاهزة للفتح
+## وصفات جاهزة للفتح
 
 | الوصفة | ما تتحقق منه |
 | --- | --- |
@@ -174,7 +187,7 @@ printf 'start "ABC"\n3 digits\nend\n' | npx --yes --package=regex-for-humans@pre
 | [استخراج حقول مسماة من سجل](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=log-fields) | المستوى والرمز باسميهما |
 | [مطابقة كلمة مكررة](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=repeated-word) | كلمة ثم الكلمة نفسها |
 
-تأتي كل وصفة بأمثلة يجب أن تطابق وأخرى يجب ألا تطابق، وبملاحظة عمّا لا تتحقق منه. راجع [الوصفات الـ34 كلها](../RECIPES.md) وأربعة [أمثلة معقدة](../COMPLEX-EXAMPLES.md) فيها **35 حالة مقبولة أو مرفوضة**.
+تأتي كل وصفة بأمثلة يجب أن تطابق وأخرى يجب ألا تطابق، وبملاحظة عمّا لا تتحقق منه. راجع [كل الوصفات](../RECIPES.md) وأربعة [أمثلة معقدة](../COMPLEX-EXAMPLES.md) فيها **35 حالة مقبولة أو مرفوضة**.
 
 ## لماذا يمكنك الوثوق بالناتج
 

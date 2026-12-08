@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find basic HTTP and HTTPS URLs with an ASCII hostname or localhost. Use the URL constructor for port ranges, IPv6, international hostnames and parsing user input.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>JavaScript regex for HTTP and HTTPS URLs · Regex For Humans</title>
+  <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/regex/url/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=0a4450bde1d9">
+  <link rel="stylesheet" href="../../reference.css">
+  <script src="../../theme.js"></script>
+  <script type="module" src="../../recipe-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">Regex For Humans</a>
+      <nav class="catalog-nav" aria-label="Main navigation"><a href="../../recipes.html">Recipes</a><a href="../../#playground">Reader</a></nav>
+    </div>
+  </header>
+  <main class="wrap reference" id="main" tabindex="-1">
+    <div class="section-head"><h1>JavaScript regex for HTTP and HTTPS URLs</h1><p>Find basic HTTP and HTTPS URLs with an ASCII hostname or localhost. Use the URL constructor for port ranges, IPv6, international hostnames and parsing user input.</p></div>
+        <div class="reference-pattern"><code id="recipe-pattern" dir="ltr"><span class="slash">/</span><span data-c="a">^</span><span data-c="1">http</span><span data-c="2">s?</span><span data-c="3">:\/\/</span><span data-c="4">[A-Za-z0-9]+</span><span data-c="s">(?:</span><span data-c="5">[.\-]</span><span data-c="6">[A-Za-z0-9]+</span><span data-c="s">)*</span><span data-c="s">(?:</span><span data-c="7">:</span><span data-c="8">\d{1,5}</span><span data-c="s">)?</span><span data-c="s">(?:</span><span data-c="1">[\/?#]</span><span data-c="2">\S*</span><span data-c="s">)?</span><span data-c="a">$</span><span class="slash">/u</span></code><button class="button" type="button" id="copy-pattern" hidden>Copy regex</button></div>
+    <p id="copy-status" role="status"></p>
+    <section aria-labelledby="tester-title">
+      <h2 id="tester-title">Try it on text</h2>
+      <form id="recipe-test" data-source="^https?:\/\/[A-Za-z0-9]+(?:[.\-][A-Za-z0-9]+)*(?::\d{1,5})?(?:[\/?#]\S*)?$" data-flags="u" data-mode="full" data-captures="0">
+        <label for="test-text">Test text</label>
+        <textarea id="test-text" maxlength="2000" rows="2" spellcheck="false" disabled>https://example.test</textarea>
+        <button class="button" type="submit" disabled>Test</button>
+        <output for="test-text" role="status">Matched &quot;https://example.test&quot; at index 0.</output>
+      </form>
+      <noscript><p>Editing and testing text requires JavaScript. The verified examples below are available as text.</p></noscript>
+      <p><a class="text-link" href="../../workshop/?example=web-url-shape">Open editable rules and tests in the workshop ↗</a></p>
+    </section>
+    <section aria-labelledby="reads-title">
+      <h2 id="reads-title">Read each part</h2>
+      <ol class="reference-reading">
+          <li><code data-c="a">^</code> <span>start</span></li>
+          <li><code data-c="1">http</code> <span>&quot;http&quot;</span></li>
+          <li><code data-c="2">s?</code> <span>optional &quot;s&quot;</span></li>
+          <li><code data-c="3">:\/\/</code> <span>&quot;://&quot;</span></li>
+          <li><code data-c="4">[A-Za-z0-9]+</code> <span>one or more alphanumeric</span></li>
+          <li><code data-c="s">(?:</code> <span>zero or more group {</span></li>
+          <li><code data-c="5">[.\-]</code> <span>one of: &quot;.&quot;, &quot;-&quot;</span></li>
+          <li><code data-c="6">[A-Za-z0-9]+</code> <span>one or more alphanumeric</span></li>
+          <li><code data-c="s">)*</code> <span>}</span></li>
+          <li><code data-c="s">(?:</code> <span>optional group {</span></li>
+          <li><code data-c="7">:</code> <span>&quot;:&quot;</span></li>
+          <li><code data-c="8">\d{1,5}</code> <span>between 1 and 5 digits</span></li>
+          <li><code data-c="s">)?</code> <span>}</span></li>
+          <li><code data-c="s">(?:</code> <span>optional group {</span></li>
+          <li><code data-c="1">[\/?#]</code> <span>one of: &quot;/&quot;, &quot;?&quot;, &quot;#&quot;</span></li>
+          <li><code data-c="2">\S*</code> <span>zero or more not space</span></li>
+          <li><code data-c="s">)?</code> <span>}</span></li>
+          <li><code data-c="a">$</code> <span>end</span></li>
+      </ol>
+    </section>
+    <section aria-labelledby="examples-title">
+      <h2 id="examples-title">Examples and limits</h2>
+      <div class="reference-examples"><div><h3>Matches</h3><ul><li><code>&quot;https://example.test&quot;</code></li><li><code>&quot;http://localhost:3000&quot;</code></li><li><code>&quot;https://a-b.test/a?x=1&quot;</code></li></ul></div><div><h3>Rejects</h3><ul><li><code>&quot;ftp://host&quot;</code></li><li><code>&quot;https://&quot;</code></li><li><code>&quot;not a URL&quot;</code></li><li><code>&quot;https://a.test:x&quot;</code></li></ul></div></div>
+      <p>Accepts a lowercase HTTP or HTTPS scheme, an ASCII hostname or localhost, and an optional port and path. Use a URL parser for full validation and port ranges.</p>
+    </section>
+    <section aria-labelledby="languages-title">
+      <h2 id="languages-title">Use it in another language</h2>
+      <details><summary>Python</summary><pre><code>import re
+
+regex = re.compile(r&quot;\Ahttps{0,1}://[0-9A-Za-z]+(?:[\--.][0-9A-Za-z]+)*(?::[0-9]{1,5}){0,1}(?:[#/?][^\t-\r \u00a0\u1680\u2000-\u200a\u2028-\u2029\u202f\u205f\u3000\ufeff]*){0,1}\Z&quot;)</code></pre></details>
+        <details><summary>Go</summary><pre><code>package main
+
+import &quot;regexp&quot;
+
+func main() {
+    regex, err := regexp.Compile(`\Ahttps{0,1}://[0-9A-Za-z]+(?:[\--.][0-9A-Za-z]+)*(?::[0-9]{1,5}){0,1}(?:[#/?][^\t-\r \x{a0}\x{1680}\x{2000}-\x{200a}\x{2028}-\x{2029}\x{202f}\x{205f}\x{3000}\x{feff}]*){0,1}\z`)
+    if err != nil { panic(err) }
+    _ = regex
+}</code></pre></details>
+        <details><summary>Java</summary><pre><code>public final class RegexExample {
+    public static final java.util.regex.Pattern regex = java.util.regex.Pattern.compile(&quot;\\Ahttps{0,1}://[0-9A-Za-z]+(?:[\\--.][0-9A-Za-z]+)*(?::[0-9]{1,5}){0,1}(?:[#/?][^\\t-\\r \\x{a0}\\x{1680}\\x{2000}-\\x{200a}\\x{2028}-\\x{2029}\\x{202f}\\x{205f}\\x{3000}\\x{feff}]*){0,1}\\z&quot;);
+}</code></pre></details>
+    </section>
+    <nav aria-label="Related recipes"><h2>Related recipes</h2><ul><li><a href="../email/">JavaScript regex for an email address</a></li><li><a href="../after-last-slash/">JavaScript regex for everything after the last slash</a></li></ul></nav>
+  
+  </main>
+</body>
+</html>

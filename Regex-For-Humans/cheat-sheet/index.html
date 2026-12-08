@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Look up a JavaScript regex construct or flag and open an example. The print layout fits on one A4 sheet.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>JavaScript regex cheat sheet · Regex For Humans</title>
+  <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/cheat-sheet/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=0a4450bde1d9">
+  <link rel="stylesheet" href="../reference.css">
+  <script src="../theme.js"></script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">Regex For Humans</a>
+      <nav class="catalog-nav" aria-label="Main navigation"><a href="../recipes.html">Recipes</a><a href="../#playground">Reader</a></nav>
+    </div>
+  </header>
+  <main class="wrap reference" id="main" tabindex="-1">
+    <div class="section-head"><h1>JavaScript regex cheat sheet</h1><p>Look up a JavaScript regex construct or flag and open an example. The print layout fits on one A4 sheet.</p></div>
+    
+    <div class="reference-sheet">
+      
+      <table>
+        <caption>Characters and sets</caption>
+        <thead><tr><th scope="col">Syntax</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F.%2Fu%22%2C%22text%22%3A%22X%22%7D"><code>.</code></a></th><td>One character except line breaks</td><td><code>&quot;X&quot; → &quot;X&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5Cd%5C%5CD%2Fu%22%2C%22text%22%3A%222a%22%7D"><code>\d \D</code></a></th><td>An ASCII digit or any non-digit</td><td><code>&quot;2a&quot; → &quot;2a&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5Cw%5C%5CW%2Fu%22%2C%22text%22%3A%22a!%22%7D"><code>\w \W</code></a></th><td>ASCII letter, digit or underscore, or the opposite</td><td><code>&quot;a!&quot; → &quot;a!&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5Cs%5C%5CS%2Fu%22%2C%22text%22%3A%22%20A%22%7D"><code>\s \S</code></a></th><td>Whitespace or any non-whitespace character</td><td><code>&quot; A&quot; → &quot; A&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5Babc%5D%5Ba-z%5D%2Fu%22%2C%22text%22%3A%22ap%22%7D"><code>[abc] [a-z]</code></a></th><td>One listed character or one in a range</td><td><code>&quot;ap&quot; → &quot;ap&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5B%5Eabc%5D%2Fu%22%2C%22text%22%3A%22cats%22%7D"><code>[^abc]</code></a></th><td>One character outside a set</td><td><code>&quot;cats&quot; → &quot;t&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5C.%5C%5C%5B%5C%5C%5C%5C%2Fu%22%2C%22text%22%3A%22.%5B%5C%5C%22%7D"><code>\. \[ \\</code></a></th><td>A literal dot, opening bracket or backslash</td><td><code>&quot;.[\\&quot; → &quot;.[\\&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5Cn%5C%5Ct%2Fu%22%2C%22text%22%3A%22%5Cn%5Ct%22%7D"><code>\n \r \t \v \f</code></a></th><td>Line feed, carriage return, tab, vertical tab or form feed</td><td><code>&quot;\n\t&quot; → &quot;\n\t&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5C0%5C%5CcA%5C%5Cx41%2Fu%22%2C%22text%22%3A%22%5Cu0000%5Cu0001A%22%7D"><code>\0 \cA \x41</code></a></th><td>NUL, a control-letter escape or a two-digit hex escape</td><td><code>&quot;\u0000\u0001A&quot; → &quot;\u0000\u0001A&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5Cu00E9%5C%5Cu%7B1F600%7D%2Fu%22%2C%22text%22%3A%22%C3%A9%F0%9F%98%80%22%7D"><code>\u00E9 \u{1F600}</code></a></th><td>A Unicode escape, with braces for larger code points</td><td><code>&quot;é😀&quot; → &quot;é😀&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5Cp%7BLetter%7D%5C%5CP%7BLetter%7D%2Fu%22%2C%22text%22%3A%22%C3%A92%22%7D"><code>\p{…} \P{…}</code></a></th><td>A Unicode property or its complement, with u or v</td><td><code>&quot;é2&quot; → &quot;é2&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5B%5C%5Cp%7BASCII%7D%26%26%5C%5Cp%7BLetter%7D%5D%2B%2Fv%22%2C%22text%22%3A%2212%2CABC%22%7D"><code>[A&amp;&amp;B] [A--B]</code></a></th><td>Intersection or subtraction in a v-mode set</td><td><code>&quot;12,ABC&quot; → &quot;ABC&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5B%5C%5Cq%7Bab%7Ccd%7D%5D%2Fv%22%2C%22text%22%3A%22xcd%22%7D"><code>\q{ab|cd}</code></a></th><td>Alternatives that include strings in a v-mode set</td><td><code>&quot;xcd&quot; → &quot;cd&quot;</code></td></tr>
+        </tbody>
+      </table>
+      
+      <table>
+        <caption>Boundaries and assertions</caption>
+        <thead><tr><th scope="col">Syntax</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5Ecat%24%2Fu%22%2C%22text%22%3A%22cat%22%7D"><code>^ $</code></a></th><td>Start and end of input, or of a line with m</td><td><code>&quot;cat&quot; → &quot;cat&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5Cbcat%5C%5Cb%2Fu%22%2C%22text%22%3A%22a%20cat.%22%7D"><code>\b \B</code></a></th><td>Word boundary or a position without one</td><td><code>&quot;a cat.&quot; → &quot;cat&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5Cd%2B(%3F%3D%20USD)%2Fu%22%2C%22text%22%3A%2242%20USD%22%7D"><code>(?=…) (?!…)</code></a></th><td>A pattern must follow or must not follow here</td><td><code>&quot;42 USD&quot; → &quot;42&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F(%3F%3C%3D%5C%5C%24)%5C%5Cd%2B%2Fu%22%2C%22text%22%3A%22%2442%22%7D"><code>(?&lt;=…) (?&lt;!…)</code></a></th><td>A pattern must precede or must not precede here</td><td><code>&quot;$42&quot; → &quot;42&quot;</code></td></tr>
+        </tbody>
+      </table>
+      
+      <table>
+        <caption>Repetition and groups</caption>
+        <thead><tr><th scope="col">Syntax</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2Fab%3Fc*d%2B%2Fu%22%2C%22text%22%3A%22abccdd%22%7D"><code>? * +</code></a></th><td>Optional, zero or more, or one or more</td><td><code>&quot;abccdd&quot; → &quot;abccdd&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5Cd%7B2%2C4%7D%2Fu%22%2C%22text%22%3A%2212345%22%7D"><code>{n} {n,} {n,m}</code></a></th><td>Exact count, at least n, or between n and m</td><td><code>&quot;12345&quot; → &quot;1234&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5C%5B.*%3F%5C%5C%5D%2Fu%22%2C%22text%22%3A%22%5Bone%5D%20%5Btwo%5D%22%7D"><code>*? +? ?? {n,m}?</code></a></th><td>Use the fewest repeats that let the rest match</td><td><code>&quot;[one] [two]&quot; → &quot;[one]&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2Fcat%7Cdog%2Fu%22%2C%22text%22%3A%22a%20dog%22%7D"><code>A|B</code></a></th><td>Try the alternatives in order</td><td><code>&quot;a dog&quot; → &quot;dog&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F(ab)%2B(%3F%3Acd)%2Fu%22%2C%22text%22%3A%22ababcd%22%7D"><code>(…) (?:…)</code></a></th><td>Capture a group, or group without capturing</td><td><code>&quot;ababcd&quot; → &quot;ababcd&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F(%3F%3Cid%3E%5C%5Cd%2B)%2Fu%22%2C%22text%22%3A%22ID%3D42%22%7D"><code>(?&lt;name&gt;…)</code></a></th><td>Store the capture under a name</td><td><code>&quot;ID=42&quot; → &quot;42&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F(%3F%3Cpair%3E%5Ba-z%5D%7B2%7D)-%5C%5Ck%3Cpair%3E%2Fu%22%2C%22text%22%3A%22ab-ab%22%7D"><code>\1 \k&lt;name&gt;</code></a></th><td>Match the same text as a previous capture</td><td><code>&quot;ab-ab&quot; → &quot;ab-ab&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F(%3Fi%3Acat)%2Fu%22%2C%22text%22%3A%22CAT%22%7D"><code>(?i:…) (?-i:…)</code></a></th><td>Change i, m or s inside a group</td><td><code>&quot;CAT&quot; → &quot;CAT&quot;</code></td></tr>
+        </tbody>
+      </table>
+      
+      <table>
+        <caption>Flags</caption>
+        <thead><tr><th scope="col">Syntax</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2Fcat%2Fdu%22%2C%22text%22%3A%22a%20cat%22%7D"><code>d</code></a></th><td>Include match and capture indices</td><td><code>&quot;a cat&quot; → &quot;cat&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2Fcat%2Fgu%22%2C%22text%22%3A%22cat%20cat%22%7D"><code>g</code></a></th><td>Find successive matches and advance lastIndex</td><td><code>&quot;cat cat&quot; → &quot;cat&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2Fcat%2Fiu%22%2C%22text%22%3A%22CAT%22%7D"><code>i</code></a></th><td>Ignore letter case</td><td><code>&quot;CAT&quot; → &quot;CAT&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5Ecat%24%2Fmu%22%2C%22text%22%3A%22x%5Cncat%5Cny%22%7D"><code>m</code></a></th><td>Let ^ and $ also match line boundaries</td><td><code>&quot;x\ncat\ny&quot; → &quot;cat&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2Fa.b%2Fsu%22%2C%22text%22%3A%22a%5Cnb%22%7D"><code>s</code></a></th><td>Let the dot match line terminators</td><td><code>&quot;a\nb&quot; → &quot;a\nb&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5E.%24%2Fu%22%2C%22text%22%3A%22%F0%9F%98%80%22%7D"><code>u</code></a></th><td>Read Unicode code points and use Unicode escape syntax</td><td><code>&quot;😀&quot; → &quot;😀&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2F%5C%5Cp%7BRGI_Emoji_Flag_Sequence%7D%2Fv%22%2C%22text%22%3A%22%F0%9F%87%AB%F0%9F%87%B7%22%7D"><code>v</code></a></th><td>Use Unicode sets and properties of strings</td><td><code>&quot;🇫🇷&quot; → &quot;🇫🇷&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../#read=%7B%22pattern%22%3A%22%2Fcat%2Fuy%22%2C%22text%22%3A%22cats%22%7D"><code>y</code></a></th><td>Require a match at lastIndex</td><td><code>&quot;cats&quot; → &quot;cat&quot;</code></td></tr>
+        </tbody>
+      </table>
+      
+      <table>
+        <caption>Replacement text</caption>
+        <thead><tr><th scope="col">Syntax</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="../workshop/#tests=eyJmb3JtYXQiOiJyZWdleC1mb3ItaHVtYW5zLXRlc3RzIiwidmVyc2lvbiI6MSwicnVsZXMiOiJcImNhdFwiIiwiZmxhZ3MiOiJ1IiwibW9kZSI6InNlYXJjaCIsImNhc2VzIjpbeyJ0ZXh0IjoiY2F0IiwiZXhwZWN0ZWQiOnRydWUsImV4cGVjdCI6eyJyZXBsYWNlbWVudCI6eyJ0ZW1wbGF0ZSI6IiQkOiQmIiwicmVzdWx0IjoiJDpjYXQifX19XX0"><code>$$ $&amp;</code></a></th><td>Insert a dollar sign or the whole match</td><td><code>&quot;$$:$&amp;&quot; → &quot;$:cat&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../workshop/#tests=eyJmb3JtYXQiOiJyZWdleC1mb3ItaHVtYW5zLXRlc3RzIiwidmVyc2lvbiI6MSwicnVsZXMiOiJjYXB0dXJlIFwid29yZFwiIHtcblwiY2F0XCJcbn0iLCJmbGFncyI6InUiLCJtb2RlIjoic2VhcmNoIiwiY2FzZXMiOlt7InRleHQiOiJjYXQiLCJleHBlY3RlZCI6dHJ1ZSwiZXhwZWN0Ijp7InJlcGxhY2VtZW50Ijp7InRlbXBsYXRlIjoiJDE6JDx3b3JkPiIsInJlc3VsdCI6ImNhdDpjYXQifX19XX0"><code>$1 $&lt;name&gt;</code></a></th><td>Insert a numbered or named capture</td><td><code>&quot;$1:$&lt;word&gt;&quot; → &quot;cat:cat&quot;</code></td></tr>
+          <tr><th scope="row"><a href="../workshop/#tests=eyJmb3JtYXQiOiJyZWdleC1mb3ItaHVtYW5zLXRlc3RzIiwidmVyc2lvbiI6MSwicnVsZXMiOiJcImNhdFwiIiwiZmxhZ3MiOiJ1IiwibW9kZSI6InNlYXJjaCIsImNhc2VzIjpbeyJ0ZXh0IjoiYSBjYXQgaGlzc2VzIiwiZXhwZWN0ZWQiOnRydWUsImV4cGVjdCI6eyJyZXBsYWNlbWVudCI6eyJ0ZW1wbGF0ZSI6IiRgfCQnIiwicmVzdWx0IjoiYSBhIHwgaGlzc2VzIGhpc3NlcyJ9fX1dfQ"><code>$` $'</code></a></th><td>Insert the text before or after a match</td><td><code>&quot;$`|$'&quot; → &quot;a a | hisses hisses&quot;</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sheet-note">Set operations and properties of strings use <code>v</code>. Scoped flags require a recent JavaScript engine. Unicode-aware case folding can expand <code>\w</code> with <code>i</code>.</p>
+
+  </main>
+</body>
+</html>

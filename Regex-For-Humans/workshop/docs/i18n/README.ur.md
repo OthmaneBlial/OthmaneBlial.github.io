@@ -4,11 +4,11 @@
 
 [![Regex For Humans: ریگولر ایکسپریشن ^#[0-9A-Fa-f]{6}$ اور ہر ٹکڑے کے نیچے اس کا سادہ انگریزی مطلب](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-banner.svg)](https://othmaneblial.github.io/Regex-For-Humans/)
 
-**ریگیکس سادہ انگریزی میں لکھیں۔ کسی بھی ریگیکس کو اسی طرح پڑھیں۔**
+**ریگیکس سادہ انگریزی میں لکھیں۔ معاونت یافتہ پیٹرن کو قواعد کی صورت میں پڑھیں۔**
 
 مختصر انگریزی اصول مقامی JavaScript <code dir="ltr">RegExp</code> میں کمپائل ہوتے ہیں، ہر اصول کا ایک نظر آنے والا ٹکڑا۔ کوئی ریگیکس چسپاں کریں اور اصول واپس پائیں۔
 
-**[ورکشاپ آزمائیں](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [ویب سائٹ](https://othmaneblial.github.io/Regex-For-Humans/) · [npm پیش نظارہ](https://www.npmjs.com/package/regex-for-humans/v/0.1.0-dev.13) · [نحو](../LANGUAGE.md)**
+**[ورکشاپ آزمائیں](https://othmaneblial.github.io/Regex-For-Humans/workshop/) · [ویب سائٹ](https://othmaneblial.github.io/Regex-For-Humans/) · [npm](https://www.npmjs.com/package/regex-for-humans) · [نحو](../LANGUAGE.md)**
 
 <div dir="ltr" align="center">
 
@@ -17,6 +17,43 @@
 </div>
 
 </div>
+
+<div dir="ltr" align="left">
+
+```sh
+printf '%s\n' '/^[A-Z]{2}-\d{4}$/u' |
+  npx --yes regex-for-humans --reverse -
+```
+
+</div>
+
+## ریگیکس کو واپس پڑھیں
+
+کوئی ایسا پیٹرن ملا جسے کوئی پڑھ نہیں سکتا؟ <code dir="ltr">regexToRules</code> معاون ریگیکس کو قابلِ ترمیم اصولوں میں بدلتا ہے، اور یہ اصول دوبارہ اسی ریگیکس میں کمپائل ہوتے ہیں۔
+
+<div dir="ltr" align="left">
+
+```js
+import { regexToRules } from 'regex-for-humans';
+
+regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
+```
+
+</div>
+
+<div dir="ltr" align="left">
+
+```text
+start
+2 uppercase letter
+"-"
+4 digit
+end
+```
+
+</div>
+
+موجودہ سورس کا ریڈر اصل فلیگ برقرار رکھتا ہے۔ Unicode فلیگ نہ ہو تو ورکشاپ قابلِ تدوین اصولوں کے ممکنہ اختلاف کی نشان دہی کرتی ہے۔
 
 ## اصول لکھیں، ریگیکس پائیں
 
@@ -54,33 +91,9 @@ end
 
 [![چھ تراکیب باری باری: اصول، کمپائل شدہ ریگیکس، ہر ٹکڑے کا مطلب اور مثال میں اس کی مطابقت](https://raw.githubusercontent.com/OthmaneBlial/Regex-For-Humans/main/site/assets/readme-reel.svg)](https://othmaneblial.github.io/Regex-For-Humans/workshop/)
 
-## ریگیکس کو واپس پڑھیں
+## ناکام ملاپ کی وجہ سمجھیں
 
-کوئی ایسا پیٹرن ملا جسے کوئی پڑھ نہیں سکتا؟ <code dir="ltr">regexToRules</code> معاون ریگیکس کو قابلِ ترمیم اصولوں میں بدلتا ہے، اور یہ اصول دوبارہ اسی ریگیکس میں کمپائل ہوتے ہیں۔
-
-<div dir="ltr" align="left">
-
-```js
-import { regexToRules } from 'regex-for-humans';
-
-regexToRules(/^[A-Z]{2}-\d{4}$/u).rules;
-```
-
-</div>
-
-<div dir="ltr" align="left">
-
-```text
-start
-2 uppercase letter
-"-"
-4 digit
-end
-```
-
-</div>
-
-[ویب سائٹ](https://othmaneblial.github.io/Regex-For-Humans/) چسپاں کیے گئے ہر ریگیکس کی وہیں وضاحت کرتی ہے۔ غیر معاون نحو اپنی جگہ کے ساتھ رد ہوتی ہے، خاموشی سے حذف نہیں ہوتی۔
+انوائس نمبر جانچتے وقت پیٹرن دو ہندسوں کے بعد حرف A پر رک جاتا ہے۔ اصول کو کم از کم پانچ ہندسے درکار ہیں۔ ورکشاپ میں مثال کھول کر رکنے کی جگہ دیکھیں۔ [ناکام ملاپ کی وضاحت](../FAILURE_EXPLANATIONS.md).
 
 ## جو پکڑیں اسے نام دیں
 
@@ -121,7 +134,7 @@ toRegExp(compile(rules)).exec('2026-10-10').groups;
 <div dir="ltr" align="left">
 
 ```sh
-npm install regex-for-humans@preview
+npm install regex-for-humans
 ```
 
 </div>
@@ -141,12 +154,12 @@ console.log(toRegExp(result).test('123'));  // true
 <div dir="ltr" align="left">
 
 ```sh
-printf 'start "ABC"\n3 digits\nend\n' | npx --yes --package=regex-for-humans@preview regex-for-humans --explain
+printf 'start "ABC"\n3 digits\nend\n' | npx --yes regex-for-humans --explain
 ```
 
 </div>
 
-Node.js 22+، رن ٹائم انحصار کوئی نہیں، TypeScript اعلانات کے ساتھ ESM۔ لائبریری، [کمانڈ لائن](../CLI.md) اور ورکشاپ ایک ہی کمپائلر استعمال کرتے ہیں۔ یہ پیش نظارہ ہے (<code dir="ltr">0.1.0-dev.13</code>)؛ [ورکشاپ](https://othmaneblial.github.io/Regex-For-Humans/workshop/) کو انسٹال کی ضرورت نہیں۔
+Node.js 22+، رن ٹائم انحصار کوئی نہیں، TypeScript اعلانات کے ساتھ ESM۔ لائبریری، [کمانڈ لائن](../CLI.md) اور ورکشاپ ایک ہی کمپائلر استعمال کرتے ہیں۔ [ورکشاپ](https://othmaneblial.github.io/Regex-For-Humans/workshop/) کو انسٹال کی ضرورت نہیں۔
 
 ## ذخیرۂ الفاظ ایک نظر میں
 
@@ -163,7 +176,7 @@ Node.js 22+، رن ٹائم انحصار کوئی نہیں، TypeScript اعلا
 
 <code dir="ltr">either { … }</code> جیسے بلاکس میں قوسین کے اندر ہر سطر پر ایک اصول ہوتا ہے۔ [زبان کی رہنمائی](../LANGUAGE.md) ہر اصول، فلیگ، Unicode کلاس، lookaround اور حد بیان کرتی ہے۔
 
-## کھولنے کو تیار 34 تراکیب
+## کھولنے کو تیار تراکیب
 
 | ترکیب | کیا جانچتی ہے |
 | --- | --- |
@@ -174,7 +187,7 @@ Node.js 22+، رن ٹائم انحصار کوئی نہیں، TypeScript اعلا
 | [لاگ کے ٹکڑے سے نام والے فیلڈ نکالیں](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=log-fields) | سطح اور کوڈ، نام سے |
 | [دہرایا گیا لفظ پکڑیں](https://othmaneblial.github.io/Regex-For-Humans/workshop/?example=repeated-word) | ایک لفظ، پھر وہی لفظ |
 
-ہر ترکیب کے ساتھ ایسی مثالیں ہیں جنہیں ملنا چاہیے اور جنہیں نہیں ملنا چاہیے، اور ایک نوٹ کہ وہ کیا نہیں جانچتی۔ [تمام 34 تراکیب](../RECIPES.md) اور **35 قبول یا رد شدہ کیسز** والی چار [پیچیدہ مثالیں](../COMPLEX-EXAMPLES.md) دیکھیں۔
+ہر ترکیب کے ساتھ ایسی مثالیں ہیں جنہیں ملنا چاہیے اور جنہیں نہیں ملنا چاہیے، اور ایک نوٹ کہ وہ کیا نہیں جانچتی۔ [تمام تراکیب](../RECIPES.md) اور **35 قبول یا رد شدہ کیسز** والی چار [پیچیدہ مثالیں](../COMPLEX-EXAMPLES.md) دیکھیں۔
 
 ## نتیجے پر بھروسا کیوں کریں
 

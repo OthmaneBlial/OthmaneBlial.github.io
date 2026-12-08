@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A greedy repeat keeps consuming while the rest of the regex can still match. When your closing delimiter is the first one after the opening, make the repeat lazy.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>Why does my regex match too much? · Regex For Humans</title>
+  <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/fix/regex-matches-too-much/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css?v=0a4450bde1d9">
+  <link rel="stylesheet" href="../../reference.css">
+  <script src="../../theme.js"></script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../../">Regex For Humans</a>
+      <nav class="catalog-nav" aria-label="Main navigation"><a href="../../recipes.html">Recipes</a><a href="../../#playground">Reader</a></nav>
+    </div>
+  </header>
+  <main class="wrap reference" id="main" tabindex="-1">
+    <div class="section-head"><h1>Why does my regex match too much?</h1><p>A greedy repeat keeps consuming while the rest of the regex can still match. When your closing delimiter is the first one after the opening, make the repeat lazy.</p></div>
+    
+    <section><h2>Before</h2><pre><code>/\[.*\]/u</code></pre><p>First call on <code>&quot;[one] [two]&quot;</code> gives <code>&quot;[one] [two]&quot;</code>.</p></section>
+    <section>
+      <h2>After</h2>
+      <div class="reference-pattern"><code><span class="slash">/</span><span data-c="1">\[</span><span data-c="2">.*?</span><span data-c="3">\]</span><span class="slash">/u</span></code></div>
+      <p>On <code>&quot;[one] [two]&quot;</code>, the match is <code>&quot;[one]&quot;</code>.</p>
+      
+      <p>On <code>&quot;[unfinished&quot;</code>, there is no match.</p>
+      <p><a class="text-link" href="../../workshop/#tests=eyJmb3JtYXQiOiJyZWdleC1mb3ItaHVtYW5zLXRlc3RzIiwidmVyc2lvbiI6MSwicnVsZXMiOiJcIltcIlxubGF6eSBhbnkgdGV4dFxuXCJdXCIiLCJmbGFncyI6InUiLCJtb2RlIjoic2VhcmNoIiwiY2FzZXMiOlt7InRleHQiOiJbb25lXSBbdHdvXSIsImV4cGVjdGVkIjp0cnVlfSx7InRleHQiOiJbdW5maW5pc2hlZCIsImV4cGVjdGVkIjpmYWxzZX1dfQ">Try this example in the workshop ↗</a></p>
+    </section>
+    
+    <section><h2>When to use the fix</h2><p>The shortest match still has to satisfy the rest of the expression. If delimiters can be escaped or nested, use a parser that understands those rules.</p></section>
+    <nav aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="../../fix/regex-works-in-tester/">Why does my regex work in the tester but fail in JavaScript?</a></li><li><a href="../../fix/regex-dot-literal/">Why does my regex dot match the wrong character?</a></li><li><a href="../../fix/regex-across-lines/">Why does my regex stop at a newline?</a></li></ul></nav>
+  
+  </main>
+</body>
+</html>
