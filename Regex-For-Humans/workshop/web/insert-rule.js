@@ -1,7 +1,7 @@
-import { compileAst } from "../src/compiler.js?v=14aae1d777a2";
-import { CompileError } from "../src/diagnostics.js?v=14aae1d777a2";
-import { editGroup } from "../src/edit-group.js?v=14aae1d777a2";
-import { parse, splitLines, validateSourceLength } from "../src/parser.js?v=14aae1d777a2";
+import { compileAst } from "../src/compiler.js?v=eb84d9ff3dad";
+import { CompileError } from "../src/diagnostics.js?v=eb84d9ff3dad";
+import { editGroup } from "../src/edit-group.js?v=eb84d9ff3dad";
+import { parse, splitLines, validateSourceLength } from "../src/parser.js?v=eb84d9ff3dad";
 
 /** @type {Record<string, string[]>} */
 const templates = {
@@ -123,7 +123,7 @@ export function insertRule(source, caret, kind, options = {}) {
   if (!Number.isSafeInteger(caret) || caret < 0 || caret > source.length)
     throw new TypeError("The insertion cursor must be within the rules.");
   if (!Object.hasOwn(templates, kind)) throw new TypeError("Choose a supported rule type.");
-  /** @type {import('../src/ast.js?v=14aae1d777a2').ParsedRules|null} */
+  /** @type {import('../src/ast.js?v=eb84d9ff3dad').ParsedRules|null} */
   let parsed = null;
   try {
     parsed = parse(source);

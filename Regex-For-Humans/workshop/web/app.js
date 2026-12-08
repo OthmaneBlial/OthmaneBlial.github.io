@@ -7,19 +7,19 @@ import {
   exportRegex,
   regexToRules,
   toSVG,
-} from "../index.js?v=14aae1d777a2";
-import { escapeControls, quoteText } from "../src/display.js?v=14aae1d777a2";
-import { LIMITS, splitLines } from "../src/parser.js?v=14aae1d777a2";
+} from "../index.js?v=eb84d9ff3dad";
+import { escapeControls, quoteText } from "../src/display.js?v=eb84d9ff3dad";
+import { LIMITS, splitLines } from "../src/parser.js?v=eb84d9ff3dad";
 import {
   PYTHON_IMPORT_NOTE,
   parseRegexClipboard,
   REGEX_LITERAL_INPUT_LIMIT,
-} from "../src/regex-literal.js?v=14aae1d777a2";
-import { parseExpectation, readExpectation } from "./expectations.js?v=14aae1d777a2";
-import { explanationNotes } from "./explanation-notes.js?v=14aae1d777a2";
-import { readExportTarget, saveExportTarget } from "./export-preference.js?v=14aae1d777a2";
-import { initializeExtraction } from "./extraction.js?v=14aae1d777a2";
-import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=14aae1d777a2";
+} from "../src/regex-literal.js?v=eb84d9ff3dad";
+import { parseExpectation, readExpectation } from "./expectations.js?v=eb84d9ff3dad";
+import { explanationNotes } from "./explanation-notes.js?v=eb84d9ff3dad";
+import { readExportTarget, saveExportTarget } from "./export-preference.js?v=eb84d9ff3dad";
+import { initializeExtraction } from "./extraction.js?v=eb84d9ff3dad";
+import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=eb84d9ff3dad";
 import {
   createFixtureLink,
   draftStorageKey,
@@ -29,24 +29,24 @@ import {
   parseFixture,
   readFixtureLink,
   readReadingLink,
-} from "./fixtures.js?v=14aae1d777a2";
-import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=14aae1d777a2";
-import { insertRule } from "./insert-rule.js?v=14aae1d777a2";
-import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=14aae1d777a2";
-import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=14aae1d777a2";
-import { repairMatch } from "./match-diagnosis.js?v=14aae1d777a2";
-import { initializePatternReport } from "./pattern-report.js?v=14aae1d777a2";
-import { initializeReplaceTool } from "./replace-tool.js?v=14aae1d777a2";
-import { reviewExamples } from "./review-examples.js?v=14aae1d777a2";
-import { colorKeys } from "./rosetta.js?v=14aae1d777a2";
-import { ruleCompletions } from "./rule-completions.js?v=14aae1d777a2";
-import { initializeSyntaxEditor } from "./syntax.js?v=14aae1d777a2";
-import { TestRunError, TestRunner } from "./test-runner.js?v=14aae1d777a2";
-import { textChanges } from "./text-change.js?v=14aae1d777a2";
-import { inferEntry } from "./workspace-entry.js?v=14aae1d777a2";
+} from "./fixtures.js?v=eb84d9ff3dad";
+import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=eb84d9ff3dad";
+import { insertRule } from "./insert-rule.js?v=eb84d9ff3dad";
+import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=eb84d9ff3dad";
+import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=eb84d9ff3dad";
+import { repairMatch } from "./match-diagnosis.js?v=eb84d9ff3dad";
+import { initializePatternReport } from "./pattern-report.js?v=eb84d9ff3dad";
+import { initializeReplaceTool } from "./replace-tool.js?v=eb84d9ff3dad";
+import { reviewExamples } from "./review-examples.js?v=eb84d9ff3dad";
+import { colorKeys } from "./rosetta.js?v=eb84d9ff3dad";
+import { ruleCompletions } from "./rule-completions.js?v=eb84d9ff3dad";
+import { initializeSyntaxEditor } from "./syntax.js?v=eb84d9ff3dad";
+import { TestRunError, TestRunner } from "./test-runner.js?v=eb84d9ff3dad";
+import { textChanges } from "./text-change.js?v=eb84d9ff3dad";
+import { inferEntry } from "./workspace-entry.js?v=eb84d9ff3dad";
 
 /** @typedef {import("./worker-protocol.d.ts").TestCase} TestCase */
-/** @typedef {import('./library.js?v=14aae1d777a2').ProductScenario} ProductScenario */
+/** @typedef {import('./library.js?v=eb84d9ff3dad').ProductScenario} ProductScenario */
 /** @typedef {"success" | "neutral" | "error"} CompileState */
 /** @typedef {{line: number, column: number, sourceStart: number, sourceEnd: number}} RuleFocus */
 
@@ -206,6 +206,7 @@ let savedDraftText = null;
 const expectationDrafts = new Map();
 /** @type {Map<number, string>} */
 const expectationErrors = new Map();
+const MAX_EXAMPLE_TEXT_LENGTH = 2048;
 const exactCaseText = new Set();
 /** @type {number | null} */
 let reverseErrorPosition = null;
@@ -240,7 +241,7 @@ let hasEdits =
 let copyFeedbackTimer = 0;
 let copySequence = 0;
 const testRunner = new TestRunner(
-  () => new Worker(new URL("./match-worker.js?v=14aae1d777a2", import.meta.url), { type: "module" }),
+  () => new Worker(new URL("./match-worker.js?v=eb84d9ff3dad", import.meta.url), { type: "module" }),
 );
 const diagnosisRunner = new TestRunner(testRunner.factory);
 const reviewRunner = new TestRunner(testRunner.factory);
@@ -260,7 +261,7 @@ const resetReplacement = initializeReplaceTool(
  * @template {keyof HTMLElementTagNameMap} K
  * @param {K} tag
  * @param {string} [className=""]
- * @param {string | import('./i18n.js?v=14aae1d777a2').Message} [text]
+ * @param {string | import('./i18n.js?v=eb84d9ff3dad').Message} [text]
  * @returns {HTMLElementTagNameMap[K]}
  */
 function make(tag, className = "", text) {
@@ -319,7 +320,7 @@ function setCompileState(label, state) {
   ui.compileState.dataset.state = state;
 }
 
-/** @param {string | import('./i18n.js?v=14aae1d777a2').Message} text @param {boolean} [invalidRules=false] */
+/** @param {string | import('./i18n.js?v=eb84d9ff3dad').Message} text @param {boolean} [invalidRules=false] */
 function setDiagnostic(text, invalidRules = false) {
   ui.diagnostic.hidden = !text;
   setText(ui.diagnostic, text || "");
@@ -1008,7 +1009,7 @@ function renderGroupEditor() {
   }
 }
 
-/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=14aae1d777a2').Message} text */
+/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=eb84d9ff3dad').Message} text */
 function setTestResult(row, text) {
   const result = row.querySelector(".test-result");
   if (result) setText(result, text);
@@ -1174,7 +1175,7 @@ function renderCaptureExplorer(row, result, captures, input) {
   explorer.hidden = false;
 }
 
-/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=14aae1d777a2').Message} [label] */
+/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=eb84d9ff3dad').Message} [label] */
 function renderMatchPreview(row, input, range, label) {
   const preview = row.querySelector(".match-preview");
   if (!(preview instanceof HTMLSpanElement)) return;
@@ -1395,7 +1396,7 @@ async function updateTestResults() {
     ui.testSummary.dataset.state = "error";
     return;
   }
-  const tooLong = testCases.map(({ text }) => text.length > 2048);
+  const tooLong = testCases.map(({ text }) => text.length > MAX_EXAMPLE_TEXT_LENGTH);
   rows.forEach((row, index) => {
     const input = row.querySelector("textarea");
     input?.setAttribute("aria-invalid", String(tooLong[index]));
@@ -1810,7 +1811,7 @@ function applyExpectationDraft(sample, text) {
   }
 }
 
-/** @param {import('./fixtures.js?v=14aae1d777a2').TestFixture|import('./fixtures.js?v=14aae1d777a2').WorkshopDraft} fixture */
+/** @param {import('./fixtures.js?v=eb84d9ff3dad').TestFixture|import('./fixtures.js?v=eb84d9ff3dad').WorkshopDraft} fixture */
 function applyFixture(fixture) {
   hasEdits = true;
   replaceRules(fixture.rules);
@@ -2195,6 +2196,10 @@ function useScenario(scenario) {
     })),
     ...scenario.negative.map((text) => ({ id: nextTestId++, text, expected: false })),
   ];
+  // Exact expectations describe the original sample, including its line endings.
+  for (const sample of testCases)
+    if (sample.expect && sample.text.length <= MAX_EXAMPLE_TEXT_LENGTH)
+      exactCaseText.add(sample.id);
   const url = new URL(window.location.href);
   url.searchParams.set("example", scenario.id);
   if (url.hash.startsWith("#tests=")) url.hash = "";
@@ -3029,7 +3034,7 @@ for (const panel of ["reverse", "review"]) {
       const request = ++latest;
       const reading = "reading" in current ? current.reading : current;
       try {
-        const { readingImage } = await import("./reading-image.js?v=14aae1d777a2");
+        const { readingImage } = await import("./reading-image.js?v=eb84d9ff3dad");
         const image = await readingImage(
           reading,
           document.documentElement.dataset.theme === "dark",
@@ -3153,7 +3158,7 @@ try {
 initializeDraft(loadedReading);
 
 try {
-  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=14aae1d777a2", import.meta.url));
+  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=eb84d9ff3dad", import.meta.url));
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const loaded = await response.json();
   if (!Array.isArray(loaded)) throw new Error("Invalid example recipe data");
@@ -3189,7 +3194,9 @@ try {
       !Array.isArray(scenario.negative) ||
       scenario.positive.length + scenario.negative.length > 100 ||
       [...scenario.positive, ...scenario.negative].some(
-        (text) => typeof text !== "string" || text.replace(/\r\n?/gu, "\n").length > 2048,
+        (text) =>
+          typeof text !== "string" ||
+          text.replace(/\r\n?/gu, "\n").length > MAX_EXAMPLE_TEXT_LENGTH,
       )
     ) {
       throw new Error("Invalid example recipe data");

@@ -1,9 +1,9 @@
-import { compileAst } from "../src/compiler.js?v=14aae1d777a2";
-import { CompileError } from "../src/diagnostics.js?v=14aae1d777a2";
-import { quoteText } from "../src/display.js?v=14aae1d777a2";
-import { BACKREFERENCE_RULE, parse, SHORTHAND_RULES, splitLines } from "../src/parser.js?v=14aae1d777a2";
-import { completeBlock } from "./insert-rule.js?v=14aae1d777a2";
-import { tokenizeRules } from "./syntax.js?v=14aae1d777a2";
+import { compileAst } from "../src/compiler.js?v=eb84d9ff3dad";
+import { CompileError } from "../src/diagnostics.js?v=eb84d9ff3dad";
+import { quoteText } from "../src/display.js?v=eb84d9ff3dad";
+import { BACKREFERENCE_RULE, parse, SHORTHAND_RULES, splitLines } from "../src/parser.js?v=eb84d9ff3dad";
+import { completeBlock } from "./insert-rule.js?v=eb84d9ff3dad";
+import { tokenizeRules } from "./syntax.js?v=eb84d9ff3dad";
 
 const blocks = [
   ["group {", "group"],
@@ -75,7 +75,7 @@ function startsName(name, prefix) {
   );
 }
 
-/** @param {string} source @param {number} caret @param {import('./syntax.js?v=14aae1d777a2').SyntaxToken[]} tokens
+/** @param {string} source @param {number} caret @param {import('./syntax.js?v=eb84d9ff3dad').SyntaxToken[]} tokens
  * @param {number} index @param {{flags?: string}} options
  * @returns {{text: string, rules: string, caret: number, preview: string}[]}
  */

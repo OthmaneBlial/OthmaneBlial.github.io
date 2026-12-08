@@ -1,8 +1,8 @@
-import { escapeControls, quoteText } from "../src/display.js?v=14aae1d777a2";
-import { LIMITS } from "../src/limits.js?v=14aae1d777a2";
-import { expectationChecks, readExpectation } from "./expectations.js?v=14aae1d777a2";
-import { OUTPUT_LIMIT_MESSAGE, OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=14aae1d777a2";
-import { replaceBounded } from "./replacement.js?v=14aae1d777a2";
+import { escapeControls, quoteText } from "../src/display.js?v=eb84d9ff3dad";
+import { LIMITS } from "../src/limits.js?v=eb84d9ff3dad";
+import { expectationChecks, readExpectation } from "./expectations.js?v=eb84d9ff3dad";
+import { OUTPUT_LIMIT_MESSAGE, OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=eb84d9ff3dad";
+import { replaceBounded } from "./replacement.js?v=eb84d9ff3dad";
 
 /** @typedef {import("./worker-protocol.d.ts").TestRequest} TestRequest */
 /** @typedef {import("./worker-protocol.d.ts").WorkerReply} WorkerReply */
@@ -61,7 +61,7 @@ self.onmessage = async (event) => {
       expectations.set(sample.id, expected);
     }
     const diagnoseMatch = diagnose
-      ? (await import("./match-diagnosis.js?v=14aae1d777a2")).diagnoseMatch
+      ? (await import("./match-diagnosis.js?v=eb84d9ff3dad")).diagnoseMatch
       : undefined;
     const explore = captureCount !== undefined;
     let indicesAvailable = false;

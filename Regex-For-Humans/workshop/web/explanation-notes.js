@@ -1,4 +1,4 @@
-import { quoteText } from "../src/display.js?v=14aae1d777a2";
+import { quoteText } from "../src/display.js?v=eb84d9ff3dad";
 
 /** @typedef {{key: string, values?: Record<string, string | number>}} Note */
 
