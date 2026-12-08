@@ -1,8 +1,8 @@
-import { PATH_SEGMENT_EXCLUDED } from "./ast.js?v=818acb67864f";
-import { CompileError, fail } from "./diagnostics.js?v=818acb67864f";
-import { quoteText } from "./display.js?v=818acb67864f";
-import { applyModifiers } from "./flags.js?v=818acb67864f";
-import { LIMITS, parse } from "./parser.js?v=818acb67864f";
+import { PATH_SEGMENT_EXCLUDED } from "./ast.js?v=4ddeb57c6e34";
+import { CompileError, fail } from "./diagnostics.js?v=4ddeb57c6e34";
+import { quoteText } from "./display.js?v=4ddeb57c6e34";
+import { applyModifiers } from "./flags.js?v=4ddeb57c6e34";
+import { LIMITS, parse } from "./parser.js?v=4ddeb57c6e34";
 
 const ESCAPED_ATOMS = new Map([
   ["d", "digit"],
@@ -41,7 +41,7 @@ const UNSUPPORTED_HINT =
 const LINE_TERMINATORS = ["\n", "\r", "\u2028", "\u2029"];
 
 /** @typedef {{legacy: boolean, captureCount: number, hasNamedCapture: boolean}} Reading */
-/** @typedef {{end: number, index?: number, literal?: string, phrase?: string, strings?: {value: string, codePoints?: string[]}[], classSet?: {operation: import('./ast.js?v=818acb67864f').ClassSetOperation, negative: boolean, members: SetOperandToken[], close: number}, empty?: boolean, allCharacters?: boolean, nativeDot?: boolean, category?: string, set?: {values: string[], negative: boolean}, group?: {capturing: boolean, name: string|null, modifiers?: string, atoms: PositionedAtom[], close: number, openEnd?: number}, assertion?: {direction: 'ahead'|'behind', negative: boolean, atoms: PositionedAtom[], close: number, openEnd?: number}, alternation?: {branches: {atoms: PositionedAtom[], index: number}[], close: number}}} AtomToken */
+/** @typedef {{end: number, index?: number, literal?: string, phrase?: string, strings?: {value: string, codePoints?: string[]}[], classSet?: {operation: import('./ast.js?v=4ddeb57c6e34').ClassSetOperation, negative: boolean, members: SetOperandToken[], close: number}, empty?: boolean, allCharacters?: boolean, nativeDot?: boolean, category?: string, set?: {values: string[], negative: boolean}, group?: {capturing: boolean, name: string|null, modifiers?: string, atoms: PositionedAtom[], close: number, openEnd?: number}, assertion?: {direction: 'ahead'|'behind', negative: boolean, atoms: PositionedAtom[], close: number, openEnd?: number}, alternation?: {branches: {atoms: PositionedAtom[], index: number}[], close: number}}} AtomToken */
 /** @typedef {AtomToken & {index: number}} SetOperandToken */
 /** @typedef {{end: number, kind: 'zeroOrMore'|'oneOrMore'|'optional'|'exact'|'range'|'atLeast'|null, min?: number, max?: number, lazy?: boolean}} QuantifierToken */
 /** @typedef {AtomToken & QuantifierToken & {index: number}} PositionedAtom */
@@ -245,7 +245,7 @@ function readUnicodeSet(source, start, depth) {
   let cursor = start + 1;
   const negative = source[cursor] === "^";
   if (negative) cursor += 1;
-  /** @type {import('./ast.js?v=818acb67864f').ClassSetOperation} */
+  /** @type {import('./ast.js?v=4ddeb57c6e34').ClassSetOperation} */
   let operation = "union";
   /** @type {SetOperandToken[]} */
   const members = [];
@@ -1205,9 +1205,33 @@ function groupMeaning(atom, number) {
   return "a group without capturing";
 }
 
-/** @param {PositionedAtom} atom @param {string} flags */
-function summaryShape(atom, flags) {
-  if (atom.group || atom.assertion) return groupMeaning(atom);
+/** @param {PositionedAtom} atom @param {string} flags @param {string} source @returns {string} */
+function summaryShape(atom, flags, source) {
+  if (atom.group) {
+    const { atoms, capturing, modifiers } = atom.group;
+    const label = groupMeaning(atom);
+    const members = combineLiterals(atoms);
+    if (
+      !members.length ||
+      members.length > 3 ||
+      members.some((member) => member.group || member.assertion || member.alternation) ||
+      members.every((member) => member.phrase?.includes("character class:") || member.classSet)
+    )
+      return label;
+    const innerFlags = modifiers ? applyModifiers(flags, modifiers) : flags;
+    const contents = members
+      .map((member) =>
+        repeatDescription(
+          summaryShape(member, innerFlags, source),
+          member,
+          source.slice(member.index, member.end),
+        ),
+      )
+      .join(", then ");
+    if (contents.length > 120) return label;
+    return `${capturing || modifiers ? `${label} containing` : "the sequence"} (${contents})`;
+  }
+  if (atom.assertion) return groupMeaning(atom);
   if (atom.phrase?.endsWith("boundary") || atom.phrase?.startsWith("same as capture "))
     return atom.phrase;
   if (atom.phrase?.includes("character class:") || atom.classSet) return "a character class";
@@ -1303,7 +1327,7 @@ export function explain(regex) {
       : content
           .map((atom) => {
             if (atom.alternation) return `${atom.alternation.branches.length} ordered alternatives`;
-            const shape = summaryShape(atom, flags);
+            const shape = summaryShape(atom, flags, source);
             return repeatDescription(shape, atom, source.slice(atom.index, atom.end));
           })
           .join(", then ");

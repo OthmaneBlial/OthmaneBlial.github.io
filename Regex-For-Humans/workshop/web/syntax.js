@@ -1,4 +1,4 @@
-import { LIMITS } from "../src/limits.js?v=818acb67864f";
+import { LIMITS } from "../src/limits.js?v=4ddeb57c6e34";
 
 /** @typedef {"text"|"keyword"|"string"|"capture"|"quantifier"|"assertion"|"alternation"|"comment"|"invalid"} TokenKind */
 /** @typedef {{start: number, end: number, kind: TokenKind}} SyntaxToken */
