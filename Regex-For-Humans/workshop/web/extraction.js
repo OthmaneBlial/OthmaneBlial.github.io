@@ -1,6 +1,6 @@
-import { escapeControls } from "../src/display.js?v=00349e515a84";
-import { message, setText } from "./i18n.js?v=00349e515a84";
-import { TestRunError, TestRunner } from "./test-runner.js?v=00349e515a84";
+import { escapeControls } from "../src/display.js?v=2ff762327c5b";
+import { message, setText } from "./i18n.js?v=2ff762327c5b";
+import { TestRunError, TestRunner } from "./test-runner.js?v=2ff762327c5b";
 
 /** @typedef {import('../index.d.ts').CompileResult} CompileResult */
 /** @typedef {import('./worker-protocol.d.ts').MatchDetail} MatchDetail */

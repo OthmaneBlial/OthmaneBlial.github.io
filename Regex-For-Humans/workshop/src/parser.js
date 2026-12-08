@@ -4,25 +4,25 @@ import {
   PATH_SEGMENT_EXCLUDED,
   PATH_SEGMENT_SOURCE,
   UNICODE_STRING_PROPERTIES,
-} from "./ast.js?v=00349e515a84";
-import { fail } from "./diagnostics.js?v=00349e515a84";
-import { quoteText } from "./display.js?v=00349e515a84";
-import { LIMITS } from "./limits.js?v=00349e515a84";
+} from "./ast.js?v=2ff762327c5b";
+import { fail } from "./diagnostics.js?v=2ff762327c5b";
+import { quoteText } from "./display.js?v=2ff762327c5b";
+import { LIMITS } from "./limits.js?v=2ff762327c5b";
 
 export { LIMITS };
 
-/** @typedef {import('./ast.js?v=00349e515a84').Location} Location */
-/** @typedef {import('./ast.js?v=00349e515a84').Repetition} Repetition */
-/** @typedef {import('./ast.js?v=00349e515a84').AtomNode} AtomNode */
-/** @typedef {import('./ast.js?v=00349e515a84').ClassMember} ClassMember */
-/** @typedef {import('./ast.js?v=00349e515a84').ClassAtomNode} ClassAtomNode */
-/** @typedef {import('./ast.js?v=00349e515a84').GroupNode} GroupNode */
-/** @typedef {import('./ast.js?v=00349e515a84').AlternationNode} AlternationNode */
-/** @typedef {import('./ast.js?v=00349e515a84').AssertionNode} AssertionNode */
-/** @typedef {import('./ast.js?v=00349e515a84').BoundaryNode} BoundaryNode */
-/** @typedef {import('./ast.js?v=00349e515a84').BackreferenceNode} BackreferenceNode */
-/** @typedef {import('./ast.js?v=00349e515a84').RuleNode} RuleNode */
-/** @typedef {import('./ast.js?v=00349e515a84').ParsedRules} ParsedRules */
+/** @typedef {import('./ast.js?v=2ff762327c5b').Location} Location */
+/** @typedef {import('./ast.js?v=2ff762327c5b').Repetition} Repetition */
+/** @typedef {import('./ast.js?v=2ff762327c5b').AtomNode} AtomNode */
+/** @typedef {import('./ast.js?v=2ff762327c5b').ClassMember} ClassMember */
+/** @typedef {import('./ast.js?v=2ff762327c5b').ClassAtomNode} ClassAtomNode */
+/** @typedef {import('./ast.js?v=2ff762327c5b').GroupNode} GroupNode */
+/** @typedef {import('./ast.js?v=2ff762327c5b').AlternationNode} AlternationNode */
+/** @typedef {import('./ast.js?v=2ff762327c5b').AssertionNode} AssertionNode */
+/** @typedef {import('./ast.js?v=2ff762327c5b').BoundaryNode} BoundaryNode */
+/** @typedef {import('./ast.js?v=2ff762327c5b').BackreferenceNode} BackreferenceNode */
+/** @typedef {import('./ast.js?v=2ff762327c5b').RuleNode} RuleNode */
+/** @typedef {import('./ast.js?v=2ff762327c5b').ParsedRules} ParsedRules */
 
 /** @param {string} source @returns {string[]} */
 export function splitLines(source) {
@@ -127,6 +127,58 @@ const PLURAL_SHORTHANDS = new Map([
 
 // Workshop suggestions use the parser's own vocabulary; acceptance still goes through parse.
 export const SHORTHAND_RULES = Object.freeze([...SHORTHANDS.keys(), ...SHORTHAND_ALIASES.keys()]);
+const SUGGESTED_RULES = [
+  ...SHORTHAND_RULES,
+  ...["start", "end", "line start", "line end", "word boundary"],
+  ...["any character", "any text", "anything", "tab", "new line"],
+];
+const PUNCTUATION = new Map(
+  Object.entries({
+    comma: ",",
+    colon: ":",
+    semicolon: ";",
+    slash: "/",
+    underscore: "_",
+    dash: "-",
+    hyphen: "-",
+    dot: ".",
+    period: ".",
+  }),
+);
+
+/** Edits needed to turn one short phrase into another. @param {string} left @param {string} right */
+function editDistance(left, right) {
+  let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
+  for (let row = 1; row <= left.length; row += 1) {
+    const current = [row];
+    for (let column = 1; column <= right.length; column += 1)
+      current[column] = Math.min(
+        previous[column] + 1,
+        current[column - 1] + 1,
+        previous[column - 1] + (left[row - 1] === right[column - 1] ? 0 : 1),
+      );
+    previous = current;
+  }
+  return previous[right.length];
+}
+
+/** The closest rule to a phrase nobody recognizes. @param {string} text */
+function suggestRule(text) {
+  const fallback = "Try `line start`, `any text` or `3 digits`.";
+  if (text.length > 32) return fallback;
+  const phrase = text.toLowerCase().replace(/^(?:an?|the)\s+/u, "");
+  const mark = PUNCTUATION.get(phrase);
+  if (mark) return `Put the character itself in quotes: \`"${mark}"\`.`;
+  if (phrase.startsWith("at most ")) return `Did you mean \`up to ${phrase.slice(8)}\`?`;
+  let best = "";
+  let distance = phrase.length < 5 ? 2 : 3;
+  for (const rule of SUGGESTED_RULES) {
+    const edits = editDistance(phrase, rule);
+    if (edits < distance) [best, distance] = [rule, edits];
+  }
+  return best ? `Did you mean \`${best}\`?` : fallback;
+}
+
 export const BACKREFERENCE_RULE = "same as capture";
 const BACKREFERENCE_PREFIX = new RegExp(`^${BACKREFERENCE_RULE}(?:\\s+|$)`, "iu");
 
@@ -1045,7 +1097,7 @@ function parseItem(text, location, rawLine, inClass = false) {
                     ? "Use `space` for one whitespace character or `spaces` for one or more, including line breaks."
                     : /^words?(?:\s|$)/i.test(remaining)
                       ? "Use `word character` for one ASCII letter, digit or underscore, or `word characters` for one or more."
-                      : "Try `line start`, `any text` or `3 digits`.",
+                      : suggestRule(remaining),
   );
 }
 

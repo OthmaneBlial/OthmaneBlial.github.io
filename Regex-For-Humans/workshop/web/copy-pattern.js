@@ -1,4 +1,4 @@
-import { exportRegex } from "../index.js?v=00349e515a84";
+import { exportRegex } from "../index.js?v=2ff762327c5b";
 
 /** @param {{source: string, flags: string}} compiled @param {string} rules @param {string} form */
 export function copyPatternInForm({ source, flags }, rules, form) {

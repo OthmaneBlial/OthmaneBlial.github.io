@@ -1,11 +1,11 @@
-import { compileAst } from "./compiler.js?v=00349e515a84";
-import { fail } from "./diagnostics.js?v=00349e515a84";
-import { quoteText } from "./display.js?v=00349e515a84";
-import { LIMITS, parse, splitLines } from "./parser.js?v=00349e515a84";
+import { compileAst } from "./compiler.js?v=2ff762327c5b";
+import { fail } from "./diagnostics.js?v=2ff762327c5b";
+import { quoteText } from "./display.js?v=2ff762327c5b";
+import { LIMITS, parse, splitLines } from "./parser.js?v=2ff762327c5b";
 
 /** Change one group while preserving the targets of existing references.
  * @param {string} source
- * @param {import('./ast.js?v=00349e515a84').Location} location Opening-rule location from a group segment.
+ * @param {import('./ast.js?v=2ff762327c5b').Location} location Opening-rule location from a group segment.
  * @param {{capturing: boolean, name: string|null}} definition
  * @param {{flags?: string|undefined}} [options]
  * @returns {string} Validated editable rules; the input is never mutated.
@@ -31,11 +31,11 @@ export function editGroup(source, location, definition, options = {}) {
 
   const parsed = parse(source);
   compileAst(parsed, options);
-  /** @type {import('./ast.js?v=00349e515a84').GroupNode[]} */
+  /** @type {import('./ast.js?v=2ff762327c5b').GroupNode[]} */
   const groups = [];
-  /** @type {import('./ast.js?v=00349e515a84').BackreferenceNode[]} */
+  /** @type {import('./ast.js?v=2ff762327c5b').BackreferenceNode[]} */
   const references = [];
-  /** @param {import('./ast.js?v=00349e515a84').RuleNode[]} nodes */
+  /** @param {import('./ast.js?v=2ff762327c5b').RuleNode[]} nodes */
   function visit(nodes) {
     for (const node of nodes) {
       if (node.kind === "group") {

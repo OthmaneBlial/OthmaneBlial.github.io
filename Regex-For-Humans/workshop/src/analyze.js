@@ -1,9 +1,9 @@
-import { PATH_SEGMENT_SOURCE } from "./ast.js?v=00349e515a84";
-import { compileAst } from "./compiler.js?v=00349e515a84";
-import { applyModifiers } from "./flags.js?v=00349e515a84";
-import { parse } from "./parser.js?v=00349e515a84";
+import { PATH_SEGMENT_SOURCE } from "./ast.js?v=2ff762327c5b";
+import { compileAst } from "./compiler.js?v=2ff762327c5b";
+import { applyModifiers } from "./flags.js?v=2ff762327c5b";
+import { parse } from "./parser.js?v=2ff762327c5b";
 
-/** @typedef {import("./ast.js?v=00349e515a84").RuleNode} RuleNode */
+/** @typedef {import("./ast.js?v=2ff762327c5b").RuleNode} RuleNode */
 /** @typedef {import("../index.d.ts").AnalysisFinding} Finding */
 /** @typedef {Array<[number, number]>} Ranges */
 
@@ -107,7 +107,7 @@ function pointWitness(value, flags) {
   return point === undefined ? [] : foldAscii([[point, point]], flags);
 }
 
-/** @param {import("./ast.js?v=00349e515a84").ClassMember} member @param {string} flags @returns {Ranges} */
+/** @param {import("./ast.js?v=2ff762327c5b").ClassMember} member @param {string} flags @returns {Ranges} */
 function memberWitness(member, flags) {
   switch (member.kind) {
     case "literal":
@@ -130,7 +130,7 @@ function memberWitness(member, flags) {
   }
 }
 
-/** @param {{members: import("./ast.js?v=00349e515a84").ClassMember[], negative: boolean, operation?: import("./ast.js?v=00349e515a84").ClassSetOperation}} set @param {string} flags @returns {Ranges} */
+/** @param {{members: import("./ast.js?v=2ff762327c5b").ClassMember[], negative: boolean, operation?: import("./ast.js?v=2ff762327c5b").ClassSetOperation}} set @param {string} flags @returns {Ranges} */
 function setWitness(set, flags) {
   if (set.negative || set.operation === "subtraction") return [];
   const operands = set.members.map((member) => memberWitness(member, flags));
@@ -290,7 +290,10 @@ export function analyze(source, options = {}) {
       if (max === 0) continue;
       const repeated = repeatedParent || max > 1;
       if (node.kind === "group") {
-        const child = node.nodes.length === 1 ? node.nodes[0] : null;
+        // Optional neighbours can match nothing, so (\w+\s?)* repeats like (\w+)*.
+        const required = node.nodes.filter((part) => bounds(part)[0] > 0);
+        const child =
+          required.length === 1 ? required[0] : node.nodes.length === 1 ? node.nodes[0] : null;
         if (max > 1 && child && unitKey(child) !== null) {
           const [childMin, childMax] = unitBounds(child);
           if (childMax > childMin)
@@ -298,7 +301,7 @@ export function analyze(source, options = {}) {
               node,
               "NESTED_REPETITION",
               "warning",
-              "A repeated group contains a variable repetition of the same matching unit.",
+              "A repetition inside a repetition can split the same text many ways. Long text that almost matches may take very long.",
               "Review ways to divide input between iterations. Consider one repetition or a disjoint delimiter; preserve required capture and reference behavior.",
             );
         }
@@ -373,7 +376,7 @@ export function analyze(source, options = {}) {
             node,
             "ADJACENT_REPETITIONS",
             "warning",
-            "Adjacent variable repetitions share matching units and may create multiple ways to divide input.",
+            "Two neighboring repetitions can match the same characters. Long text that almost matches may take very long.",
             "Combine bounds only when that preserves your intent and captures, or separate fields with a delimiter their repeated units cannot match.",
           );
       }

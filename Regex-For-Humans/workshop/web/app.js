@@ -7,20 +7,20 @@ import {
   exportRegex,
   regexToRules,
   toSVG,
-} from "../index.js?v=00349e515a84";
-import { escapeControls, quoteText } from "../src/display.js?v=00349e515a84";
-import { LIMITS, splitLines } from "../src/parser.js?v=00349e515a84";
+} from "../index.js?v=2ff762327c5b";
+import { escapeControls, quoteText } from "../src/display.js?v=2ff762327c5b";
+import { LIMITS, splitLines } from "../src/parser.js?v=2ff762327c5b";
 import {
   PYTHON_IMPORT_NOTE,
   parseRegexClipboard,
   REGEX_LITERAL_INPUT_LIMIT,
-} from "../src/regex-literal.js?v=00349e515a84";
-import { copyPatternInForm } from "./copy-pattern.js?v=00349e515a84";
-import { parseExpectation, readExpectation } from "./expectations.js?v=00349e515a84";
-import { explanationNotes } from "./explanation-notes.js?v=00349e515a84";
-import { readExportTarget, saveExportTarget } from "./export-preference.js?v=00349e515a84";
-import { initializeExtraction } from "./extraction.js?v=00349e515a84";
-import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=00349e515a84";
+} from "../src/regex-literal.js?v=2ff762327c5b";
+import { copyPatternInForm } from "./copy-pattern.js?v=2ff762327c5b";
+import { parseExpectation, readExpectation } from "./expectations.js?v=2ff762327c5b";
+import { explanationNotes } from "./explanation-notes.js?v=2ff762327c5b";
+import { readExportTarget, saveExportTarget } from "./export-preference.js?v=2ff762327c5b";
+import { initializeExtraction } from "./extraction.js?v=2ff762327c5b";
+import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=2ff762327c5b";
 import {
   createFixtureLink,
   draftStorageKey,
@@ -30,24 +30,24 @@ import {
   parseFixture,
   readFixtureLink,
   readReadingLink,
-} from "./fixtures.js?v=00349e515a84";
-import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=00349e515a84";
-import { insertRule } from "./insert-rule.js?v=00349e515a84";
-import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=00349e515a84";
-import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=00349e515a84";
-import { repairMatch, wholeInputAnchorExample, wholeInputRules } from "./match-diagnosis.js?v=00349e515a84";
-import { initializePatternReport } from "./pattern-report.js?v=00349e515a84";
-import { initializeReplaceTool } from "./replace-tool.js?v=00349e515a84";
-import { reviewExamples } from "./review-examples.js?v=00349e515a84";
-import { colorKeys } from "./rosetta.js?v=00349e515a84";
-import { ruleCompletions } from "./rule-completions.js?v=00349e515a84";
-import { initializeSyntaxEditor } from "./syntax.js?v=00349e515a84";
-import { TestRunError, TestRunner } from "./test-runner.js?v=00349e515a84";
-import { textChanges } from "./text-change.js?v=00349e515a84";
-import { inferEntry } from "./workspace-entry.js?v=00349e515a84";
+} from "./fixtures.js?v=2ff762327c5b";
+import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=2ff762327c5b";
+import { insertRule } from "./insert-rule.js?v=2ff762327c5b";
+import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=2ff762327c5b";
+import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=2ff762327c5b";
+import { repairMatch, wholeInputAnchorExample, wholeInputRules } from "./match-diagnosis.js?v=2ff762327c5b";
+import { initializePatternReport } from "./pattern-report.js?v=2ff762327c5b";
+import { initializeReplaceTool } from "./replace-tool.js?v=2ff762327c5b";
+import { reviewExamples } from "./review-examples.js?v=2ff762327c5b";
+import { colorKeys } from "./rosetta.js?v=2ff762327c5b";
+import { ruleCompletions } from "./rule-completions.js?v=2ff762327c5b";
+import { initializeSyntaxEditor } from "./syntax.js?v=2ff762327c5b";
+import { TestRunError, TestRunner } from "./test-runner.js?v=2ff762327c5b";
+import { textChanges } from "./text-change.js?v=2ff762327c5b";
+import { inferEntry } from "./workspace-entry.js?v=2ff762327c5b";
 
 /** @typedef {import("./worker-protocol.d.ts").TestCase} TestCase */
-/** @typedef {import('./library.js?v=00349e515a84').ProductScenario} ProductScenario */
+/** @typedef {import('./library.js?v=2ff762327c5b').ProductScenario} ProductScenario */
 /** @typedef {"success" | "neutral" | "error"} CompileState */
 /** @typedef {{line: number, column: number, sourceStart: number, sourceEnd: number}} RuleFocus */
 
@@ -131,6 +131,7 @@ const ui = {
   reviewStatus: requiredElement("review-status", HTMLParagraphElement),
   reviewFindings: requiredElement("review-findings", HTMLDivElement),
   reviewLimits: requiredElement("review-limitations", HTMLUListElement),
+  patternReading: requiredElement("pattern-reading", HTMLParagraphElement),
   reviewReading: requiredElement("review-reading", HTMLParagraphElement),
   reviewCopyActions: requiredElement("review-copy-actions", HTMLDivElement),
   reviewCopyStatus: requiredElement("review-copy-status", HTMLParagraphElement),
@@ -250,12 +251,12 @@ let hasEdits =
   ui.matchMode.value !== "full";
 let copyFeedbackTimer = 0;
 let copySequence = 0;
-/** @type {import('./fixtures.js?v=00349e515a84').WorkshopDraft['clipboardForm']} */
+/** @type {import('./fixtures.js?v=2ff762327c5b').WorkshopDraft['clipboardForm']} */
 let clipboardForm;
 /** @type {string|undefined} */
 let copyText;
 const testRunner = new TestRunner(
-  () => new Worker(new URL("./match-worker.js?v=00349e515a84", import.meta.url), { type: "module" }),
+  () => new Worker(new URL("./match-worker.js?v=2ff762327c5b", import.meta.url), { type: "module" }),
 );
 const diagnosisRunner = new TestRunner(testRunner.factory);
 const reviewRunner = new TestRunner(testRunner.factory);
@@ -275,7 +276,7 @@ const resetReplacement = initializeReplaceTool(
  * @template {keyof HTMLElementTagNameMap} K
  * @param {K} tag
  * @param {string} [className=""]
- * @param {string | import('./i18n.js?v=00349e515a84').Message} [text]
+ * @param {string | import('./i18n.js?v=2ff762327c5b').Message} [text]
  * @returns {HTMLElementTagNameMap[K]}
  */
 function make(tag, className = "", text) {
@@ -334,7 +335,7 @@ function setCompileState(label, state) {
   ui.compileState.dataset.state = state;
 }
 
-/** @param {string | import('./i18n.js?v=00349e515a84').Message} text @param {boolean} [invalidRules=false] */
+/** @param {string | import('./i18n.js?v=2ff762327c5b').Message} text @param {boolean} [invalidRules=false] */
 function setDiagnostic(text, invalidRules = false) {
   ui.diagnostic.hidden = !text;
   setText(ui.diagnostic, text || "");
@@ -540,6 +541,17 @@ function renderTrace(segments) {
   }
 }
 
+/** A reading can be refused for patterns over its limits. @param {ReturnType<typeof compile>} pattern */
+function readCompiled(pattern) {
+  try {
+    return explain(new RegExp(pattern.source, pattern.flags));
+  } catch (error) {
+    // This browser may also lack a newer flag or scoped syntax that the compiler can write.
+    if (error instanceof CompileError || error instanceof SyntaxError) return null;
+    throw error;
+  }
+}
+
 /** @param {HTMLButtonElement} button @param {RuleFocus} rule */
 function connectRuleButton(button, rule) {
   Object.assign(button.dataset, {
@@ -578,12 +590,10 @@ function renderReview() {
   }
   try {
     reviewResult ??= analyze(ui.rules.value, { flags: compiled.flags });
-    try {
-      compiledReading = explain(new RegExp(compiled.source, compiled.flags));
+    compiledReading = readCompiled(compiled);
+    if (compiledReading) {
       ui.reviewReading.textContent = compiledReading.summary;
       ui.reviewCopyActions.hidden = false;
-    } catch (error) {
-      if (!(error instanceof CompileError)) throw error;
     }
     const count = reviewResult.warnings.length;
     setText(
@@ -1023,7 +1033,7 @@ function renderGroupEditor() {
   }
 }
 
-/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=00349e515a84').Message} text */
+/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=2ff762327c5b').Message} text */
 function setTestResult(row, text) {
   const result = row.querySelector(".test-result");
   if (result) setText(result, text);
@@ -1189,7 +1199,7 @@ function renderCaptureExplorer(row, result, captures, input) {
   explorer.hidden = false;
 }
 
-/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=00349e515a84').Message} [label] */
+/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=2ff762327c5b').Message} [label] */
 function renderMatchPreview(row, input, range, label) {
   const preview = row.querySelector(".match-preview");
   if (!(preview instanceof HTMLSpanElement)) return;
@@ -1959,7 +1969,7 @@ function applyExpectationDraft(sample, text) {
   }
 }
 
-/** @param {import('./fixtures.js?v=00349e515a84').TestFixture|import('./fixtures.js?v=00349e515a84').WorkshopDraft} fixture */
+/** @param {import('./fixtures.js?v=2ff762327c5b').TestFixture|import('./fixtures.js?v=2ff762327c5b').WorkshopDraft} fixture */
 function applyFixture(fixture) {
   hasEdits = true;
   replaceRules(fixture.rules);
@@ -2287,8 +2297,10 @@ function compileRules(compareEdit = false, importedForm) {
     ui.copyHint.hidden = copyText !== undefined;
     setCompileState("Compiled", "success");
     setDiagnostic("");
+    ui.patternReading.textContent = readCompiled(compiled)?.summary ?? "";
     renderTrace(compiled.segments);
   } catch (error) {
+    ui.patternReading.textContent = "";
     if (error instanceof CompileError && error.code !== "EMPTY_SOURCE") ruleError = error;
     compiled = null;
     hidePatternChange();
@@ -3123,8 +3135,9 @@ ui.reverseButton.addEventListener("click", () => {
           ? `${reading.summary} Read as JavaScript.`
           : reading.summary;
     const fragments = document.createDocumentFragment();
-    for (const { source, meaning } of reading.fragments) {
+    for (const { source, meaning, depth } of reading.fragments) {
       const row = document.createElement("li");
+      row.style.setProperty("--depth", String(Math.min(depth, 6)));
       const code = document.createElement("code");
       code.textContent = escapeControls(source);
       code.dir = "ltr";
@@ -3220,7 +3233,7 @@ for (const panel of ["reverse", "review"]) {
       const request = ++latest;
       const reading = "reading" in current ? current.reading : current;
       try {
-        const { readingImage } = await import("./reading-image.js?v=00349e515a84");
+        const { readingImage } = await import("./reading-image.js?v=2ff762327c5b");
         const image = await readingImage(
           reading,
           document.documentElement.dataset.theme === "dark",
@@ -3343,7 +3356,7 @@ try {
 initializeDraft(loadedReading);
 
 try {
-  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=00349e515a84", import.meta.url));
+  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=2ff762327c5b", import.meta.url));
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const loaded = await response.json();
   if (!Array.isArray(loaded)) throw new Error("Invalid example recipe data");
