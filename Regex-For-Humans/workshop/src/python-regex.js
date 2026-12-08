@@ -1,4 +1,4 @@
-import { LIMITS } from "./limits.js?v=4ddeb57c6e34";
+import { LIMITS } from "./limits.js?v=281ca15f879c";
 
 // This importer covers default Unicode Python patterns containing a named group.
 // Flag scopes, word boundaries and references need a fuller Python parser.

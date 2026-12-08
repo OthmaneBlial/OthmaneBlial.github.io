@@ -1,4 +1,4 @@
-import { parse } from "../src/parser.js?v=4ddeb57c6e34";
+import { parse } from "../src/parser.js?v=281ca15f879c";
 
 const MAX_LENGTH = 72;
 const representative = {
@@ -9,7 +9,7 @@ const representative = {
   "[0-9A-Fa-f]": "F",
 };
 
-/** @param {import("../src/ast.js?v=4ddeb57c6e34").RuleNode[]} nodes */
+/** @param {import("../src/ast.js?v=281ca15f879c").RuleNode[]} nodes */
 function seed(nodes) {
   let text = "";
   for (const node of nodes) {

@@ -1,4 +1,4 @@
-import { translate } from "./i18n.js?v=4ddeb57c6e34";
+import { translate } from "./i18n.js?v=281ca15f879c";
 
 /** @typedef {{id: string, title: string, note: string, rules: string, source: string, flags: string, matchMode: "full" | "search", categories: string[], level: string, positive: string[], negative: string[], keywords?: string[], expectations?: import('./worker-protocol.d.ts').ExpectedDetails[]}} ProductScenario */
 

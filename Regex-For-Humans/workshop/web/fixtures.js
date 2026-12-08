@@ -1,5 +1,5 @@
-import { REGEX_LITERAL_INPUT_LIMIT } from "../src/regex-literal.js?v=4ddeb57c6e34";
-import { readExpectation } from "./expectations.js?v=4ddeb57c6e34";
+import { REGEX_LITERAL_INPUT_LIMIT } from "../src/regex-literal.js?v=281ca15f879c";
+import { readExpectation } from "./expectations.js?v=281ca15f879c";
 
 /** @typedef {{format: 'regex-for-humans-tests', version: 1, rules: string, flags: string, mode: import('./worker-protocol.d.ts').MatchMode, cases: Array<Omit<import('./worker-protocol.d.ts').TestCase, 'id'>>}} TestFixture */
 /** @typedef {{format: 'regex-for-humans-draft', version: 1, rules: string, flags: string, mode: import('./worker-protocol.d.ts').MatchMode, reverseRegex: string, example: string|null, cases: Array<{text: string, expected: boolean, expectation: string}>}} WorkshopDraft */
