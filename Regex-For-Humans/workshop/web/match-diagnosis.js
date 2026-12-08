@@ -1,5 +1,5 @@
-import { CompileError } from "../src/diagnostics.js?v=7a73a44a393b";
-import { explain } from "../src/regex-to-rules.js?v=7a73a44a393b";
+import { CompileError } from "../src/diagnostics.js?v=818acb67864f";
+import { explain } from "../src/regex-to-rules.js?v=818acb67864f";
 
 /** @typedef {import("./worker-protocol.d.ts").MatchMode} MatchMode */
 /** @typedef {import("./worker-protocol.d.ts").TestCase} TestCase */
