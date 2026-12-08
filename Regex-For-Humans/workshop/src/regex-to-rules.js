@@ -1,8 +1,8 @@
-import { PATH_SEGMENT_EXCLUDED } from "./ast.js?v=f7dc874fa0e8";
-import { CompileError, fail } from "./diagnostics.js?v=f7dc874fa0e8";
-import { quoteText } from "./display.js?v=f7dc874fa0e8";
-import { applyModifiers } from "./flags.js?v=f7dc874fa0e8";
-import { LIMITS, parse } from "./parser.js?v=f7dc874fa0e8";
+import { PATH_SEGMENT_EXCLUDED } from "./ast.js?v=7a73a44a393b";
+import { CompileError, fail } from "./diagnostics.js?v=7a73a44a393b";
+import { quoteText } from "./display.js?v=7a73a44a393b";
+import { applyModifiers } from "./flags.js?v=7a73a44a393b";
+import { LIMITS, parse } from "./parser.js?v=7a73a44a393b";
 
 const ESCAPED_ATOMS = new Map([
   ["d", "digit"],
@@ -41,7 +41,7 @@ const UNSUPPORTED_HINT =
 const LINE_TERMINATORS = ["\n", "\r", "\u2028", "\u2029"];
 
 /** @typedef {{legacy: boolean, captureCount: number, hasNamedCapture: boolean}} Reading */
-/** @typedef {{end: number, index?: number, literal?: string, phrase?: string, strings?: {value: string, codePoints?: string[]}[], classSet?: {operation: import('./ast.js?v=f7dc874fa0e8').ClassSetOperation, negative: boolean, members: SetOperandToken[], close: number}, empty?: boolean, allCharacters?: boolean, nativeDot?: boolean, category?: string, set?: {values: string[], negative: boolean}, group?: {capturing: boolean, name: string|null, modifiers?: string, atoms: PositionedAtom[], close: number, openEnd?: number}, assertion?: {direction: 'ahead'|'behind', negative: boolean, atoms: PositionedAtom[], close: number, openEnd?: number}, alternation?: {branches: {atoms: PositionedAtom[], index: number}[], close: number}}} AtomToken */
+/** @typedef {{end: number, index?: number, literal?: string, phrase?: string, strings?: {value: string, codePoints?: string[]}[], classSet?: {operation: import('./ast.js?v=7a73a44a393b').ClassSetOperation, negative: boolean, members: SetOperandToken[], close: number}, empty?: boolean, allCharacters?: boolean, nativeDot?: boolean, category?: string, set?: {values: string[], negative: boolean}, group?: {capturing: boolean, name: string|null, modifiers?: string, atoms: PositionedAtom[], close: number, openEnd?: number}, assertion?: {direction: 'ahead'|'behind', negative: boolean, atoms: PositionedAtom[], close: number, openEnd?: number}, alternation?: {branches: {atoms: PositionedAtom[], index: number}[], close: number}}} AtomToken */
 /** @typedef {AtomToken & {index: number}} SetOperandToken */
 /** @typedef {{end: number, kind: 'zeroOrMore'|'oneOrMore'|'optional'|'exact'|'range'|'atLeast'|null, min?: number, max?: number, lazy?: boolean}} QuantifierToken */
 /** @typedef {AtomToken & QuantifierToken & {index: number}} PositionedAtom */
@@ -245,7 +245,7 @@ function readUnicodeSet(source, start, depth) {
   let cursor = start + 1;
   const negative = source[cursor] === "^";
   if (negative) cursor += 1;
-  /** @type {import('./ast.js?v=f7dc874fa0e8').ClassSetOperation} */
+  /** @type {import('./ast.js?v=7a73a44a393b').ClassSetOperation} */
   let operation = "union";
   /** @type {SetOperandToken[]} */
   const members = [];

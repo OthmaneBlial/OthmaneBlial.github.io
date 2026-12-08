@@ -1,8 +1,8 @@
-import { classMayContainStrings } from "../src/ast.js?v=f7dc874fa0e8";
-import { applyModifiers } from "../src/flags.js?v=f7dc874fa0e8";
-import { parse } from "../src/parser.js?v=f7dc874fa0e8";
+import { classMayContainStrings } from "../src/ast.js?v=7a73a44a393b";
+import { applyModifiers } from "../src/flags.js?v=7a73a44a393b";
+import { parse } from "../src/parser.js?v=7a73a44a393b";
 
-/** @typedef {import('../src/ast.js?v=f7dc874fa0e8').RuleNode} RuleNode */
+/** @typedef {import('../src/ast.js?v=7a73a44a393b').RuleNode} RuleNode */
 /** @typedef {{minimum: number, literals: string[], startLiteral?: string, endLiteral?: string}} Requirements */
 /** @typedef {{key: string, values?: Record<string, string | number>}} Reason */
 

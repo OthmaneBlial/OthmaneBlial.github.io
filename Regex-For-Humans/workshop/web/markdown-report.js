@@ -1,6 +1,6 @@
-import { compile } from "../index.js?v=f7dc874fa0e8";
-import { escapeControls, quoteText } from "../src/display.js?v=f7dc874fa0e8";
-import { parseFixture } from "./fixtures.js?v=f7dc874fa0e8";
+import { compile } from "../index.js?v=7a73a44a393b";
+import { escapeControls, quoteText } from "../src/display.js?v=7a73a44a393b";
+import { parseFixture } from "./fixtures.js?v=7a73a44a393b";
 
 /** @param {string} text @param {string} language */
 function fenced(text, language) {
