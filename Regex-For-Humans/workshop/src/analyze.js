@@ -1,9 +1,9 @@
-import { PATH_SEGMENT_SOURCE } from "./ast.js?v=b33c55047947";
-import { compileAst } from "./compiler.js?v=b33c55047947";
-import { applyModifiers } from "./flags.js?v=b33c55047947";
-import { parse } from "./parser.js?v=b33c55047947";
+import { PATH_SEGMENT_SOURCE } from "./ast.js?v=f7dc874fa0e8";
+import { compileAst } from "./compiler.js?v=f7dc874fa0e8";
+import { applyModifiers } from "./flags.js?v=f7dc874fa0e8";
+import { parse } from "./parser.js?v=f7dc874fa0e8";
 
-/** @typedef {import("./ast.js?v=b33c55047947").RuleNode} RuleNode */
+/** @typedef {import("./ast.js?v=f7dc874fa0e8").RuleNode} RuleNode */
 /** @typedef {import("../index.d.ts").AnalysisFinding} Finding */
 /** @typedef {Array<[number, number]>} Ranges */
 
@@ -107,7 +107,7 @@ function pointWitness(value, flags) {
   return point === undefined ? [] : foldAscii([[point, point]], flags);
 }
 
-/** @param {import("./ast.js?v=b33c55047947").ClassMember} member @param {string} flags @returns {Ranges} */
+/** @param {import("./ast.js?v=f7dc874fa0e8").ClassMember} member @param {string} flags @returns {Ranges} */
 function memberWitness(member, flags) {
   switch (member.kind) {
     case "literal":
@@ -130,7 +130,7 @@ function memberWitness(member, flags) {
   }
 }
 
-/** @param {{members: import("./ast.js?v=b33c55047947").ClassMember[], negative: boolean, operation?: import("./ast.js?v=b33c55047947").ClassSetOperation}} set @param {string} flags @returns {Ranges} */
+/** @param {{members: import("./ast.js?v=f7dc874fa0e8").ClassMember[], negative: boolean, operation?: import("./ast.js?v=f7dc874fa0e8").ClassSetOperation}} set @param {string} flags @returns {Ranges} */
 function setWitness(set, flags) {
   if (set.negative || set.operation === "subtraction") return [];
   const operands = set.members.map((member) => memberWitness(member, flags));

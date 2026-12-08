@@ -1,8 +1,8 @@
-import { escapeControls, quoteText } from "../src/display.js?v=b33c55047947";
-import { LIMITS } from "../src/limits.js?v=b33c55047947";
-import { expectationChecks, readExpectation } from "./expectations.js?v=b33c55047947";
-import { OUTPUT_LIMIT_MESSAGE, OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=b33c55047947";
-import { replaceBounded } from "./replacement.js?v=b33c55047947";
+import { escapeControls, quoteText } from "../src/display.js?v=f7dc874fa0e8";
+import { LIMITS } from "../src/limits.js?v=f7dc874fa0e8";
+import { expectationChecks, readExpectation } from "./expectations.js?v=f7dc874fa0e8";
+import { OUTPUT_LIMIT_MESSAGE, OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=f7dc874fa0e8";
+import { replaceBounded } from "./replacement.js?v=f7dc874fa0e8";
 
 /** @typedef {import("./worker-protocol.d.ts").TestRequest} TestRequest */
 /** @typedef {import("./worker-protocol.d.ts").WorkerReply} WorkerReply */
@@ -65,7 +65,7 @@ self.onmessage = async (event) => {
         throw new Error("Detailed match expectations require capture metadata.");
       expectations.set(sample.id, expected);
     }
-    const diagnostics = diagnose ? await import("./match-diagnosis.js?v=b33c55047947") : undefined;
+    const diagnostics = diagnose ? await import("./match-diagnosis.js?v=f7dc874fa0e8") : undefined;
     const explore = captureCount !== undefined;
     let indicesAvailable = false;
     if (explore) {

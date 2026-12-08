@@ -10,13 +10,13 @@ Start from the source and public behavior observed on 7 December 2026 at `60847e
 | Unique repository visitors, 14 days | 2 | 2 | GitHub traffic, 24 views on 8 December |
 | npm downloads, month | 301 | 301 | npm, comparable 30-day count ending 7 December 2026 |
 | Everyday 100 read | 0/50 | 50/50 | `npm run everyday` |
-| Everyday 100 write | 2/35 | 34/35 | `npm run everyday` |
+| Everyday 100 write | 2/35 | 35/35 | `npm run everyday` |
 | Everyday 100 broken | 4/15 | 15/15 | `npm run everyday` |
 | Workshop recipes | 34 | 60 | [Live catalog](https://othmaneblial.github.io/Regex-For-Humans/recipes.html) |
 | Seconds from landing to first reading | Unmeasured | Unmeasured | First-use timing |
 | Issues opened by strangers | 0 | 0 | GitHub issues |
 
-Read coverage compares native matches, captures and cursor behavior on fixed inputs and derived edge cases. Eight patterns whose editable forms differ or are unavailable have reviewed readings with complete original source ranges. The write score includes the usefulness of suggestions. The broken score credits specific proofs, native prefix evidence and fixes that pass the fixture after applying the change.
+Read coverage compares native matches, captures and cursor behavior on fixed inputs and derived edge cases. Eight patterns whose editable forms differ or are unavailable have reviewed readings with complete original source ranges. The write score includes suggestions that produce a regex that passes the examples, including the verified input-anchor repair for a four-digit PIN. The broken score credits specific proofs, native prefix evidence and fixes that pass the fixture after applying the change.
 
 ## Next
 
@@ -25,7 +25,8 @@ Read coverage compares native matches, captures and cursor behavior on fixed inp
 
 ## Done
 
-- `a1904ca` added 16 recipes with 123 examples. `eeab452` passed the full release gate, and Pages commit `bcebd06` serves all 60 recipes. [Release record](DISTRIBUTION.md)
+- `1a98510` added the native repeated-call diagnosis, bringing Everyday 100 diagnostics to 15/15. `16be0b0` fixed homepage export startup and passed the full gate before Pages published both at `ee82a40`. [Release record](DISTRIBUTION.md)
+- `a1904ca` added 16 recipes with 123 examples. `eeab452` passed the full release gate for the 60-recipe catalog, published at `bcebd06`.
 - `a7108ae` passed the full release gate for two new recipes and the leading word-boundary diagnosis, published at Pages commit `055d29c`.
 - `b7fe26d` passed the full release gate before the initial Pages deployment at `339f450`. Public Chrome checks passed at desktop and phone widths.
 - `dfa628d` preserves clipboard formats for original readings and supported edits. `3a9c616` records the resulting clipboard workflow.

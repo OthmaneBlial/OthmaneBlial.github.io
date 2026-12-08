@@ -7,19 +7,19 @@ import {
   exportRegex,
   regexToRules,
   toSVG,
-} from "../index.js?v=b33c55047947";
-import { escapeControls, quoteText } from "../src/display.js?v=b33c55047947";
-import { LIMITS, splitLines } from "../src/parser.js?v=b33c55047947";
+} from "../index.js?v=f7dc874fa0e8";
+import { escapeControls, quoteText } from "../src/display.js?v=f7dc874fa0e8";
+import { LIMITS, splitLines } from "../src/parser.js?v=f7dc874fa0e8";
 import {
   PYTHON_IMPORT_NOTE,
   parseRegexClipboard,
   REGEX_LITERAL_INPUT_LIMIT,
-} from "../src/regex-literal.js?v=b33c55047947";
-import { parseExpectation, readExpectation } from "./expectations.js?v=b33c55047947";
-import { explanationNotes } from "./explanation-notes.js?v=b33c55047947";
-import { readExportTarget, saveExportTarget } from "./export-preference.js?v=b33c55047947";
-import { initializeExtraction } from "./extraction.js?v=b33c55047947";
-import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=b33c55047947";
+} from "../src/regex-literal.js?v=f7dc874fa0e8";
+import { parseExpectation, readExpectation } from "./expectations.js?v=f7dc874fa0e8";
+import { explanationNotes } from "./explanation-notes.js?v=f7dc874fa0e8";
+import { readExportTarget, saveExportTarget } from "./export-preference.js?v=f7dc874fa0e8";
+import { initializeExtraction } from "./extraction.js?v=f7dc874fa0e8";
+import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=f7dc874fa0e8";
 import {
   createFixtureLink,
   draftStorageKey,
@@ -29,24 +29,24 @@ import {
   parseFixture,
   readFixtureLink,
   readReadingLink,
-} from "./fixtures.js?v=b33c55047947";
-import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=b33c55047947";
-import { insertRule } from "./insert-rule.js?v=b33c55047947";
-import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=b33c55047947";
-import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=b33c55047947";
-import { repairMatch } from "./match-diagnosis.js?v=b33c55047947";
-import { initializePatternReport } from "./pattern-report.js?v=b33c55047947";
-import { initializeReplaceTool } from "./replace-tool.js?v=b33c55047947";
-import { reviewExamples } from "./review-examples.js?v=b33c55047947";
-import { colorKeys } from "./rosetta.js?v=b33c55047947";
-import { ruleCompletions } from "./rule-completions.js?v=b33c55047947";
-import { initializeSyntaxEditor } from "./syntax.js?v=b33c55047947";
-import { TestRunError, TestRunner } from "./test-runner.js?v=b33c55047947";
-import { textChanges } from "./text-change.js?v=b33c55047947";
-import { inferEntry } from "./workspace-entry.js?v=b33c55047947";
+} from "./fixtures.js?v=f7dc874fa0e8";
+import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=f7dc874fa0e8";
+import { insertRule } from "./insert-rule.js?v=f7dc874fa0e8";
+import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=f7dc874fa0e8";
+import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=f7dc874fa0e8";
+import { repairMatch, wholeInputAnchorExample, wholeInputRules } from "./match-diagnosis.js?v=f7dc874fa0e8";
+import { initializePatternReport } from "./pattern-report.js?v=f7dc874fa0e8";
+import { initializeReplaceTool } from "./replace-tool.js?v=f7dc874fa0e8";
+import { reviewExamples } from "./review-examples.js?v=f7dc874fa0e8";
+import { colorKeys } from "./rosetta.js?v=f7dc874fa0e8";
+import { ruleCompletions } from "./rule-completions.js?v=f7dc874fa0e8";
+import { initializeSyntaxEditor } from "./syntax.js?v=f7dc874fa0e8";
+import { TestRunError, TestRunner } from "./test-runner.js?v=f7dc874fa0e8";
+import { textChanges } from "./text-change.js?v=f7dc874fa0e8";
+import { inferEntry } from "./workspace-entry.js?v=f7dc874fa0e8";
 
 /** @typedef {import("./worker-protocol.d.ts").TestCase} TestCase */
-/** @typedef {import('./library.js?v=b33c55047947').ProductScenario} ProductScenario */
+/** @typedef {import('./library.js?v=f7dc874fa0e8').ProductScenario} ProductScenario */
 /** @typedef {"success" | "neutral" | "error"} CompileState */
 /** @typedef {{line: number, column: number, sourceStart: number, sourceEnd: number}} RuleFocus */
 
@@ -241,7 +241,7 @@ let hasEdits =
 let copyFeedbackTimer = 0;
 let copySequence = 0;
 const testRunner = new TestRunner(
-  () => new Worker(new URL("./match-worker.js?v=b33c55047947", import.meta.url), { type: "module" }),
+  () => new Worker(new URL("./match-worker.js?v=f7dc874fa0e8", import.meta.url), { type: "module" }),
 );
 const diagnosisRunner = new TestRunner(testRunner.factory);
 const reviewRunner = new TestRunner(testRunner.factory);
@@ -261,7 +261,7 @@ const resetReplacement = initializeReplaceTool(
  * @template {keyof HTMLElementTagNameMap} K
  * @param {K} tag
  * @param {string} [className=""]
- * @param {string | import('./i18n.js?v=b33c55047947').Message} [text]
+ * @param {string | import('./i18n.js?v=f7dc874fa0e8').Message} [text]
  * @returns {HTMLElementTagNameMap[K]}
  */
 function make(tag, className = "", text) {
@@ -320,7 +320,7 @@ function setCompileState(label, state) {
   ui.compileState.dataset.state = state;
 }
 
-/** @param {string | import('./i18n.js?v=b33c55047947').Message} text @param {boolean} [invalidRules=false] */
+/** @param {string | import('./i18n.js?v=f7dc874fa0e8').Message} text @param {boolean} [invalidRules=false] */
 function setDiagnostic(text, invalidRules = false) {
   ui.diagnostic.hidden = !text;
   setText(ui.diagnostic, text || "");
@@ -1009,7 +1009,7 @@ function renderGroupEditor() {
   }
 }
 
-/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=b33c55047947').Message} text */
+/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=f7dc874fa0e8').Message} text */
 function setTestResult(row, text) {
   const result = row.querySelector(".test-result");
   if (result) setText(result, text);
@@ -1175,7 +1175,7 @@ function renderCaptureExplorer(row, result, captures, input) {
   explorer.hidden = false;
 }
 
-/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=b33c55047947').Message} [label] */
+/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=f7dc874fa0e8').Message} [label] */
 function renderMatchPreview(row, input, range, label) {
   const preview = row.querySelector(".match-preview");
   if (!(preview instanceof HTMLSpanElement)) return;
@@ -1390,6 +1390,73 @@ function offerDiagnosis(row, sample, captureCount, kind = "mismatch") {
   panel.append(trigger, status);
 }
 
+/** @param {HTMLDivElement} row @param {number} captureCount */
+function offerWholeInputAnchors(row, captureCount) {
+  const panel = row.querySelector(".match-diagnosis");
+  if (!(panel instanceof HTMLElement) || !compiled) return;
+  const flags = compiled.flags;
+  const rules = wholeInputRules(ui.rules.value, compiled);
+  const revision = fixtureRevision;
+  const summary = make(
+    "p",
+    "",
+    message(
+      "The copied regex matches part of this example. Entire string mode rejects that match.",
+    ),
+  );
+  const check = make("button", "secondary-button", message("Check input anchors"));
+  check.type = "button";
+  const status = make("p", "");
+  status.setAttribute("role", "status");
+  check.addEventListener("click", async () => {
+    check.disabled = true;
+    setText(status, message("Checking input anchors…"));
+    try {
+      const candidate = compile(rules, { flags });
+      const results = await diagnosisRunner.run({
+        source: candidate.source,
+        flags: candidate.flags,
+        mode: "search",
+        cases: testCases,
+        captureCount,
+      });
+      if (revision !== fixtureRevision) return;
+      if (results.some(({ pass }) => !pass)) {
+        setText(status, message("At least one example would change with input anchors."));
+        return;
+      }
+      setText(
+        status,
+        message("Verified for all {count} examples in Search anywhere mode.", {
+          count: results.length,
+        }),
+      );
+      const apply = make("button", "secondary-button", message("Add input anchors"));
+      apply.type = "button";
+      apply.addEventListener("click", () => {
+        if (revision !== fixtureRevision) return;
+        replaceRules(rules);
+        hasEdits = true;
+        compileRules();
+        ui.rules.focus({ preventScroll: true });
+      });
+      panel.append(apply);
+    } catch (error) {
+      if (revision !== fixtureRevision) return;
+      setText(
+        status,
+        message(
+          error instanceof TestRunError && error.code === "TIMEOUT"
+            ? "This check took too long and was stopped."
+            : "Input anchors could not be checked for these rules.",
+        ),
+      );
+      check.disabled = false;
+    }
+  });
+  panel.append(summary, check, status);
+}
+
 async function updateTestResults() {
   fixtureRevision++;
   diagnosisRunner.cancel();
@@ -1486,6 +1553,7 @@ async function updateTestResults() {
   ui.testSummary.dataset.state = "neutral";
   try {
     const { flags } = compiled;
+    const mode = selectedMatchMode();
     const captures = compiled.segments.flatMap((segment) =>
       segment.kind === "group" && segment.edge === "start" && segment.capturing ? [segment] : [],
     );
@@ -1493,7 +1561,7 @@ async function updateTestResults() {
     const results = await testRunner.run({
       source: compiled.source,
       flags,
-      mode: selectedMatchMode(),
+      mode,
       cases: testCases.map(({ id, text, expected, expect }) => ({
         id,
         text,
@@ -1503,6 +1571,7 @@ async function updateTestResults() {
       captureCount: captures.length,
     });
     const byId = new Map(results.map((result) => [result.id, result]));
+    const anchorExampleId = mode === "full" ? wholeInputAnchorExample(results) : undefined;
     let passed = 0;
     rows.forEach((row, index) => {
       const evaluation = byId.get(testCases[index].id);
@@ -1541,6 +1610,7 @@ async function updateTestResults() {
         explanation.hidden = false;
       }
       if (!evaluation.pass) offerDiagnosis(row, testCases[index], captures.length);
+      else if (evaluation.id === anchorExampleId) offerWholeInputAnchors(row, captures.length);
       else if (evaluation.actual && /[gy]/u.test(flags))
         offerDiagnosis(row, testCases[index], captures.length, "repeat");
       const checks = row.querySelector(".expectation-checks");
@@ -1844,7 +1914,7 @@ function applyExpectationDraft(sample, text) {
   }
 }
 
-/** @param {import('./fixtures.js?v=b33c55047947').TestFixture|import('./fixtures.js?v=b33c55047947').WorkshopDraft} fixture */
+/** @param {import('./fixtures.js?v=f7dc874fa0e8').TestFixture|import('./fixtures.js?v=f7dc874fa0e8').WorkshopDraft} fixture */
 function applyFixture(fixture) {
   hasEdits = true;
   replaceRules(fixture.rules);
@@ -3067,7 +3137,7 @@ for (const panel of ["reverse", "review"]) {
       const request = ++latest;
       const reading = "reading" in current ? current.reading : current;
       try {
-        const { readingImage } = await import("./reading-image.js?v=b33c55047947");
+        const { readingImage } = await import("./reading-image.js?v=f7dc874fa0e8");
         const image = await readingImage(
           reading,
           document.documentElement.dataset.theme === "dark",
@@ -3191,7 +3261,7 @@ try {
 initializeDraft(loadedReading);
 
 try {
-  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=b33c55047947", import.meta.url));
+  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=f7dc874fa0e8", import.meta.url));
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const loaded = await response.json();
   if (!Array.isArray(loaded)) throw new Error("Invalid example recipe data");
