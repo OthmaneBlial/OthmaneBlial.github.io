@@ -13,66 +13,26 @@ if (menuButton && siteNav) {
     if (event.target instanceof Element && event.target.closest("a")) setMenu(false);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenu(false);
-  });
-}
-
-document.querySelectorAll("[data-year]").forEach((node) => {
-  node.textContent = String(new Date().getFullYear());
-});
-
-// The yard: sample hosts connect four at a time, like the real group opener.
-const yard = document.querySelector("[data-yard]");
-if (yard) {
-  const boxes = Array.from(yard.querySelectorAll(".box"));
-  const count = yard.querySelector("[data-yard-count]");
-  const replay = yard.querySelector("[data-yard-run]");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const SLOTS = 4;
-  let run = 0;
-
-  const report = () => {
-    const done = boxes.filter((box) => box.dataset.state === "on").length;
-    count.textContent = `${done} of ${boxes.length} connected`;
-  };
-
-  const open = () => {
-    const id = ++run;
-    boxes.forEach((box) => { box.dataset.state = "off"; });
-    report();
-    if (reduced.matches) {
-      boxes.forEach((box) => { box.dataset.state = "on"; });
-      report();
-      return;
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true" && menuButton.getClientRects().length) {
+      setMenu(false);
+      menuButton.focus();
     }
-    let next = 0;
-    const start = () => {
-      if (id !== run || next >= boxes.length) return;
-      const box = boxes[next++];
-      box.dataset.state = "wait";
-      window.setTimeout(() => {
-        if (id !== run) return;
-        box.dataset.state = "on";
-        report();
-        start();
-      }, 380 + Math.random() * 520);
-    };
-    window.setTimeout(() => { for (let i = 0; i < SLOTS; i++) start(); }, 250);
-  };
-
-  replay?.addEventListener("click", open);
-  if ("IntersectionObserver" in window) {
-    const watcher = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        watcher.disconnect();
-        open();
-      }
-    }, { threshold: 0.45 });
-    watcher.observe(yard);
-  } else {
-    open();
-  }
+  });
+  menuButton.hidden = false;
 }
+
+// Put the visitor's system first in the button and highlight its downloads.
+const agent = navigator.userAgent;
+const system = /iPhone|iPad|Android/.test(agent) ? "" : /Mac/.test(agent) ? "mac" : /Windows/.test(agent) ? "windows" : /Linux/.test(agent) ? "linux" : "";
+const downloadButton = document.querySelector("[data-download]");
+if (system && downloadButton) {
+  downloadButton.textContent = `Download for ${{ mac: "Mac", windows: "Windows", linux: "Linux" }[system]}`;
+  document.querySelectorAll(`[data-os="${system}"]`).forEach((link) => link.classList.add("yours"));
+}
+
+document.querySelector("[data-play]")?.addEventListener("click", () => {
+  document.querySelector("#film video").play().catch(() => {});
+});
 
 document.querySelectorAll("[data-copy-target]").forEach((button) => {
   button.addEventListener("click", async () => {
@@ -86,7 +46,7 @@ document.querySelectorAll("[data-copy-target]").forEach((button) => {
     try {
       await navigator.clipboard.writeText(target.textContent.trim());
       button.textContent = "Copied";
-      say("Commands copied. Nothing was run.");
+      say("Commands copied.");
       window.setTimeout(() => { button.textContent = "Copy"; }, 1600);
     } catch {
       say("Clipboard access was denied. Select the commands to copy them.");
