@@ -7,19 +7,19 @@ import {
   exportRegex,
   regexToRules,
   toSVG,
-} from "../index.js?v=229ec118cbd2";
-import { escapeControls, quoteText } from "../src/display.js?v=229ec118cbd2";
-import { LIMITS, splitLines } from "../src/parser.js?v=229ec118cbd2";
+} from "../index.js?v=14aae1d777a2";
+import { escapeControls, quoteText } from "../src/display.js?v=14aae1d777a2";
+import { LIMITS, splitLines } from "../src/parser.js?v=14aae1d777a2";
 import {
   PYTHON_IMPORT_NOTE,
   parseRegexClipboard,
   REGEX_LITERAL_INPUT_LIMIT,
-} from "../src/regex-literal.js?v=229ec118cbd2";
-import { parseExpectation, readExpectation } from "./expectations.js?v=229ec118cbd2";
-import { explanationNotes } from "./explanation-notes.js?v=229ec118cbd2";
-import { readExportTarget, saveExportTarget } from "./export-preference.js?v=229ec118cbd2";
-import { initializeExtraction } from "./extraction.js?v=229ec118cbd2";
-import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=229ec118cbd2";
+} from "../src/regex-literal.js?v=14aae1d777a2";
+import { parseExpectation, readExpectation } from "./expectations.js?v=14aae1d777a2";
+import { explanationNotes } from "./explanation-notes.js?v=14aae1d777a2";
+import { readExportTarget, saveExportTarget } from "./export-preference.js?v=14aae1d777a2";
+import { initializeExtraction } from "./extraction.js?v=14aae1d777a2";
+import { explainMismatch, failureRequirements } from "./failure-reasons.js?v=14aae1d777a2";
 import {
   createFixtureLink,
   draftStorageKey,
@@ -29,24 +29,24 @@ import {
   parseFixture,
   readFixtureLink,
   readReadingLink,
-} from "./fixtures.js?v=229ec118cbd2";
-import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=229ec118cbd2";
-import { insertRule } from "./insert-rule.js?v=229ec118cbd2";
-import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=229ec118cbd2";
-import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=229ec118cbd2";
-import { repairMatch } from "./match-diagnosis.js?v=229ec118cbd2";
-import { initializePatternReport } from "./pattern-report.js?v=229ec118cbd2";
-import { initializeReplaceTool } from "./replace-tool.js?v=229ec118cbd2";
-import { reviewExamples } from "./review-examples.js?v=229ec118cbd2";
-import { colorKeys } from "./rosetta.js?v=229ec118cbd2";
-import { ruleCompletions } from "./rule-completions.js?v=229ec118cbd2";
-import { initializeSyntaxEditor } from "./syntax.js?v=229ec118cbd2";
-import { TestRunError, TestRunner } from "./test-runner.js?v=229ec118cbd2";
-import { textChanges } from "./text-change.js?v=229ec118cbd2";
-import { inferEntry } from "./workspace-entry.js?v=229ec118cbd2";
+} from "./fixtures.js?v=14aae1d777a2";
+import { initializeLanguage, message, setAttribute, setText } from "./i18n.js?v=14aae1d777a2";
+import { insertRule } from "./insert-rule.js?v=14aae1d777a2";
+import { categories, filterRecipes, levels, recipeForPrompt } from "./library.js?v=14aae1d777a2";
+import { createMarkdownReport, readingComment, readingMarkdown } from "./markdown-report.js?v=14aae1d777a2";
+import { repairMatch } from "./match-diagnosis.js?v=14aae1d777a2";
+import { initializePatternReport } from "./pattern-report.js?v=14aae1d777a2";
+import { initializeReplaceTool } from "./replace-tool.js?v=14aae1d777a2";
+import { reviewExamples } from "./review-examples.js?v=14aae1d777a2";
+import { colorKeys } from "./rosetta.js?v=14aae1d777a2";
+import { ruleCompletions } from "./rule-completions.js?v=14aae1d777a2";
+import { initializeSyntaxEditor } from "./syntax.js?v=14aae1d777a2";
+import { TestRunError, TestRunner } from "./test-runner.js?v=14aae1d777a2";
+import { textChanges } from "./text-change.js?v=14aae1d777a2";
+import { inferEntry } from "./workspace-entry.js?v=14aae1d777a2";
 
 /** @typedef {import("./worker-protocol.d.ts").TestCase} TestCase */
-/** @typedef {import('./library.js?v=229ec118cbd2').ProductScenario} ProductScenario */
+/** @typedef {import('./library.js?v=14aae1d777a2').ProductScenario} ProductScenario */
 /** @typedef {"success" | "neutral" | "error"} CompileState */
 /** @typedef {{line: number, column: number, sourceStart: number, sourceEnd: number}} RuleFocus */
 
@@ -240,7 +240,7 @@ let hasEdits =
 let copyFeedbackTimer = 0;
 let copySequence = 0;
 const testRunner = new TestRunner(
-  () => new Worker(new URL("./match-worker.js?v=229ec118cbd2", import.meta.url), { type: "module" }),
+  () => new Worker(new URL("./match-worker.js?v=14aae1d777a2", import.meta.url), { type: "module" }),
 );
 const diagnosisRunner = new TestRunner(testRunner.factory);
 const reviewRunner = new TestRunner(testRunner.factory);
@@ -260,7 +260,7 @@ const resetReplacement = initializeReplaceTool(
  * @template {keyof HTMLElementTagNameMap} K
  * @param {K} tag
  * @param {string} [className=""]
- * @param {string | import('./i18n.js?v=229ec118cbd2').Message} [text]
+ * @param {string | import('./i18n.js?v=14aae1d777a2').Message} [text]
  * @returns {HTMLElementTagNameMap[K]}
  */
 function make(tag, className = "", text) {
@@ -319,7 +319,7 @@ function setCompileState(label, state) {
   ui.compileState.dataset.state = state;
 }
 
-/** @param {string | import('./i18n.js?v=229ec118cbd2').Message} text @param {boolean} [invalidRules=false] */
+/** @param {string | import('./i18n.js?v=14aae1d777a2').Message} text @param {boolean} [invalidRules=false] */
 function setDiagnostic(text, invalidRules = false) {
   ui.diagnostic.hidden = !text;
   setText(ui.diagnostic, text || "");
@@ -1008,7 +1008,7 @@ function renderGroupEditor() {
   }
 }
 
-/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=229ec118cbd2').Message} text */
+/** @param {HTMLDivElement} row @param {string | import('./i18n.js?v=14aae1d777a2').Message} text */
 function setTestResult(row, text) {
   const result = row.querySelector(".test-result");
   if (result) setText(result, text);
@@ -1174,7 +1174,7 @@ function renderCaptureExplorer(row, result, captures, input) {
   explorer.hidden = false;
 }
 
-/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=229ec118cbd2').Message} [label] */
+/** @param {HTMLDivElement} row @param {string} input @param {{start: number, end: number} | null | undefined} range @param {string | import('./i18n.js?v=14aae1d777a2').Message} [label] */
 function renderMatchPreview(row, input, range, label) {
   const preview = row.querySelector(".match-preview");
   if (!(preview instanceof HTMLSpanElement)) return;
@@ -1247,8 +1247,24 @@ function offerDiagnosis(row, sample, captureCount) {
       const request = { source, flags, mode, cases: [sample], captureCount };
       const [result] = await diagnosisRunner.run({ ...request, diagnose: true });
       if (revision !== fixtureRevision) return;
-      const { progress, fix } = result?.diagnosis ?? {};
-      if (progress) {
+      const { progress, wordBoundaryAt, fix } = result?.diagnosis ?? {};
+      if (wordBoundaryAt !== undefined) {
+        const reason = row.querySelector(".failure-reason");
+        if (reason instanceof HTMLElement) reason.hidden = true;
+        setText(
+          status,
+          message(
+            "Removing the first \\b allows a match at {index}. A JavaScript word boundary separates a word character from a non-word character or the edge of the input.",
+            { index: wordBoundaryAt },
+          ),
+        );
+        renderMatchPreview(
+          row,
+          sample.text,
+          { start: wordBoundaryAt, end: wordBoundaryAt },
+          message("Stopped here: "),
+        );
+      } else if (progress) {
         const { offset, start, end } = progress;
         const point = sample.text.codePointAt(offset);
         const prefix = sample.text.slice(Math.max(0, offset - 64), offset);
@@ -1297,7 +1313,7 @@ function offerDiagnosis(row, sample, captureCount) {
         ).length,
       });
       if (revision !== fixtureRevision || !checked?.pass) return;
-      if (!progress) setText(status, "");
+      if (!progress && wordBoundaryAt === undefined) setText(status, "");
       panel.append(
         make(
           "p",
@@ -1794,7 +1810,7 @@ function applyExpectationDraft(sample, text) {
   }
 }
 
-/** @param {import('./fixtures.js?v=229ec118cbd2').TestFixture|import('./fixtures.js?v=229ec118cbd2').WorkshopDraft} fixture */
+/** @param {import('./fixtures.js?v=14aae1d777a2').TestFixture|import('./fixtures.js?v=14aae1d777a2').WorkshopDraft} fixture */
 function applyFixture(fixture) {
   hasEdits = true;
   replaceRules(fixture.rules);
@@ -3013,7 +3029,7 @@ for (const panel of ["reverse", "review"]) {
       const request = ++latest;
       const reading = "reading" in current ? current.reading : current;
       try {
-        const { readingImage } = await import("./reading-image.js?v=229ec118cbd2");
+        const { readingImage } = await import("./reading-image.js?v=14aae1d777a2");
         const image = await readingImage(
           reading,
           document.documentElement.dataset.theme === "dark",
@@ -3137,7 +3153,7 @@ try {
 initializeDraft(loadedReading);
 
 try {
-  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=229ec118cbd2", import.meta.url));
+  const response = await fetch(new URL("../test/fixtures/product-scenarios.json?v=14aae1d777a2", import.meta.url));
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const loaded = await response.json();
   if (!Array.isArray(loaded)) throw new Error("Invalid example recipe data");

@@ -1,4 +1,4 @@
-import { escapeControls } from "../src/display.js?v=229ec118cbd2";
+import { escapeControls } from "../src/display.js?v=14aae1d777a2";
 
 export function initializePatternReport() {
   const panel = document.querySelector("#pattern-report");

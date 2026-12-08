@@ -1,5 +1,5 @@
-import { expectationChecks, readExpectation } from "./expectations.js?v=229ec118cbd2";
-import { OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=229ec118cbd2";
+import { expectationChecks, readExpectation } from "./expectations.js?v=14aae1d777a2";
+import { OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=14aae1d777a2";
 
 /** @typedef {import("./worker-protocol.d.ts").TestPayload} TestPayload */
 /** @typedef {import("./worker-protocol.d.ts").TestRequest} TestRequest */
@@ -13,7 +13,16 @@ import { OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=229ec118cbd2";
 /** @param {Diagnosis} value @param {string} source @param {number} length */
 function validDiagnosis(value, source, length) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const { progress, fix } = value;
+  const { progress, wordBoundaryAt, fix } = value;
+  if (
+    wordBoundaryAt !== undefined &&
+    (progress !== undefined ||
+      !source.startsWith("\\b") ||
+      !Number.isSafeInteger(wordBoundaryAt) ||
+      wordBoundaryAt < 0 ||
+      wordBoundaryAt > length)
+  )
+    return false;
   if (
     progress !== undefined &&
     (!progress ||

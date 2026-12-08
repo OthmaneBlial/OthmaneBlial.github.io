@@ -4,25 +4,25 @@ import {
   PATH_SEGMENT_EXCLUDED,
   PATH_SEGMENT_SOURCE,
   UNICODE_STRING_PROPERTIES,
-} from "./ast.js?v=229ec118cbd2";
-import { fail } from "./diagnostics.js?v=229ec118cbd2";
-import { quoteText } from "./display.js?v=229ec118cbd2";
-import { LIMITS } from "./limits.js?v=229ec118cbd2";
+} from "./ast.js?v=14aae1d777a2";
+import { fail } from "./diagnostics.js?v=14aae1d777a2";
+import { quoteText } from "./display.js?v=14aae1d777a2";
+import { LIMITS } from "./limits.js?v=14aae1d777a2";
 
 export { LIMITS };
 
-/** @typedef {import('./ast.js?v=229ec118cbd2').Location} Location */
-/** @typedef {import('./ast.js?v=229ec118cbd2').Repetition} Repetition */
-/** @typedef {import('./ast.js?v=229ec118cbd2').AtomNode} AtomNode */
-/** @typedef {import('./ast.js?v=229ec118cbd2').ClassMember} ClassMember */
-/** @typedef {import('./ast.js?v=229ec118cbd2').ClassAtomNode} ClassAtomNode */
-/** @typedef {import('./ast.js?v=229ec118cbd2').GroupNode} GroupNode */
-/** @typedef {import('./ast.js?v=229ec118cbd2').AlternationNode} AlternationNode */
-/** @typedef {import('./ast.js?v=229ec118cbd2').AssertionNode} AssertionNode */
-/** @typedef {import('./ast.js?v=229ec118cbd2').BoundaryNode} BoundaryNode */
-/** @typedef {import('./ast.js?v=229ec118cbd2').BackreferenceNode} BackreferenceNode */
-/** @typedef {import('./ast.js?v=229ec118cbd2').RuleNode} RuleNode */
-/** @typedef {import('./ast.js?v=229ec118cbd2').ParsedRules} ParsedRules */
+/** @typedef {import('./ast.js?v=14aae1d777a2').Location} Location */
+/** @typedef {import('./ast.js?v=14aae1d777a2').Repetition} Repetition */
+/** @typedef {import('./ast.js?v=14aae1d777a2').AtomNode} AtomNode */
+/** @typedef {import('./ast.js?v=14aae1d777a2').ClassMember} ClassMember */
+/** @typedef {import('./ast.js?v=14aae1d777a2').ClassAtomNode} ClassAtomNode */
+/** @typedef {import('./ast.js?v=14aae1d777a2').GroupNode} GroupNode */
+/** @typedef {import('./ast.js?v=14aae1d777a2').AlternationNode} AlternationNode */
+/** @typedef {import('./ast.js?v=14aae1d777a2').AssertionNode} AssertionNode */
+/** @typedef {import('./ast.js?v=14aae1d777a2').BoundaryNode} BoundaryNode */
+/** @typedef {import('./ast.js?v=14aae1d777a2').BackreferenceNode} BackreferenceNode */
+/** @typedef {import('./ast.js?v=14aae1d777a2').RuleNode} RuleNode */
+/** @typedef {import('./ast.js?v=14aae1d777a2').ParsedRules} ParsedRules */
 
 /** @param {string} source @returns {string[]} */
 export function splitLines(source) {

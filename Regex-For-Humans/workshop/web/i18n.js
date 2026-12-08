@@ -1,4 +1,4 @@
-import { translations } from "./translations.js?v=229ec118cbd2";
+import { translations } from "./translations.js?v=14aae1d777a2";
 
 /** @typedef {() => string} Message */
 /** @typedef {Record<string, string | number | Message>} Values */
