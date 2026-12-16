@@ -30,11 +30,20 @@ constexpr Project apps[]={
     {"Lexicon","Android","Listen to a word, spell it from memory and check the result."},
     {"English Dictation Offline","iOS and Android","Practice listening and writing in English with offline dictation."}
 };
+void base64(FILE* source){
+    const char* alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    unsigned char b[3];
+    while(auto n=fread(b,1,3,source)){
+        unsigned v=b[0]<<16 | (n>1?b[1]<<8:0) | (n>2?b[2]:0);
+        for(unsigned j=0;j<4;j++)cout<<(j<=n?alphabet[(v>>(18-6*j))&63]:'=');
+    }
+    if(ferror(source))exit(1);
+}
 int main(){
 cout<<R"HTML(<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Othmane BLIAL | Software engineer</title>
-<meta name="description" content="Open-source developer tools, mobile apps and interactive C++ graphics by Othmane BLIAL.">
+<meta name="description" content="Othmane BLIAL builds iOS and Android apps and open-source tools with Swift, Kotlin, Rust, JavaScript and TypeScript.">
 <style>
 @font-face{font-family:Bricolage;src:url(media/bricolage.woff2);font-weight:200 800;font-display:swap}
 :root{--ink:#1d1b18;--paper:#f8f6f0;--accent:#fa451c;--rule:#ccc9c0;--muted:#595750;scrollbar-color:#89847a var(--paper)}
@@ -48,8 +57,8 @@ a:hover,button:hover{color:#b12a09}
 :focus-visible{outline:3px solid #1972e9;outline-offset:4px}
 svg{width:1.15em;height:1.15em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8}
 .wrap{width:min(89%,1520px);margin:auto}
-header,nav,.brand,.links,.bar,.controls,.title,.footer,.tools{display:flex;align-items:center}
-header,.bar,.title,.footer{justify-content:space-between}
+header,nav,.brand,.links,.title,.footer,.tools{display:flex;align-items:center}
+header,.title,.footer{justify-content:space-between}
 header{height:92px;border-bottom:1px solid var(--rule);font-weight:550}
 .brand{font-size:23px;font-weight:800;letter-spacing:-.04em;gap:9px}
 .brand svg{color:var(--accent);width:38px;height:38px;stroke-width:4}
@@ -65,15 +74,13 @@ h1 span{color:var(--accent)}
 .links{gap:30px;font-weight:550}
 .solid{display:inline-flex;align-items:center;gap:22px;background:var(--ink);color:white;padding:16px 24px;border-radius:100px}
 .solid:hover{background:#ac2809;color:white}
-canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y}
-canvas:active{cursor:grabbing}
-figure{min-width:0}
-.bar{margin:auto;width:90%;font-size:15px;font-weight:550}
-.controls{gap:7px}
-.controls button{width:43px;height:43px;border:1px solid #bab7ae;border-radius:50%}
-.controls button:hover{background:var(--ink);color:white}
-.controls svg{width:21px;height:21px}
-.bar small{display:block;color:var(--muted);font-size:14px}
+figure{position:relative;aspect-ratio:1.04;isolation:isolate;width:100%;margin:auto}
+figure:before{content:"";position:absolute;inset:7% 6% 3% 7%;background:var(--accent);border-radius:50%;z-index:-1}
+.phone{display:block;width:40%;border-radius:15% / 7%;background:#101010;box-shadow:0 0 0 2px #676660,0 0 0 4px #191919,0 18px 28px #1c0c0640}
+figure a{position:absolute;width:37%}figure .phone{width:100%;padding:2.38%}
+figure a:first-child{top:5%;left:13%;transform:rotate(-11deg)}
+figure a:last-child{top:12%;right:12%;transform:rotate(10deg)}
+figure a:focus-visible .phone{outline:4px solid #1972e9;outline-offset:6px}
 section{padding:82px 0 104px;border-top:1px solid var(--rule)}
 h2{font-size:clamp(48px,5.5vw,96px)}
 .title{gap:20px;align-items:baseline;margin-bottom:48px}
@@ -89,13 +96,19 @@ h3 svg{width:.8em;height:.8em}
 .featured p,.app p,.repo p,.note{color:var(--muted);max-width:63ch}
 .dark{color:var(--paper);background:var(--ink);--muted:#c9c6bb;--rule:#494741}
 .dark a:hover{color:#ff8964}
-.mobile{display:grid;grid-template-columns:35% 1fr;gap:6%}
-.mobile h2{margin-bottom:20px}
-.app{display:grid;grid-template-columns:92px 1fr;gap:26px;padding:31px 0;border-bottom:1px solid var(--rule)}
-.app:first-child{padding-top:0}.app:last-child{border:0;padding-bottom:0}
-.app img{width:100%;border-radius:23%}
-.app h3{margin:0 0 9px;font-size:30px}
-.app small{color:#ff9878;display:block;margin-top:8px}
+.mobile{display:grid;grid-template-columns:37% 56%;justify-content:space-between;align-items:center}
+.apps{margin-top:32px}
+.app{width:100%;display:flex;align-items:center;gap:18px;border-top:1px solid var(--rule);padding:16px 0;text-align:left;font-size:clamp(18px,1.65vw,28px);font-weight:550;letter-spacing:-.02em}
+.app img{width:52px;border-radius:22%}
+.app svg{margin-left:auto;visibility:hidden;flex-shrink:0}
+.app[aria-pressed=true] svg,.app:hover svg{visibility:visible}
+.app[aria-pressed=true],.app:hover{color:#ff8964}
+.preview{display:flex;justify-content:center;gap:7%}
+.preview .phone{width:43%;padding:1%;box-shadow:0 0 0 2px #686661,0 0 0 4px #090909}
+.details{margin:30px 3.5% 0}
+.details h3{display:inline;font-size:25px}
+.details small{color:#ff9878;margin-left:12px}
+.details p{color:var(--muted);margin-top:9px;min-height:3em}
 .tools{gap:14px;border-bottom:1px solid var(--ink);padding:10px 0}
 input{background:transparent;border:0;min-width:0;width:100%;caret-color:#bd2905}
 input::placeholder{color:var(--muted)}
@@ -115,7 +128,7 @@ footer :focus-visible{outline-color:var(--ink)}footer a:hover{text-decoration:un
 @media(max-width:980px){
 nav{gap:18px}.hero{grid-template-columns:49% 51%}h1{font-size:8.6vw}
 .intro p{font-size:19px}.links{gap:18px}.solid{padding:14px 18px;gap:10px}
-.bar{width:100%}.mobile{grid-template-columns:31% 1fr}.app{grid-template-columns:70px 1fr;gap:18px}
+.app{gap:10px;font-size:17px}.app img{width:40px}
 }
 @media(max-width:760px){
 body{font-size:16px}header{height:auto;flex-wrap:wrap;padding:16px 0 12px;row-gap:14px}
@@ -124,15 +137,17 @@ nav{order:3;justify-content:space-between;width:100%;font-size:15px;gap:8px}
 .hero,.mobile,.about,.featured{display:block}
 .hero{padding:46px 0 32px}.intro{padding:0}h1{font-size:min(18vw,108px)}
 .intro p{font-size:20px;margin:21px 0 24px}
-figure{max-width:480px;margin:12px auto 0}
-.controls{gap:4px}.controls button{width:40px;height:40px}
-.bar small{font-size:12px}
+figure{max-width:480px;margin:36px auto 0}
+.apps{display:flex;justify-content:space-between;margin:26px 0 34px}
+.app{width:14%;padding:0 0 9px;border:0;border-bottom:3px solid transparent}
+.app img{width:100%}.app span,.app svg{display:none}
+.app[aria-pressed=true]{border-color:#ff8964}
+.details h3{display:block}.details small{margin:0}
 section{padding:56px 0}.title{display:block;margin-bottom:30px}
 h2{font-size:clamp(40px,11vw,62px);margin-bottom:16px}
 .featured a{display:block;margin-bottom:38px}.featured a:last-child{margin:0}
 .featured a:first-child .shot{aspect-ratio:1.55}.featured a:first-child img{width:93%}
-h3{margin:17px 0 8px}.apps{margin-top:42px}
-.app{grid-template-columns:57px 1fr;gap:15px;padding:24px 0}.app h3{font-size:25px}
+h3{margin:17px 0 8px}
 .repo{grid-template-columns:1fr auto;gap:10px;padding:20px 0}.repo p{grid-column:1/-1}
 .repo small{text-align:left;color:var(--muted)}.repo svg{grid-area:1/2}
 .about h2{margin-bottom:32px}.about p{font-size:21px}
@@ -153,25 +168,28 @@ cout<<R"HTML(</svg>OB</a>
 <a href="#contact" class="underline">Get in touch <svg viewBox="0 0 24 24"><use href="#down"/></svg></a>
 </header><main><div class="wrap"><div class="hero">
 <div class="intro"><h1>Othmane<br>BLIAL<span>.</span></h1>
-<p>I build iOS and Android apps, from the first working prototype to the backend that keeps it running.</p>
+<p>I build mobile apps and developer tools with Swift, Kotlin, Rust and JavaScript.</p>
 <div class="links"><a class="solid" href="#mobile">View apps <svg viewBox="0 0 24 24"><use href="#down"/></svg></a>
 <a href="https://github.com/OthmaneBlial" class="underline">GitHub <svg viewBox="0 0 24 24"><use href="#out"/></svg></a></div></div>
-<figure><canvas width="768" height="768" tabindex="0" aria-label="3D sculpture. Drag or use arrow keys to rotate."></canvas>
-<figcaption class="bar"><div><span id="shape" aria-live="polite">Trefoil knot</span><small>C++ / WebAssembly</small></div>
-<div class="controls">
-<button aria-label="Previous sculpture"><svg viewBox="0 0 24 24"><use transform="rotate(180 12 12)" href="#next"/></svg></button>
-<button aria-label="Play animation"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg></button>
-<button aria-label="Next sculpture"><svg viewBox="0 0 24 24"><use href="#next"/></svg></button>
-</div></figcaption></figure></div>
-</div>
-<section class="dark" id="mobile"><div class="wrap mobile"><div><h2>Mobile apps</h2><p class="note">I build apps that work offline, handle documents and guide people through daily practice.</p><p style="margin-top:24px"><a class="underline" href="#contact">Discuss an app <svg viewBox="0 0 24 24"><use href="#down"/></svg></a></p></div><div class="apps">)HTML";
+<figure>
+<a href="#mobile" data-show="0"><img class="phone" src="media/screens/1.webp" alt="Explore MOVA’s 3D exercise coach"></a>
+<a href="#mobile" data-show="1"><img class="phone" src="media/screens/2.webp" alt="Explore MINDCRAFT’s practice studio"></a>
+</figure></div></div>
+<section class="dark" id="mobile"><div class="wrap mobile"><div><h2>Mobile apps</h2>
+<p class="note" style="margin-top:18px">Pick an app to explore its screens.</p>
+<div class="apps">)HTML";
+int index=0;
 for(auto p:apps){
     string file=p.name;
     for(auto i=file.find(' ');i!=string::npos;i=file.find(' '))file.erase(i,1);
-    cout<<"<article class=app><img alt='' src='media/"<<file<<".webp'><div><h3>"<<p.name<<"</h3><p>"<<p.text<<"</p><small>"<<p.language<<"</small></div></article>";
+    cout<<"<button class=app aria-label='"<<p.name<<"' aria-pressed="<<(index==0?"true":"false")
+        <<" data-show="<<index++<<" data-platform='"<<p.language<<"' data-description='"<<p.text<<"'>"
+        <<"<img alt='' src='media/"<<file<<".webp'><span>"<<p.name<<"</span><svg viewBox='0 0 24 24'><use href='#next'/></svg></button>";
 }
-cout<<R"HTML(</div></div></section>
-<div class="wrap"><section id="work"><div class="title"><h2>Open source</h2><a href="#archive" class="underline">Browse the archive <svg viewBox="0 0 24 24"><use href="#down"/></svg></a></div>
+cout<<R"HTML(</div></div><div>
+<div class="preview"><img class="phone" src="media/screens/0.webp" alt="MOVA exercise library"><img class="phone" src="media/screens/1.webp" alt="Band row demonstration"></div>
+<div class="details" aria-live="polite"><h3>)HTML"<<apps[0].name<<"</h3><small>"<<apps[0].language<<"</small><p>"<<apps[0].text<<"</p></div></div></div></section>";
+cout<<R"HTML(<div class="wrap"><section id="work"><div class="title"><h2>Open source</h2><a href="#archive" class="underline">Browse the archive <svg viewBox="0 0 24 24"><use href="#down"/></svg></a></div>
 <div class="featured">
 )HTML";
 auto arrow=R"(<svg viewBox="0 0 24 24"><use href="#out"/></svg>)";
@@ -187,9 +205,9 @@ cout<<R"HTML(</div></section><section id="archive"><div class="title"><h2>Projec
 for(auto p:archive)cout<<"<a class=repo href='"<<gh<<p.name<<"'><strong>"<<p.name<<"</strong><p>"<<p.text<<"</p><small>"<<p.language<<"</small>"<<arrow<<"</a>";
 cout<<R"HTML(</section>
 <section class="about" id="about"><h2>About me</h2><div>
-<p>I’m Othmane BLIAL, a senior full-stack engineer. I like working at both ends of a problem. Sometimes that means writing a boot sector in assembly. Other times it means finding the words to explain a regular expression.</p>
-<p>The sculpture at the top is a little graphics experiment. My C++ code sweeps a circle along a curve, builds a mesh of triangles and shades the surface one pixel at a time. Drag it to see the folds from another angle.</p>
-<div class="links"><a class="underline" href="#top">Try the sculpture</a><a class="underline" href="https://github.com/OthmaneBlial/OthmaneBlial.github.io/blob/portfolio-cpp/scene.cpp">Read the C++ <svg viewBox="0 0 24 24"><use href="#out"/></svg></a></div></div></section></div>
+<p>I’m Othmane BLIAL, a senior full-stack engineer. I work in Swift and Kotlin on mobile, Rust for desktop tools and document processing, and JavaScript and TypeScript on the web.</p>
+<p>In PDF Editor Offline, SwiftUI handles the iPhone interface and Rust edits the file on the device. In Lexicon, Kotlin and Jetpack Compose turn a spoken word into a spelling exercise.</p>
+<div class="links"><a class="underline" href="#contact">Discuss an app</a><a class="underline" href="https://github.com/OthmaneBlial">GitHub <svg viewBox="0 0 24 24"><use href="#out"/></svg></a></div></div></section></div>
 </main><footer id="contact"><div class="wrap"><h2>Have an app in mind?</h2><p style="max-width:48ch;font-size:21px;margin:22px 0">Tell me who it’s for, what they need to do and when you’d like to launch. A rough sketch is welcome.</p><a class="email" href="mailto:blial.othmane@gmail.com?subject=App%20project">blial.othmane@gmail.com <svg viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <div class="footer"><a href="https://github.com/OthmaneBlial">GitHub <svg viewBox="0 0 24 24"><use href="#out"/></svg></a><a href="#top">Back to top <svg viewBox="0 0 24 24"><use transform="rotate(180 12 12)" href="#down"/></svg></a></div></div></footer>
 <script>
@@ -211,40 +229,70 @@ const bytes=Uint8Array.from(atob(')HTML";
         for(unsigned j=0;j<4;j++)cout<<(j<=n?alphabet[(v>>(18-6*j))&63]:'=');
     }
 cout<<R"HTML('), c=>c.charCodeAt(0));
-WebAssembly.instantiate(bytes).then(({instance})=>{
-  const {render,memory}=instance.exports,canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-  const [prev,pause,next]=document.querySelectorAll('button');
-  let tick=0,mode=0,yaw=0,pitch=0,visible=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pixels=new ImageData(new Uint8ClampedArray(memory.buffer,render(0,0,0,0),768*768*4),768,768);
-  function paint(){render(tick,mode,yaw,pitch);ctx.putImageData(pixels,0,0)}
-  function change(step){
-    mode=(mode+step+3)%3;
-    yaw=pitch=tick=0;
-    document.querySelector('#shape').textContent=['Trefoil knot','Wave loop','Figure eight'][mode];
-    paint();
+const apps=[...document.querySelectorAll('.app')],preview=document.querySelector('.preview');
+const captions=['Exercise library','Band row demonstration','Practice studio','Cube unfolding challenge','Résumé templates','Job match report','Local document library','Edit text on a PDF page','Spelling practice','Letter by letter correction','Listening exercise','Dictation results'];
+const sources=[)HTML";
+for(int i=0;i<index*2;i++){
+    string path="media/screens/"+to_string(i)+".webp";
+    FILE* file=fopen(path.c_str(),"rb");
+    if(!file){perror(path.c_str());return 1;}
+    cout<<"'data:image/webp;base64,";
+    base64(file);
+    fclose(file);
+    cout<<"',";
+}
+cout<<R"HTML(];
+const screens=captions.map((alt,i)=>{
+  const img=new Image();
+  img.className='phone';img.alt=alt;img.src=sources[i];
+  return img;
+});
+let engine,selected=0,generation=0;
+if(window.WebAssembly)WebAssembly.instantiate(bytes).then(({instance})=>engine=instance.exports).catch(()=>{});
+function animate(before,after,token,direction){
+  const {render,surfaces,memory}=engine;
+  const w=660,h=1434,size=w*h*4;
+  const surfacesAt=(pair,i)=>new Uint8ClampedArray(memory.buffer,surfaces(pair)+size*i,size);
+  const frames=after.map((img,i)=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=w;canvas.height=h;canvas.className='phone';
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    for(const [pair,source] of [before[i],img].entries()){
+      ctx.drawImage(source,0,0,w,h);
+      surfacesAt(pair,i).set(ctx.getImageData(0,0,w,h).data);
+    }
+    return {canvas,ctx,data:new ImageData(surfacesAt(2,i),w,h)};
+  });
+  const start=performance.now();
+  function draw(now){
+    if(token!==generation)return;
+    const t=(now-start)/340;
+    if(t>=1){preview.replaceChildren(...after);return}
+    render(t,direction);
+    for(const f of frames)f.ctx.putImageData(f.data,0,0);
+    requestAnimationFrame(draw);
   }
-  prev.onclick=()=>change(-1);next.onclick=()=>change(1);
-  let timer;
-  function sync(){
-    clearInterval(timer);
-    pause.setAttribute('aria-label',playing?'Pause animation':'Play animation');
-    pause.querySelector('path').setAttribute('d',playing?'M9 4v16M15 4v16':'M6 4v16l13-8z');
-    if(playing&&visible)timer=setInterval(()=>{tick++;paint()},1000/30);
+  preview.replaceChildren(...frames.map(f=>f.canvas));
+  draw(start);
+}
+for(const button of document.querySelectorAll('[data-show]'))button.onclick=async()=>{
+  const n=Number(button.dataset.show),token=++generation;
+  const pair=screens.slice(n*2,n*2+2);
+  const old=selected,app=apps[n];
+  selected=n;
+  apps.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  document.querySelector('.details h3').textContent=app.getAttribute('aria-label');
+  document.querySelector('.details small').textContent=app.dataset.platform;
+  document.querySelector('.details p').textContent=app.dataset.description;
+  if(engine&&n!==old&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    try{
+      await Promise.all(pair.map(img=>img.decode()));
+      if(token!==generation)return;
+      animate(screens.slice(old*2,old*2+2),pair,token,n-old);
+      return;
+    }catch{}
   }
-  canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
-  canvas.onpointermove=e=>{
-    if(canvas.hasPointerCapture(e.pointerId)){yaw+=e.movementX*.01;pitch-=e.movementY*.01;paint()}
-  };
-  canvas.onkeydown=e=>{
-    if(!e.key.startsWith('Arrow'))return;
-    e.preventDefault();
-    yaw+=.15*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));
-    pitch+=.15*((e.key==='ArrowUp')-(e.key==='ArrowDown'));
-    paint();
-  };
-  pause.onclick=()=>{playing=!playing;sync()};
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
-  paint();sync();
-}).catch(()=>document.querySelector('figure').hidden=true);
+  if(token===generation)preview.replaceChildren(...pair);
+};
 </script></body></html>)HTML";
 }

@@ -1,6 +1,6 @@
 ---
 name: Othmane BLIAL
-description: An app developer’s portfolio with an interactive C++ graphics studio.
+description: An app developer’s portfolio with a screen gallery.
 colors:
   paper: "#f8f6f0"
   ink: "#1d1b18"
@@ -49,9 +49,6 @@ components:
     padding: "16px 24px"
   view-apps-hover:
     backgroundColor: "{colors.hover}"
-  sculpture-control:
-    rounded: "{rounded.control}"
-    size: "43px"
   navigation:
     textColor: "{colors.ink}"
   search:
@@ -66,44 +63,12 @@ components:
 
 ## Overview
 
-**Creative North Star** — “The C++ Graphics Studio”
+Lead with Othmane’s work. A pair of angled phone captures on a vermilion circle links directly to the featured apps.
 
-Clients can see what Othmane builds, inspect an app and start a conversation. A sculpture rendered in C++ invites them to try his code directly.
+## Layout and interaction
 
-The page keeps the quiet rhythm of a printed catalogue. The sculpture can stop moving and the work still reads in full.
+The ivory introduction uses 46% for the name and 54% for the phones. Below 760px the phones follow the introduction. Keep the content at 89% width up to 1520px.
 
-- A two-line signature with a vermilion full stop
-- A hand-rotatable sculpture on the same ivory ground as the text
-- App icons, product screenshots and ruled repository rows
+On warm black, place a six-app selector beside two real phone screens. On small screens use a single row of named icon buttons above the screens. Selection replaces both captures over 340ms, or instantly for reduced motion.
 
-## Colors
-
-Vermilion connects the mark and signature to the contact panel. Warm black ink on ivory reverses for the mobile collection, where peach labels identify platforms. Use muted text for descriptions and fine stone rules between entries.
-
-## Typography
-
-Bricolage carries every role. Set the name tightly, let section titles breathe at single line height and limit project descriptions to 63ch. Keep the introduction short enough for a 19em measure.
-
-## Layout
-
-Center the page at 89% width up to 1520px. Split the introduction and sculpture 46/54, shifting to 49/51 at 980px and below. At 760px and below, move navigation to its own line, stack the features and give archive descriptions a full row.
-
-## Elevation & Depth
-
-Keep the page flat. The renderer shades the sculpture. A soft drop shadow separates screenshots from their colored grounds.
-
-## Shapes
-
-Square screenshot frames contrast with rounded app icons. Use a pill for View apps and circles for sculpture controls.
-
-## Components
-
-- Underline contact and source links. Down arrows mark page destinations and diagonal arrows mark outbound links.
-- Pair the sculpture name with previous, play or pause, and next controls. Support dragging and arrow keys. Start paused when reduced motion is requested.
-- Filter repository rows in place and announce the result count. Show keyboard focus with a blue 3px outline offset by 4px. Switch the outline to ink on the vermilion footer.
-
-## Do's and Don'ts
-
-- Do describe an action someone can perform in each app.
-- Do keep contact and project links usable without animation.
-- Don't imply store availability or attach unrelated source links to app descriptions.
+Keep repository screenshots and the searchable archive on ivory. Use vermilion for contact, with an ink focus outline. Never imply store availability without verified links.

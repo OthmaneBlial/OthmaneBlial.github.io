@@ -133,9 +133,9 @@
     ],
     "motion": [
       {
-        "name": "Sculpture",
-        "value": "30 fps",
-        "purpose": "Target cadence while visible and playing."
+        "name": "App gallery",
+        "value": "340ms",
+        "purpose": "Show another pair of screens on selection. Skip motion when requested."
       }
     ],
     "shadows": [
@@ -154,14 +154,6 @@
       "description": "Lead clients to the mobile collection.",
       "html": "<a class=\"ds-item\" href=\"#mobile\">View apps <svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 3v18m-8-8 8 8 8-8\"/></svg></a>",
       "css": ".ds-item{font:550 17px/1.5 Bricolage,sans-serif;color:var(--ink,#1d1b18);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #1972e9;outline-offset:4px}.ds-item{display:inline-flex;align-items:center;gap:22px;background:var(--ink,#1d1b18);color:white;padding:16px 24px;border-radius:100px}.ds-item:hover{background:#ac2809}"
-    },
-    {
-      "name": "Next sculpture",
-      "kind": "button",
-      "refersTo": "sculpture-control",
-      "description": "Cycle through the three meshes.",
-      "html": "<button class=\"ds-item\" aria-label=\"Next sculpture\"><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 12h18m-8-8 8 8-8 8\"/></svg></button>",
-      "css": ".ds-item{font:550 17px/1.5 Bricolage,sans-serif;color:var(--ink,#1d1b18);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #1972e9;outline-offset:4px}.ds-item{display:grid;place-items:center;width:43px;height:43px;border:1px solid #bab7ae;border-radius:50%;background:none;cursor:pointer}.ds-item:hover{background:var(--ink,#1d1b18);color:white}"
     },
     {
       "name": "Sections",
@@ -189,11 +181,11 @@
     }
   ],
   "narrative": {
-    "northStar": "The C++ Graphics Studio",
-    "overview": "Clients can see what Othmane builds, inspect an app and start a conversation. A sculpture rendered in C++ invites them to try his code directly.\n\nThe page keeps the quiet rhythm of a printed catalogue. The sculpture can stop moving and the work still reads in full.",
+    "northStar": "Mobile app portfolio",
+    "overview": "Real app screens lead directly into the gallery. The work explains the engineering.",
     "keyCharacteristics": [
       "A two-line signature with a vermilion full stop",
-      "A hand-rotatable sculpture on the same ivory ground as the text",
+      "Two angled phone captures on a vermilion circle",
       "App icons, product screenshots and ruled repository rows"
     ],
     "rules": [],
