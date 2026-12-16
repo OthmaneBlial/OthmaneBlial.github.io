@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T10:51:18.197205+00:00",
+  "title": "Othmane BLIAL",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "displayName": "Warm ivory",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.008 91)",
+          "oklch(26% 0.008 91)",
+          "oklch(38% 0.008 91)",
+          "oklch(49% 0.008 91)",
+          "oklch(61% 0.008 91)",
+          "oklch(72% 0.008 91)",
+          "oklch(84% 0.008 91)",
+          "oklch(95% 0.008 91)"
+        ]
+      },
+      "ink": {
+        "displayName": "Warm black",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.006 76)",
+          "oklch(26% 0.006 76)",
+          "oklch(38% 0.006 76)",
+          "oklch(49% 0.006 76)",
+          "oklch(61% 0.006 76)",
+          "oklch(72% 0.006 76)",
+          "oklch(84% 0.006 76)",
+          "oklch(95% 0.006 76)"
+        ]
+      },
+      "accent": {
+        "displayName": "Vermilion",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.22 35)",
+          "oklch(26% 0.22 35)",
+          "oklch(38% 0.22 35)",
+          "oklch(49% 0.22 35)",
+          "oklch(61% 0.22 35)",
+          "oklch(72% 0.22 35)",
+          "oklch(84% 0.22 35)",
+          "oklch(95% 0.22 35)"
+        ]
+      },
+      "rule": {
+        "displayName": "Stone",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.013 90)",
+          "oklch(26% 0.013 90)",
+          "oklch(38% 0.013 90)",
+          "oklch(49% 0.013 90)",
+          "oklch(61% 0.013 90)",
+          "oklch(72% 0.013 90)",
+          "oklch(84% 0.013 90)",
+          "oklch(95% 0.013 90)"
+        ]
+      },
+      "muted": {
+        "displayName": "Graphite",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.011 90)",
+          "oklch(26% 0.011 90)",
+          "oklch(38% 0.011 90)",
+          "oklch(49% 0.011 90)",
+          "oklch(61% 0.011 90)",
+          "oklch(72% 0.011 90)",
+          "oklch(84% 0.011 90)",
+          "oklch(95% 0.011 90)"
+        ]
+      },
+      "hover": {
+        "displayName": "Deep red",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.17 33)",
+          "oklch(26% 0.17 33)",
+          "oklch(38% 0.17 33)",
+          "oklch(49% 0.17 33)",
+          "oklch(61% 0.17 33)",
+          "oklch(72% 0.17 33)",
+          "oklch(84% 0.17 33)",
+          "oklch(95% 0.17 33)"
+        ]
+      },
+      "white": {
+        "displayName": "White",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "focus": {
+        "displayName": "Focus blue",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.19 258)",
+          "oklch(26% 0.19 258)",
+          "oklch(38% 0.19 258)",
+          "oklch(49% 0.19 258)",
+          "oklch(61% 0.19 258)",
+          "oklch(72% 0.19 258)",
+          "oklch(84% 0.19 258)",
+          "oklch(95% 0.19 258)"
+        ]
+      }
+    },
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "760px"
+      },
+      {
+        "name": "compact",
+        "value": "980px"
+      },
+      {
+        "name": "wide",
+        "value": "1500px"
+      }
+    ],
+    "motion": [
+      {
+        "name": "Sculpture",
+        "value": "30 fps",
+        "purpose": "Target cadence while visible and playing."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "Screenshot",
+        "value": "0 11px 15px #16122224",
+        "purpose": "Drop shadow on product images."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "View apps",
+      "kind": "button",
+      "refersTo": "view-apps",
+      "description": "Lead clients to the mobile collection.",
+      "html": "<a class=\"ds-item\" href=\"#mobile\">View apps <svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 3v18m-8-8 8 8 8-8\"/></svg></a>",
+      "css": ".ds-item{font:550 17px/1.5 Bricolage,sans-serif;color:var(--ink,#1d1b18);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #1972e9;outline-offset:4px}.ds-item{display:inline-flex;align-items:center;gap:22px;background:var(--ink,#1d1b18);color:white;padding:16px 24px;border-radius:100px}.ds-item:hover{background:#ac2809}"
+    },
+    {
+      "name": "Next sculpture",
+      "kind": "button",
+      "refersTo": "sculpture-control",
+      "description": "Cycle through the three meshes.",
+      "html": "<button class=\"ds-item\" aria-label=\"Next sculpture\"><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 12h18m-8-8 8 8-8 8\"/></svg></button>",
+      "css": ".ds-item{font:550 17px/1.5 Bricolage,sans-serif;color:var(--ink,#1d1b18);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #1972e9;outline-offset:4px}.ds-item{display:grid;place-items:center;width:43px;height:43px;border:1px solid #bab7ae;border-radius:50%;background:none;cursor:pointer}.ds-item:hover{background:var(--ink,#1d1b18);color:white}"
+    },
+    {
+      "name": "Sections",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Jump to a portfolio section.",
+      "html": "<nav class=\"ds-item\"><a href=\"#mobile\">Apps</a><a href=\"#work\">Open source</a><a href=\"#archive\">Archive</a><a href=\"#about\">About</a></nav>",
+      "css": ".ds-item{font:550 17px/1.5 Bricolage,sans-serif;color:var(--ink,#1d1b18);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #1972e9;outline-offset:4px}.ds-item{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,58px)}.ds-item a{color:inherit;text-decoration:none}.ds-item a:hover{color:#b12a09}"
+    },
+    {
+      "name": "Archive search",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Filter the project list.",
+      "html": "<label class=\"ds-item\"><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l7 7\"/></svg><input type=\"search\" aria-label=\"Search projects or languages\" placeholder=\"Filter projects\"></label>",
+      "css": ".ds-item{font:550 17px/1.5 Bricolage,sans-serif;color:var(--ink,#1d1b18);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #1972e9;outline-offset:4px}.ds-item{font-weight:400;display:flex;align-items:center;gap:14px;border-bottom:1px solid;padding:10px 0}.ds-item input{font:inherit;color:inherit;background:transparent;border:0;min-width:0;width:100%;caret-color:#bd2905}.ds-item input::placeholder{color:var(--muted,#595750)}"
+    },
+    {
+      "name": "Repository row",
+      "kind": "card",
+      "refersTo": "repository",
+      "description": "Link a project description to its public source.",
+      "html": "<a class=\"ds-item\" href=\"https://github.com/OthmaneBlial/Rift\"><strong>Rift</strong><span>Run lightweight containers on macOS.</span><small>Zig</small><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-item{font:550 17px/1.5 Bricolage,sans-serif;color:var(--ink,#1d1b18);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #1972e9;outline-offset:4px}.ds-item{font-weight:400;display:grid;grid-template-columns:31% 1fr 15% auto;gap:16px;align-items:center;padding:24px 0;border-top:1px solid var(--rule,#ccc9c0)}.ds-item strong{font-size:clamp(20px,1.75vw,31px);letter-spacing:-.03em}.ds-item span{color:var(--muted,#595750)}.ds-item small{text-align:right;font-size:15px}.ds-item:hover{color:#b12a09}@media(max-width:760px){.ds-item{grid-template-columns:1fr auto}.ds-item span{grid-column:1/-1}.ds-item svg{grid-area:1/2}.ds-item small{text-align:left}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The C++ Graphics Studio",
+    "overview": "Clients can see what Othmane builds, inspect an app and start a conversation. A sculpture rendered in C++ invites them to try his code directly.\n\nThe page keeps the quiet rhythm of a printed catalogue. The sculpture can stop moving and the work still reads in full.",
+    "keyCharacteristics": [
+      "A two-line signature with a vermilion full stop",
+      "A hand-rotatable sculpture on the same ivory ground as the text",
+      "App icons, product screenshots and ruled repository rows"
+    ],
+    "rules": [],
+    "dos": [
+      "Do describe an action someone can perform in each app.",
+      "Do keep contact and project links usable without animation."
+    ],
+    "donts": [
+      "Don't imply store availability or attach unrelated source links to app descriptions."
+    ]
+  }
+}
