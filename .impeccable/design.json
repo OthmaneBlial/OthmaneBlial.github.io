@@ -1,205 +1,550 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T11:19:37.982Z",
-  "title": "Othmane BLIAL",
+  "generatedAt": "2026-12-16T12:18:14.848Z",
+  "title": "Design System: Othmane BLIAL",
   "extensions": {
     "colorMeta": {
-      "paper": {
-        "displayName": "Warm ivory",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.008 91)",
-          "oklch(26% 0.008 91)",
-          "oklch(38% 0.008 91)",
-          "oklch(49% 0.008 91)",
-          "oklch(61% 0.008 91)",
-          "oklch(72% 0.008 91)",
-          "oklch(84% 0.008 91)",
-          "oklch(95% 0.008 91)"
-        ]
-      },
-      "ink": {
-        "displayName": "Warm black",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(15% 0.006 76)",
-          "oklch(26% 0.006 76)",
-          "oklch(38% 0.006 76)",
-          "oklch(49% 0.006 76)",
-          "oklch(61% 0.006 76)",
-          "oklch(72% 0.006 76)",
-          "oklch(84% 0.006 76)",
-          "oklch(95% 0.006 76)"
-        ]
-      },
-      "accent": {
-        "displayName": "Vermilion",
+      "stage": {
         "role": "primary",
+        "displayName": "Ultramarine",
+        "canonical": "#1538ed",
         "tonalRamp": [
-          "oklch(15% 0.22 35)",
-          "oklch(26% 0.22 35)",
-          "oklch(38% 0.22 35)",
-          "oklch(49% 0.22 35)",
-          "oklch(61% 0.22 35)",
-          "oklch(72% 0.22 35)",
-          "oklch(84% 0.22 35)",
-          "oklch(95% 0.22 35)"
+          "oklch(15% 0.2654 265.4)",
+          "oklch(26% 0.2654 265.4)",
+          "oklch(38% 0.2654 265.4)",
+          "oklch(49% 0.2654 265.4)",
+          "oklch(61% 0.2654 265.4)",
+          "oklch(72% 0.2654 265.4)",
+          "oklch(84% 0.2654 265.4)",
+          "oklch(95% 0.2654 265.4)"
         ]
       },
-      "rule": {
-        "displayName": "Stone",
-        "role": "neutral",
+      "lime": {
+        "role": "secondary",
+        "displayName": "Lime",
+        "canonical": "#d3fc74",
         "tonalRamp": [
-          "oklch(15% 0.013 90)",
-          "oklch(26% 0.013 90)",
-          "oklch(38% 0.013 90)",
-          "oklch(49% 0.013 90)",
-          "oklch(61% 0.013 90)",
-          "oklch(72% 0.013 90)",
-          "oklch(84% 0.013 90)",
-          "oklch(95% 0.013 90)"
+          "oklch(15% 0.1689 123.6)",
+          "oklch(26% 0.1689 123.6)",
+          "oklch(38% 0.1689 123.6)",
+          "oklch(49% 0.1689 123.6)",
+          "oklch(61% 0.1689 123.6)",
+          "oklch(72% 0.1689 123.6)",
+          "oklch(84% 0.1689 123.6)",
+          "oklch(95% 0.1689 123.6)"
         ]
       },
-      "muted": {
-        "displayName": "Graphite",
-        "role": "neutral",
+      "led": {
+        "role": "tertiary",
+        "displayName": "Signal red",
+        "canonical": "#ff3012",
         "tonalRamp": [
-          "oklch(15% 0.011 90)",
-          "oklch(26% 0.011 90)",
-          "oklch(38% 0.011 90)",
-          "oklch(49% 0.011 90)",
-          "oklch(61% 0.011 90)",
-          "oklch(72% 0.011 90)",
-          "oklch(84% 0.011 90)",
-          "oklch(95% 0.011 90)"
-        ]
-      },
-      "hover": {
-        "displayName": "Deep red",
-        "role": "primary",
-        "tonalRamp": [
-          "oklch(15% 0.17 33)",
-          "oklch(26% 0.17 33)",
-          "oklch(38% 0.17 33)",
-          "oklch(49% 0.17 33)",
-          "oklch(61% 0.17 33)",
-          "oklch(72% 0.17 33)",
-          "oklch(84% 0.17 33)",
-          "oklch(95% 0.17 33)"
+          "oklch(15% 0.2417 31.2)",
+          "oklch(26% 0.2417 31.2)",
+          "oklch(38% 0.2417 31.2)",
+          "oklch(49% 0.2417 31.2)",
+          "oklch(61% 0.2417 31.2)",
+          "oklch(72% 0.2417 31.2)",
+          "oklch(84% 0.2417 31.2)",
+          "oklch(95% 0.2417 31.2)"
         ]
       },
       "white": {
-        "displayName": "White",
         "role": "neutral",
+        "displayName": "Cool white",
+        "canonical": "#fafcff",
         "tonalRamp": [
-          "oklch(15% 0 0)",
-          "oklch(26% 0 0)",
-          "oklch(38% 0 0)",
-          "oklch(49% 0 0)",
-          "oklch(61% 0 0)",
-          "oklch(72% 0 0)",
-          "oklch(84% 0 0)",
-          "oklch(95% 0 0)"
+          "oklch(15% 0.0045 258.3)",
+          "oklch(26% 0.0045 258.3)",
+          "oklch(38% 0.0045 258.3)",
+          "oklch(49% 0.0045 258.3)",
+          "oklch(61% 0.0045 258.3)",
+          "oklch(72% 0.0045 258.3)",
+          "oklch(84% 0.0045 258.3)",
+          "oklch(95% 0.0045 258.3)"
         ]
       },
-      "focus": {
-        "displayName": "Focus blue",
-        "role": "secondary",
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft grey",
+        "canonical": "#eff1f3",
         "tonalRamp": [
-          "oklch(15% 0.19 258)",
-          "oklch(26% 0.19 258)",
-          "oklch(38% 0.19 258)",
-          "oklch(49% 0.19 258)",
-          "oklch(61% 0.19 258)",
-          "oklch(72% 0.19 258)",
-          "oklch(84% 0.19 258)",
-          "oklch(95% 0.19 258)"
+          "oklch(15% 0.0034 247.9)",
+          "oklch(26% 0.0034 247.9)",
+          "oklch(38% 0.0034 247.9)",
+          "oklch(49% 0.0034 247.9)",
+          "oklch(61% 0.0034 247.9)",
+          "oklch(72% 0.0034 247.9)",
+          "oklch(84% 0.0034 247.9)",
+          "oklch(95% 0.0034 247.9)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#13151a",
+        "tonalRamp": [
+          "oklch(15% 0.0106 268.1)",
+          "oklch(26% 0.0106 268.1)",
+          "oklch(38% 0.0106 268.1)",
+          "oklch(49% 0.0106 268.1)",
+          "oklch(61% 0.0106 268.1)",
+          "oklch(72% 0.0106 268.1)",
+          "oklch(84% 0.0106 268.1)",
+          "oklch(95% 0.0106 268.1)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted slate",
+        "canonical": "#4e565f",
+        "tonalRamp": [
+          "oklch(15% 0.0179 251.3)",
+          "oklch(26% 0.0179 251.3)",
+          "oklch(38% 0.0179 251.3)",
+          "oklch(49% 0.0179 251.3)",
+          "oklch(61% 0.0179 251.3)",
+          "oklch(72% 0.0179 251.3)",
+          "oklch(84% 0.0179 251.3)",
+          "oklch(95% 0.0179 251.3)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Pale divider",
+        "canonical": "#c5cbd1",
+        "tonalRamp": [
+          "oklch(15% 0.0107 248)",
+          "oklch(26% 0.0107 248)",
+          "oklch(38% 0.0107 248)",
+          "oklch(49% 0.0107 248)",
+          "oklch(61% 0.0107 248)",
+          "oklch(72% 0.0107 248)",
+          "oklch(84% 0.0107 248)",
+          "oklch(95% 0.0107 248)"
+        ]
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Charcoal divider",
+        "canonical": "#3b424d",
+        "tonalRamp": [
+          "oklch(15% 0.021 259.4)",
+          "oklch(26% 0.021 259.4)",
+          "oklch(38% 0.021 259.4)",
+          "oklch(49% 0.021 259.4)",
+          "oklch(61% 0.021 259.4)",
+          "oklch(72% 0.021 259.4)",
+          "oklch(84% 0.021 259.4)",
+          "oklch(95% 0.021 259.4)"
+        ]
+      },
+      "stage-rule": {
+        "role": "neutral",
+        "displayName": "Stage divider",
+        "canonical": "#ffffff53",
+        "tonalRamp": [
+          "oklch(15% 0 0 / 0.3255)",
+          "oklch(26% 0 0 / 0.3255)",
+          "oklch(38% 0 0 / 0.3255)",
+          "oklch(49% 0 0 / 0.3255)",
+          "oklch(61% 0 0 / 0.3255)",
+          "oklch(72% 0 0 / 0.3255)",
+          "oklch(84% 0 0 / 0.3255)",
+          "oklch(95% 0 0 / 0.3255)"
+        ]
+      },
+      "key": {
+        "role": "neutral",
+        "displayName": "Unselected key",
+        "canonical": "#dfe3e8",
+        "tonalRamp": [
+          "oklch(15% 0.0081 253.9)",
+          "oklch(26% 0.0081 253.9)",
+          "oklch(38% 0.0081 253.9)",
+          "oklch(49% 0.0081 253.9)",
+          "oklch(61% 0.0081 253.9)",
+          "oklch(72% 0.0081 253.9)",
+          "oklch(84% 0.0081 253.9)",
+          "oklch(95% 0.0081 253.9)"
+        ]
+      },
+      "description": {
+        "role": "neutral",
+        "displayName": "App copy",
+        "canonical": "#343b46",
+        "tonalRamp": [
+          "oklch(15% 0.0214 259.4)",
+          "oklch(26% 0.0214 259.4)",
+          "oklch(38% 0.0214 259.4)",
+          "oklch(49% 0.0214 259.4)",
+          "oklch(61% 0.0214 259.4)",
+          "oklch(72% 0.0214 259.4)",
+          "oklch(84% 0.0214 259.4)",
+          "oklch(95% 0.0214 259.4)"
+        ]
+      },
+      "project-copy": {
+        "role": "neutral",
+        "displayName": "Project copy",
+        "canonical": "#c3c9d4",
+        "tonalRamp": [
+          "oklch(15% 0.0167 262.7)",
+          "oklch(26% 0.0167 262.7)",
+          "oklch(38% 0.0167 262.7)",
+          "oklch(49% 0.0167 262.7)",
+          "oklch(61% 0.0167 262.7)",
+          "oklch(72% 0.0167 262.7)",
+          "oklch(84% 0.0167 262.7)",
+          "oklch(95% 0.0167 262.7)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field border",
+        "canonical": "#8a939d",
+        "tonalRamp": [
+          "oklch(15% 0.0182 250.9)",
+          "oklch(26% 0.0182 250.9)",
+          "oklch(38% 0.0182 250.9)",
+          "oklch(49% 0.0182 250.9)",
+          "oklch(61% 0.0182 250.9)",
+          "oklch(72% 0.0182 250.9)",
+          "oklch(84% 0.0182 250.9)",
+          "oklch(95% 0.0182 250.9)"
+        ]
+      },
+      "viewer": {
+        "role": "neutral",
+        "displayName": "Viewer black",
+        "canonical": "#0d0f15",
+        "tonalRamp": [
+          "oklch(15% 0.013 270.5)",
+          "oklch(26% 0.013 270.5)",
+          "oklch(38% 0.013 270.5)",
+          "oklch(49% 0.013 270.5)",
+          "oklch(61% 0.013 270.5)",
+          "oklch(72% 0.013 270.5)",
+          "oklch(84% 0.013 270.5)",
+          "oklch(95% 0.013 270.5)"
+        ]
+      },
+      "pixel-lime": {
+        "role": "secondary",
+        "displayName": "Pixel lime",
+        "canonical": "#d1ff70",
+        "tonalRamp": [
+          "oklch(15% 0.177 124.6)",
+          "oklch(26% 0.177 124.6)",
+          "oklch(38% 0.177 124.6)",
+          "oklch(49% 0.177 124.6)",
+          "oklch(61% 0.177 124.6)",
+          "oklch(72% 0.177 124.6)",
+          "oklch(84% 0.177 124.6)",
+          "oklch(95% 0.177 124.6)"
+        ]
+      },
+      "pixel-white": {
+        "role": "neutral",
+        "displayName": "Pixel white",
+        "canonical": "#faf9f4",
+        "tonalRamp": [
+          "oklch(15% 0.0067 97.4)",
+          "oklch(26% 0.0067 97.4)",
+          "oklch(38% 0.0067 97.4)",
+          "oklch(49% 0.0067 97.4)",
+          "oklch(61% 0.0067 97.4)",
+          "oklch(72% 0.0067 97.4)",
+          "oklch(84% 0.0067 97.4)",
+          "oklch(95% 0.0067 97.4)"
         ]
       }
     },
-    "breakpoints": [
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Section heading",
+        "purpose": "Saira for section names."
+      },
+      "title": {
+        "displayName": "App title",
+        "purpose": "Name of the selected app."
+      },
+      "featured": {
+        "displayName": "Project title",
+        "purpose": "Featured GitHub rows."
+      },
+      "intro": {
+        "displayName": "Introduction",
+        "purpose": "Developer role and location."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Space Grotesk, registered as Space in the page stylesheet."
+      },
+      "description": {
+        "displayName": "App description",
+        "purpose": "Selected app summary, up to 41ch."
+      },
+      "label": {
+        "displayName": "Technology label",
+        "purpose": "Platforms, implementation details and language names."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Main section links."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button and contact labels."
+      },
+      "app": {
+        "displayName": "App selector",
+        "purpose": "Short label beside each icon."
+      },
+      "repository": {
+        "displayName": "Repository name",
+        "purpose": "Primary text in the project archive."
+      },
+      "email": {
+        "displayName": "Email",
+        "purpose": "Direct address in the contact section."
+      }
+    },
+    "shadows": [
       {
-        "name": "stack",
-        "value": "43rem"
+        "name": "phone-bezel",
+        "value": "0 0 0 1px #23262a,inset 0 0 0 1px #aaaeb7,inset 0 0 0 3px #36393f,0 1.5rem 1.8rem -.83rem #26344f45,0 .5rem .65rem -.4rem #160c0435",
+        "purpose": "Inset metallic edge and a soft shadow under the phone."
       },
       {
-        "name": "gallery",
-        "value": "48rem"
+        "name": "display-glow",
+        "value": "drop-shadow(0 0 .45cqw #b9f74728)",
+        "purpose": "Light around the selected app name and symbol."
       },
       {
-        "name": "compact",
-        "value": "62rem"
+        "name": "active-led",
+        "value": "0 0 .6cqw .13cqw #ff2c00bb,inset 0 0 .1cqw .09cqw #ff8a4c",
+        "purpose": "Halo around the active key indicator."
+      },
+      {
+        "name": "instrument-focus",
+        "value": "0 0 0 2px var(--ink)",
+        "purpose": "Dark surround outside the white focus border."
+      },
+      {
+        "name": "app-hover",
+        "value": "inset 0 0 0 1.5px currentColor",
+        "purpose": "Edge on hovered gallery buttons."
       }
     ],
     "motion": [
       {
-        "name": "App gallery",
-        "value": "340ms",
-        "purpose": "Show another pair of screens on selection. Skip motion when requested."
+        "name": "key-travel",
+        "value": "255ms",
+        "purpose": "Four poses descend over 75ms, hold to 140ms, then return over 115ms."
       },
       {
-        "name": "MOVA",
+        "name": "display-entry",
+        "value": "225ms",
+        "purpose": "Quadratic ease-out from a horizontal offset of 60 display pixels."
+      },
+      {
+        "name": "dial",
+        "value": "350ms",
+        "purpose": "Cubic ease-out between positions spaced by 51.2 degrees."
+      },
+      {
+        "name": "screen-pair",
+        "value": "340ms",
+        "purpose": "Cubic ease-out moves the two incoming captures together."
+      },
+      {
+        "name": "symbol",
+        "value": "1950ms",
+        "purpose": "Single cycle for app symbols other than MOVA."
+      },
+      {
+        "name": "mova",
         "value": "3633ms",
-        "purpose": "Play one rep in the first phone when permitted. Offer manual replay in the viewer."
+        "purpose": "The 55-frame exercise sequence settles on the last pose."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0ms",
+        "purpose": "Settle the instrument immediately and swap gallery screens directly."
       }
     ],
-    "shadows": [
+    "breakpoints": [
       {
-        "name": "Screenshot",
-        "value": "0 11px 15px #16122224",
-        "purpose": "Drop shadow on product images."
+        "name": "compact console",
+        "value": "70rem"
+      },
+      {
+        "name": "captions below console",
+        "value": "58rem"
+      },
+      {
+        "name": "stacked name and gallery",
+        "value": "43rem"
+      },
+      {
+        "name": "two-row header",
+        "value": "34rem"
+      },
+      {
+        "name": "compact section title",
+        "value": "25rem"
+      },
+      {
+        "name": "compact introduction",
+        "value": "23rem"
+      },
+      {
+        "name": "short app link",
+        "value": "22rem"
+      },
+      {
+        "name": "landscape viewer minimum",
+        "value": "32rem"
+      },
+      {
+        "name": "short landscape maximum height",
+        "value": "30rem"
+      },
+      {
+        "name": "container for stacked app labels",
+        "value": "52rem"
+      },
+      {
+        "name": "container for compact archive",
+        "value": "35rem"
+      },
+      {
+        "name": "container for wrapped navigation",
+        "value": "28rem"
+      },
+      {
+        "name": "container for narrow footer",
+        "value": "17rem"
       }
     ]
   },
   "components": [
     {
-      "name": "Explore apps",
-      "kind": "button",
-      "refersTo": "view-apps",
-      "description": "Lead clients to the mobile collection.",
-      "html": "<a class=\"ds-item\" href=\"#mobile\">Explore apps <svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M12 3v18m-8-8 8 8 8-8\"/></svg></a>",
-      "css": ".ds-item{font:530 1rem/1.52 Onest,sans-serif;color:var(--ink,#171613);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #166be1;outline-offset:4px}.ds-item{display:inline-flex;align-items:center;gap:1.55rem;background:var(--ink,#171613);color:white;padding:1.07rem 1.55rem;border-radius:100px}.ds-item:hover{background:#a9290a}"
+      "name": "Nameplate",
+      "kind": "custom",
+      "refersTo": "nameplate",
+      "description": "The two original SVG words share a cap height and stack together on phones.",
+      "html": "<h1 class=\"ds-name\" aria-label=\"Othmane BLIAL\"><svg aria-hidden='true' viewBox='0 0 779 154' fill='currentColor' fill-rule='evenodd'><path transform='translate(0)' d='M36 0H65Q101 0 101 36V118Q101 154 65 154H36Q0 154 0 118V36Q0 0 36 0M45 31Q35 31 35 42V112Q35 123 45 123H56Q66 123 66 112V42Q66 31 56 31Z'/><path transform='translate(108)' d='M0 0H94V32H65V154H29V32H0Z'/><path transform='translate(209)' d='M0 0H35V60H66V0H101V154H66V92H35V154H0Z'/><path transform='translate(317)' d='M0 0H44L68.5 77L93 0H137V154H104V64L80 140H57L33 64V154H0Z'/><path transform='translate(461)' d='M0 154L30 0H84L114 154H78L74 127H40L36 154ZM45 98H69L57 29Z'/><path transform='translate(582)' d='M0 0H34L72 84L70 0H104V154H70L32 71L34 154H0Z'/><path transform='translate(693)' d='M0 0H86V31H35V61H79V91H35V123H86V154H0Z'/></svg><svg aria-hidden='true' viewBox='0 0 446 154' fill='currentColor' fill-rule='evenodd'><path transform='translate(0)' d='M0 0H66Q98 0 98 32V50Q98 69 84 75Q101 81 101 101V122Q101 154 68 154H0ZM35 30V62H54Q64 62 64 52V40Q64 30 54 30ZM35 91V124H56Q66 124 66 114V101Q66 91 56 91Z'/><path transform='translate(108)' d='M0 0H35V122H84V154H0Z'/><path transform='translate(199)' d='M0 0H35V154H0Z'/><path transform='translate(241)' d='M0 154L30 0H84L114 154H78L74 127H40L36 154ZM45 98H69L57 29Z'/><path transform='translate(362)' d='M0 0H35V122H84V154H0Z'/></svg></h1>",
+      "css": ".ds-name{display:grid;grid-template-columns:779fr 446fr;gap:3.6%;align-items:start;color:var(--white,#fafcff);background:var(--stage,#1538ed);margin:0;padding:4%}.ds-name svg{display:block;width:100%}@media(max-width:43rem){.ds-name{grid-template-columns:1fr;gap:1.8vw;padding:5%}.ds-name svg+svg{width:57.25%}}"
     },
     {
-      "name": "Sections",
+      "name": "Portfolio navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Jump to a portfolio section.",
-      "html": "<nav class=\"ds-item\"><a href=\"#mobile\">Apps</a><a href=\"#work\">Open source</a><a href=\"#archive\">Archive</a><a href=\"#about\">About</a></nav>",
-      "css": ".ds-item{font:530 1rem/1.52 Onest,sans-serif;color:var(--ink,#171613);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #166be1;outline-offset:4px}.ds-item{display:flex;flex-wrap:wrap;gap:clamp(1.25rem,3vw,3rem)}.ds-item a{color:inherit;text-decoration:none}.ds-item a:hover{color:#a9290a}"
+      "description": "Three direct links on the ultramarine cover.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Portfolio\"><a href=\"#apps\">Apps</a><a href=\"#source\">Projects</a><a href=\"#about\">About</a></nav>",
+      "css": ".ds-nav{padding:0 4%;background:var(--stage,#1538ed);color:var(--white,#fafcff);display:flex;align-items:center;justify-content:center;gap:clamp(1.7rem,3.8vw,4.7rem);flex-wrap:wrap;font:560 1rem/1.52 Space,\"Space Grotesk\",sans-serif;letter-spacing:-.017rem}.ds-nav a{color:inherit;text-decoration:none;padding:.65rem 0}.ds-nav a:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1.5px}.ds-nav a:focus-visible{outline:3px solid var(--lime,#d3fc74);outline-offset:4px}@media(max-width:43rem){.ds-nav{font-size:.94rem;gap:1rem;padding:0 5%}}@media(max-width:34rem){.ds-nav{justify-content:space-between}}"
     },
     {
-      "name": "Archive search",
+      "name": "View screens",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink action for inspecting the selected app.",
+      "html": "<button type=\"button\" class=\"ds-inspect\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1.25em\" height=\"1.25em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\"><path d=\"M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5\"/></svg>View screens</button>",
+      "css": ".ds-inspect{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;cursor:pointer;border:0;text-decoration:none;padding:.8rem 1.24rem;border-radius:.54rem;font:620 1rem/1.2 Space,\"Space Grotesk\",sans-serif;letter-spacing:-.017rem;gap:.65rem;background:var(--ink,#13151a);color:var(--white,#fafcff)}.ds-inspect:hover{background:var(--stage,#1538ed)}.ds-inspect:focus-visible{outline:3px solid var(--stage,#1538ed);outline-offset:4px}"
+    },
+    {
+      "name": "Get in touch",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "Reversed action on the blue field.",
+      "html": "<div class=\"ds-cover\"><a class=\"ds-inverse\" href=\"#contact\">Get in touch <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1.14em\" height=\"1.14em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a></div>",
+      "css": ".ds-cover{background:var(--stage,#1538ed);padding:.65rem}.ds-inverse{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;cursor:pointer;border:0;text-decoration:none;padding:.8rem 1.24rem;border-radius:.54rem;font:620 1rem/1.2 Space,\"Space Grotesk\",sans-serif;letter-spacing:-.017rem;gap:1.15rem;background:var(--white,#fafcff);color:var(--ink,#13151a)}.ds-inverse:hover{background:var(--lime,#d3fc74)}.ds-inverse:focus-visible{outline:3px solid var(--lime,#d3fc74);outline-offset:4px}@media(max-width:43rem){.ds-inverse{padding:.69rem .9rem;gap:.45rem;font-size:.93rem}}"
+    },
+    {
+      "name": "Next app",
+      "kind": "button",
+      "refersTo": "step",
+      "description": "Circular gallery arrow.",
+      "html": "<div class=\"ds-step\"><button type=\"button\" aria-label=\"Next app\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1.14em\" height=\"1.14em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\"><path d=\"M3 12h18m-8-8 8 8-8 8\"/></svg></button></div>",
+      "css": ".ds-step{background:var(--soft,#eff1f3);padding:.65rem}.ds-step button{display:grid;place-items:center;box-sizing:border-box;border:1px solid;border-radius:50%;width:46px;height:46px;cursor:pointer;background:transparent;color:var(--ink,#13151a);padding:0;font:1.0625rem Space,\"Space Grotesk\",sans-serif}.ds-step button:hover{background:var(--ink,#13151a);color:var(--white,#fafcff)}.ds-step button:focus-visible{outline:3px solid var(--stage,#1538ed);outline-offset:4px}@media(max-width:43rem){.ds-step button{width:44px;height:44px}}"
+    },
+    {
+      "name": "Next screen",
+      "kind": "button",
+      "refersTo": "viewer-step",
+      "description": "Circular arrow on the dark viewer.",
+      "html": "<div class=\"ds-viewer-step\"><button type=\"button\" aria-label=\"Next screen\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1.14em\" height=\"1.14em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\"><path d=\"M3 12h18m-8-8 8 8-8 8\"/></svg></button></div>",
+      "css": ".ds-viewer-step{background:#0d0f15;padding:.65rem}.ds-viewer-step button{display:grid;place-items:center;box-sizing:border-box;border:1px solid;border-radius:50%;width:46px;height:46px;cursor:pointer;background:transparent;color:var(--white,#fafcff);padding:0;font:1.0625rem Space,\"Space Grotesk\",sans-serif}.ds-viewer-step button:hover{background:var(--white,#fafcff);color:var(--ink,#13151a)}.ds-viewer-step button:focus-visible{outline:3px solid var(--lime,#d3fc74);outline-offset:4px}"
+    },
+    {
+      "name": "Selected app",
+      "kind": "button",
+      "refersTo": "app",
+      "description": "MOVA in the pressed state. The icon retains its accessible button name at small sizes.",
+      "html": "<button type=\"button\" class=\"ds-app\" aria-pressed=\"true\" aria-label=\"MOVA\"><svg aria-hidden=\"true\" viewBox=\"0 0 52 52\"><image width=\"52\" height=\"52\" href=\"data:image/webp;base64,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\"/></svg><span>MOVA</span></button>",
+      "css": ".ds-app{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:44px;border:0;background:#dfe3e8;color:var(--ink,#13151a);padding:clamp(.7rem,1.66svh,1.1rem) .35rem;border-radius:.68rem;cursor:pointer;font:610 clamp(.94rem,1.16vw,1.29rem)/1 Space,\"Space Grotesk\",sans-serif;letter-spacing:-.017rem}.ds-app svg{width:clamp(2.25rem,3.15vw,3.5rem);border-radius:23%;overflow:hidden}.ds-app:hover{box-shadow:inset 0 0 0 1.5px currentColor}.ds-app[aria-pressed=true]{background:var(--ink,#13151a);color:var(--white,#fafcff)}.ds-app:focus-visible{outline:3px solid var(--stage,#1538ed);outline-offset:4px}@media(max-width:58rem){.ds-app{flex-direction:column;gap:.55rem;font-size:.88rem}}@media(max-width:43rem){.ds-app{padding:.32rem .3rem;background:transparent}.ds-app svg{width:3rem}.ds-app span{display:none}}"
+    },
+    {
+      "name": "Project search",
       "kind": "input",
       "refersTo": "search",
-      "description": "Filter the project list.",
-      "html": "<label class=\"ds-item\"><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l7 7\"/></svg><input type=\"search\" aria-label=\"Search projects or languages\" placeholder=\"Find a project or language\"></label>",
-      "css": ".ds-item{font:530 1rem/1.52 Onest,sans-serif;color:var(--ink,#171613);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #166be1;outline-offset:4px}.ds-item{font-weight:400;display:flex;align-items:center;gap:.72rem;border:1px solid #908d85;border-radius:100px;padding:.8rem 1.2rem}.ds-item input{font:inherit;color:inherit;background:transparent;border:0;min-width:0;width:100%;caret-color:#bd2905}.ds-item input::placeholder{color:var(--muted,#595750)}"
+      "description": "One focus outline groups the magnifier and input.",
+      "html": "<label class=\"ds-search\"><svg class=\"ds-lens\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"10\" cy=\"10\" r=\"7\"/><path d=\"m15 15 6 6\"/></svg><input type=\"search\" aria-label=\"Search projects or languages\" placeholder=\"Find a project or language\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;box-sizing:border-box;gap:.78rem;width:min(100%,20rem);font:1rem/1.52 Space,\"Space Grotesk\",sans-serif;letter-spacing:-.017rem;border:1px solid #8a939d;border-radius:.55rem;padding:.82rem 1rem;background:var(--soft,#eff1f3);color:var(--ink,#13151a)}.ds-lens{width:1.14em;height:1.14em;flex:none;fill:none;stroke:currentColor;stroke-width:1.85}.ds-search input{font:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:0;min-width:0;width:100%;padding:0;caret-color:var(--stage,#1538ed)}.ds-search input::placeholder{color:var(--muted,#4e565f)}.ds-search:focus-within{outline:3px solid var(--stage,#1538ed);outline-offset:3px}.ds-search input:focus-visible{outline:0}@media(max-width:43rem){.ds-search{width:100%}}"
     },
     {
-      "name": "Repository row",
-      "kind": "card",
+      "name": "Archive row",
+      "kind": "custom",
       "refersTo": "repository",
-      "description": "Link a project description to its public source.",
-      "html": "<a class=\"ds-item\" href=\"https://github.com/OthmaneBlial/Rift\"><strong>Rift</strong><span>Run lightweight containers on macOS.</span><small>Zig</small><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
-      "css": ".ds-item{font:530 1rem/1.52 Onest,sans-serif;color:var(--ink,#171613);text-decoration:none}.ds-item:focus-visible,.ds-item :focus-visible{outline:3px solid #166be1;outline-offset:4px}.ds-item{font-weight:400;display:grid;grid-template-columns:30% 1fr 13% auto;gap:1.25rem;align-items:center;padding:1.4rem 0;border-top:1px solid var(--rule,#ccc9c0)}.ds-item strong{font-size:clamp(1.25rem,1.55vw,1.55rem);font-weight:610;letter-spacing:-.027em}.ds-item span{color:var(--muted,#595750)}.ds-item small{font-size:.9375rem}.ds-item:hover{color:#a9290a}@media(max-width:48rem){.ds-item{grid-template-columns:1fr auto}.ds-item span{grid-column:1/-1}.ds-item svg{grid-area:1/2}.ds-item small{text-align:left}}"
+      "description": "An entire project row acts as the GitHub link.",
+      "html": "<div class=\"ds-index\"><a class=\"ds-repo\" href='https://github.com/OthmaneBlial/FreeComputerUse'><strong>FreeComputerUse</strong><p>A browser agent that uses Playwright to carry out tasks.</p><small>TypeScript</small><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1.14em\" height=\"1.14em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a></div>",
+      "css": ".ds-index{container-type:inline-size}.ds-repo{display:grid;grid-template-columns:29% 1fr 12% auto;gap:var(--gap,clamp(1rem,2vw,2.4rem));align-items:center;padding:1.4rem 0;border-top:1px solid var(--rule,#c5cbd1);font:1.0625rem/1.52 Space,\"Space Grotesk\",sans-serif;letter-spacing:-.016em;text-decoration:none;color:var(--ink,#13151a);background:var(--soft,#eff1f3)}.ds-repo strong{font-size:clamp(1.19rem,1.55vw,1.6rem);overflow-wrap:anywhere;letter-spacing:-.027em;line-height:1.22;font-weight:625}.ds-repo p{margin:0;font-size:1rem;color:var(--muted,#4e565f)}.ds-repo small{font-size:1rem;font-weight:540;line-height:1.36;letter-spacing:-.006em}.ds-repo:hover strong,.ds-repo:hover svg{color:var(--stage,#1538ed)}.ds-repo:hover strong{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}.ds-repo:focus-visible{outline:3px solid var(--stage,#1538ed);outline-offset:4px}@media(max-width:58rem){.ds-repo{grid-template-columns:31% 1fr 17% auto}}@media(max-width:43rem){.ds-repo{grid-template-columns:1fr auto;gap:.5rem;padding-block:1.25rem}.ds-repo p{grid-column:span 2}.ds-repo svg{grid-area:1/2}.ds-repo small{font-size:.92rem;color:var(--stage,#1538ed)}}@container(max-width:35rem){.ds-repo{grid-template-columns:1fr auto;gap:.5rem}.ds-repo p{grid-column:span 2}.ds-repo svg{grid-area:1/2}}"
+    },
+    {
+      "name": "OB-06 display",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Static SVG of the settled Lexicon frame from the C++ renderer, shown on viewer black.",
+      "html": "<a class=\"ds-display\" href=\"#apps\" aria-label=\"View Lexicon\"><svg aria-hidden=\"true\" viewBox=\"0 0 448 136\"><path fill=\"#d1ff70\" d=\"M9 26h5v5h-5ZM45 26h5v5h-5ZM51 26h5v5h-5ZM57 26h5v5h-5ZM63 26h5v5h-5ZM69 26h5v5h-5ZM81 26h5v5h-5ZM105 26h5v5h-5ZM117 26h5v5h-5ZM123 26h5v5h-5ZM129 26h5v5h-5ZM135 26h5v5h-5ZM141 26h5v5h-5ZM159 26h5v5h-5ZM165 26h5v5h-5ZM171 26h5v5h-5ZM195 26h5v5h-5ZM201 26h5v5h-5ZM207 26h5v5h-5ZM225 26h5v5h-5ZM249 26h5v5h-5ZM9 32h5v5h-5ZM45 32h5v5h-5ZM81 32h5v5h-5ZM105 32h5v5h-5ZM129 32h5v5h-5ZM153 32h5v5h-5ZM177 32h5v5h-5ZM189 32h5v5h-5ZM213 32h5v5h-5ZM225 32h5v5h-5ZM249 32h5v5h-5ZM9 38h5v5h-5ZM45 38h5v5h-5ZM87 38h5v5h-5ZM99 38h5v5h-5ZM129 38h5v5h-5ZM153 38h5v5h-5ZM189 38h5v5h-5ZM213 38h5v5h-5ZM225 38h5v5h-5ZM231 38h5v5h-5ZM249 38h5v5h-5ZM9 44h5v5h-5ZM45 44h5v5h-5ZM51 44h5v5h-5ZM57 44h5v5h-5ZM63 44h5v5h-5ZM93 44h5v5h-5ZM129 44h5v5h-5ZM153 44h5v5h-5ZM189 44h5v5h-5ZM213 44h5v5h-5ZM225 44h5v5h-5ZM237 44h5v5h-5ZM249 44h5v5h-5ZM9 50h5v5h-5ZM45 50h5v5h-5ZM87 50h5v5h-5ZM99 50h5v5h-5ZM129 50h5v5h-5ZM153 50h5v5h-5ZM189 50h5v5h-5ZM213 50h5v5h-5ZM225 50h5v5h-5ZM243 50h5v5h-5ZM249 50h5v5h-5ZM352 52h5v5h-5ZM358 52h5v5h-5ZM364 52h5v5h-5ZM370 52h5v5h-5ZM9 56h5v5h-5ZM45 56h5v5h-5ZM81 56h5v5h-5ZM105 56h5v5h-5ZM129 56h5v5h-5ZM153 56h5v5h-5ZM177 56h5v5h-5ZM189 56h5v5h-5ZM213 56h5v5h-5ZM225 56h5v5h-5ZM249 56h5v5h-5ZM352 58h5v5h-5ZM376 58h5v5h-5ZM9 62h5v5h-5ZM15 62h5v5h-5ZM21 62h5v5h-5ZM27 62h5v5h-5ZM33 62h5v5h-5ZM45 62h5v5h-5ZM51 62h5v5h-5ZM57 62h5v5h-5ZM63 62h5v5h-5ZM69 62h5v5h-5ZM81 62h5v5h-5ZM105 62h5v5h-5ZM117 62h5v5h-5ZM123 62h5v5h-5ZM129 62h5v5h-5ZM135 62h5v5h-5ZM141 62h5v5h-5ZM159 62h5v5h-5ZM165 62h5v5h-5ZM171 62h5v5h-5ZM195 62h5v5h-5ZM201 62h5v5h-5ZM207 62h5v5h-5ZM225 62h5v5h-5ZM249 62h5v5h-5ZM352 64h5v5h-5ZM376 64h5v5h-5ZM352 70h5v5h-5ZM358 70h5v5h-5ZM364 70h5v5h-5ZM370 70h5v5h-5ZM352 76h5v5h-5ZM376 76h5v5h-5ZM352 82h5v5h-5ZM376 82h5v5h-5ZM352 88h5v5h-5ZM358 88h5v5h-5ZM364 88h5v5h-5ZM370 88h5v5h-5Z\"/><path fill=\"#faf9f4\" d=\"M318 52h5v5h-5ZM324 52h5v5h-5ZM330 52h5v5h-5ZM398 52h5v5h-5ZM404 52h5v5h-5ZM410 52h5v5h-5ZM312 58h5v5h-5ZM336 58h5v5h-5ZM392 58h5v5h-5ZM416 58h5v5h-5ZM312 64h5v5h-5ZM336 64h5v5h-5ZM392 64h5v5h-5ZM312 70h5v5h-5ZM318 70h5v5h-5ZM324 70h5v5h-5ZM330 70h5v5h-5ZM336 70h5v5h-5ZM392 70h5v5h-5ZM312 76h5v5h-5ZM336 76h5v5h-5ZM392 76h5v5h-5ZM312 82h5v5h-5ZM336 82h5v5h-5ZM392 82h5v5h-5ZM416 82h5v5h-5ZM312 88h5v5h-5ZM336 88h5v5h-5ZM398 88h5v5h-5ZM404 88h5v5h-5ZM410 88h5v5h-5ZM14 99h9v3h-9ZM29 99h12v3h-12ZM47 99h15v3h-15ZM65 99h3v21h-3ZM83 99h3v21h-3ZM101 99h15v3h-15ZM119 99h3v21h-3ZM131 99h3v21h-3ZM140 99h9v3h-9ZM11 102h3v6h-3ZM23 102h3v3h-3ZM29 102h3v18h-3ZM41 102h3v6h-3ZM47 102h3v18h-3ZM107 102h3v18h-3ZM137 102h3v15h-3ZM149 102h3v3h-3ZM122 105h3v3h-3ZM14 108h9v3h-9ZM32 108h9v3h-9ZM50 108h9v3h-9ZM125 108h3v3h-3ZM143 108h9v3h-9ZM23 111h3v6h-3ZM128 111h3v3h-3ZM149 111h3v9h-3ZM11 114h3v3h-3ZM14 117h9v3h-9ZM50 117h12v3h-12ZM68 117h12v3h-12ZM86 117h12v3h-12ZM101 117h6v3h-6ZM110 117h6v3h-6ZM140 117h9v3h-9Z\"/></svg></a>",
+      "css": ".ds-display{display:block;position:relative;container-type:inline-size;max-width:448px;background:#0d0f15;border-radius:1cqw}.ds-display svg{display:block;width:100%;filter:drop-shadow(0 0 .45cqw #b9f74728)}.ds-display:focus-visible{outline:none}.ds-display:focus-visible:after{content:\"\";position:absolute;inset:-4% -1%;border:2px solid var(--white,#fafcff);border-radius:inherit;box-shadow:0 0 0 2px var(--ink,#13151a)}"
     }
   ],
   "narrative": {
-    "northStar": "Mobile app portfolio",
-    "overview": "Real app screens lead directly into the gallery. The work explains the engineering.",
+    "northStar": "The OB-06 studio",
+    "overview": "The OB-06 is a brushed-metal instrument with six keys, a black dial and a small glass display. Its keys select real apps. A five-bar waveform appears on the case, at both ends of the page and on the dictation key.\n\nWhite block lettering stretches across ultramarine. The console overlaps the name on wide screens. Farther down, a pale surface gives the phone screens room, and a dark band separates the featured GitHub projects from the archive. Thin rules keep even the densest rows easy to scan.",
     "keyCharacteristics": [
-      "Italic Bodoni Moda paired with bold Onest and a vermilion full stop",
-      "Two angled phone captures on a vermilion circle",
-      "App icons, product screenshots and ruled repository rows"
+      "Hand-drawn capitals and a five-bar mark.",
+      "One selection shared by the console, the six app icons and the phone pair.",
+      "Dimensional hardware against flat, full-width fields of color."
     ],
-    "rules": [],
+    "rules": [
+      {
+        "name": "The Indicator Rule",
+        "body": "Keep the red light over the selected key. Show the same selection in the gallery with an ink background and white text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Display Rule",
+        "body": "Keep the custom capitals for the name and contact heading. Use the 5 × 7 pixel alphabet inside the instrument and live text for the rest of the interface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hardware Rule",
+        "body": "Reserve cast shadows for physical objects. Use a rule, outline or color change to show interface boundaries and focus.",
+        "section": "elevation"
+      }
+    ],
     "dos": [
-      "Do describe an action someone can perform in each app.",
-      "Do keep contact and project links usable without animation."
+      "Do keep the console and gallery in the same app order.",
+      "Do preserve accessible names when lettering is drawn or labels are hidden.",
+      "Do keep real screenshots readable with motion reduced or the renderer unavailable."
     ],
     "donts": [
-      "Don't imply store availability or attach unrelated source links to app descriptions."
+      "Don't replace the nameplate paths with a display font.",
+      "Don't repeat the keycap colors as backgrounds for project rows.",
+      "Don't use app previews to imply store availability."
     ]
   }
 }

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const html = fs.readFileSync(__dirname + '/index.html','utf8');
 const binary = Buffer.from(html.match(/atob\('([^']+)'/)[1], 'base64');
-const {memory,render,surfaces} = new WebAssembly.Instance(new WebAssembly.Module(binary)).exports;
+const {memory,render,surfaces,display,layer,texture} = new WebAssembly.Instance(new WebAssembly.Module(binary)).exports;
 const pair = n=>new Uint32Array(memory.buffer,surfaces(n),2*660*1434);
 const output=pair(2);
 pair(0).fill(1);
@@ -19,11 +19,36 @@ for(const direction of [1,-1]){
     render(1,direction);
     assert(output.every(x=>x===2));
 }
+// Feed constant colours into the four travel poses to verify projection and release.
+const keys=new Uint32Array(memory.buffer,layer(2),1290*408);
+const needle=new Uint32Array(memory.buffer,layer(1),256*256);
+const panel=new Uint32Array(memory.buffer,layer(0),448*136);
+for(let pose=0;pose<4;pose++){
+    new Uint32Array(memory.buffer,texture(1)+keys.byteLength*pose,keys.length).fill(pose+1);
+}
+assert.equal(display(6,0),0);
+const faces=new Set(),angles=new Set();
+for(let app=0;app<6;app++){
+    assert(display(app,0)&8);
+    assert(display(app,100)&4);
+    assert.equal(keys[Math.round(175.6-(app-2.5)*30.27)*1290+Math.round(651.9+(app-2.5)*197.82)],4);
+    assert(keys.filter(x=>x===4).length>38000);
+    assert.equal(display(app,4000)&8,0);
+    assert(keys.every(x=>x===0));
+    faces.add(Buffer.from(panel.buffer,panel.byteOffset,panel.byteLength).toString('base64'));
+    angles.add(needle.findIndex(x=>x));
+}
+assert.equal(faces.size,6);
+assert.equal(angles.size,6);
 const repos = [...html.matchAll(/class=repo href='([^']+)'/g)].map(m=>m[1]);
 assert.equal(repos.length,21);
 assert.equal(new Set(repos).size,repos.length);
 assert.equal(html.match(/class=app /g).length,6);
+assert.equal(html.match(/class=key /g).length,6);
 const screens = [...html.matchAll(/data:image\/webp;base64,([^']+)/g)];
+for(const image of ['poses','coach-strip']){
+    assert.equal(screens.pop()[1],fs.readFileSync(__dirname+'/media/'+image+'.webp','base64'));
+}
 assert.equal(screens.length,12);
 screens.forEach(([,data],i)=>assert.equal(data,fs.readFileSync(__dirname+'/media/screens/'+i+'.webp','base64')));
 for(const path of new Set(html.match(/media\/[\w./-]+\.(?:webp|woff2|svg|mp4)/g))){
