@@ -41,7 +41,8 @@ for(let app=0;app<6;app++){
 assert.equal(faces.size,6);
 assert.equal(angles.size,6);
 const repos = [...html.matchAll(/class=repo href='([^']+)'/g)].map(m=>m[1]);
-assert.equal(repos.length,21);
+assert.equal(repos.length,23);
+assert(html.includes('Browse all 23 projects'));
 assert.equal(new Set(repos).size,repos.length);
 assert.equal(html.match(/class=app /g).length,6);
 assert.equal(html.match(/class=key /g).length,6);
@@ -55,3 +56,12 @@ for(const path of new Set(html.match(/media\/[\w./-]+\.(?:webp|woff2|svg|mp4)/g)
     assert(fs.statSync(__dirname+'/'+path).size>0,path);
 }
 assert.doesNotMatch(html.split('<script>')[0],/C\+\+|sculpture|ParkLab/i);
+// Each job starts after the previous one ends and stays on the 156-month axis.
+const lanes=[...html.matchAll(/--from:(\d+);--for:(\d+)/g)].map(m=>[+m[1],+m[2]]).reverse();
+assert.equal(lanes.length,7);
+lanes.reduce((end,[from,months])=>{assert(from>=end&&from+months<=156);return from+months},0);
+const lit=[...html.matchAll(/--n:(\d+)'>.*?<small>(\d+) stars/g)];
+assert.equal(lit.length,9);
+for(const [,n,stars] of lit)assert.equal(+n,Math.round(stars/10));
+assert.equal(html.match(/data-play='[\w.]+'/g).length,6);
+assert.doesNotMatch(html,/\bAON\b/i);

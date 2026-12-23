@@ -174,7 +174,7 @@ components:
 
 The OB-06 is a brushed-metal instrument with six keys, a black dial and a small glass display. Its keys select real apps. A five-bar waveform appears on the case, at both ends of the page and on the dictation key.
 
-White block lettering stretches across ultramarine. The console overlaps the name on wide screens. Farther down, a pale surface gives the phone screens room, and a dark band separates the featured GitHub projects from the archive. Thin rules keep even the densest rows easy to scan.
+White block lettering stretches across ultramarine. The console overlaps the name on wide screens. Farther down, a pale surface gives the phone screens room, a dark band holds the star meter and featured GitHub projects, and a lime band plays the career as a sequencer track. Thin rules keep even the densest rows easy to scan.
 
 **Key Characteristics:**
 - Hand-drawn capitals and a five-bar mark.
@@ -189,7 +189,7 @@ White block lettering stretches across ultramarine. The console overlaps the nam
 
 ### Secondary
 
-**Lime** marks links on charcoal, keyboard focus on dark or blue surfaces, text selection and the hover state of white actions. **Pixel lime** and **pixel white** are the separate RGBA colors that the C++ renderer writes to the display.
+**Lime** fills the Experience band. It also marks links on charcoal, keyboard focus on dark or blue surfaces, text selection and the hover state of white actions. **Pixel lime** and **pixel white** are the separate RGBA colors that the C++ renderer writes to the display.
 
 ### Tertiary
 
@@ -244,9 +244,21 @@ Center the three text links between the waveform and the contact action on wide 
 
 Each app button carries the real icon and an accessible name. On narrow screens hide the visible label and clear the unselected background. Keep the two captures together through the 340ms horizontal slide. Either capture opens the viewer. Circle buttons measure 46px, shrinking to 44px for the compact gallery arrows. Keep the still visible until MOVA playback starts and offer Retry on failure.
 
+### Store links
+
+Blue text links under the app action. Show a store only when the app is listed there.
+
+### Star meter
+
+One column per repository, 25 segments tall, one pixel-lime segment per ten stars. Columns fill as the meter scrolls into view and stay lit with reduced motion. At 70rem and below each column turns into a horizontal row, in two columns, then one at 43rem.
+
+### Experience track
+
+One lane per job on a shared axis from 2014 to 2026. The block position and width come from the start month and length. The current job is ultramarine, the others ink. At 43rem and below the axis is hidden and each lane becomes a thin bar under the job.
+
 ### Projects and search
 
-A featured project is one linked row with an image, description and lime GitHub link. Archive rows align name, description, language and arrow. On narrow screens keep the arrow beside the name and wrap the rest underneath. Hover underlines the name and turns it and the arrow blue. Search puts its focus outline around the whole field with a 3px offset. Search all 21 entries even when only six are visible.
+A featured project is one linked row with an image, description and lime GitHub link. Archive rows align name, description, language and arrow. On narrow screens keep the arrow beside the name and wrap the rest underneath. Hover underlines the name and turns it and the arrow blue. Search puts its focus outline around the whole field with a 3px offset. Search all 23 entries even when only six are visible.
 
 ## Do's and Don'ts
 
@@ -260,4 +272,4 @@ A featured project is one linked row with an image, description and lime GitHub 
 
 - **Don't** replace the nameplate paths with a display font.
 - **Don't** repeat the keycap colors as backgrounds for project rows.
-- **Don't** use app previews to imply store availability.
+- **Don't** link to a store before the listing is public.

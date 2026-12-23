@@ -6,7 +6,9 @@ A static web portfolio generated in C++17 with a C++ WebAssembly renderer. It ru
 
 ## Audience and purpose
 
-A client looking for an app developer can choose one of six apps, inspect its real screens, read Othmane’s role and technical choices, then email him. A separate index links to 21 selected public GitHub repositories. The mobile previews make no claims about store availability.
+A client or recruiter can choose one of six apps, inspect its real screens, open its store listing, see which GitHub projects people star, read a short CV and email Othmane. A separate index links to 23 selected public GitHub repositories.
+
+Store links appear only for listings checked on 23 December 2026: seven apps on Google Play (the six in the selector and a Spanish dictation app) and four on the App Store. MOVA and Lexicon have no App Store link because they are not listed there.
 
 ## Experience
 
@@ -22,4 +24,4 @@ The app icons, screen captures and MOVA recording come from Othmane’s projects
 
 Open `index.html` beside its `media` folder. No server or package installation is required to view it.
 
-Edit project details, markup and styling in `portfolio.cpp`. Edit the renderer in `scene.cpp`. Run `./build.sh` with a C++17 compiler and Zig, then `node check.cjs`. The checks exercise the compiled renderer and verify gallery data, repository count and asset references. Commit the regenerated `index.html` with its sources.
+Edit project details, jobs, star counts, markup and styling in `portfolio.cpp`. Star, release and download figures are typed in by hand, so refresh them together with the date in the GitHub introduction. Edit the renderer in `scene.cpp`. Run `./build.sh` with a C++17 compiler and Zig, then `node check.cjs`. The checks exercise the compiled renderer and verify gallery data, repository count, job dates, meter levels and asset references. Commit the regenerated `index.html` with its sources.

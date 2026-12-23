@@ -4,15 +4,16 @@
 #include <string>
 using namespace std;
 constexpr auto gh="https://github.com/OthmaneBlial/";
-struct Project{const char *name,*language,*text,*title=nullptr;int height=0;};
+struct Project{const char *name,*language,*text,*title=nullptr;int height=0;const char* proof=nullptr;};
 constexpr Project archive[]={
-    {"FreeComputerUse","TypeScript","A browser agent that uses Playwright to carry out tasks."},
-    {"awesome-openclaw-examples","HTML","A collection of runnable OpenClaw workflows."},
-    {"lightclaw","Python","Review plans and follow local coding tasks from a phone."},
-    {"pdf-editor-offline","Rust","Search, organize and edit PDF files locally."},
-    {"universe","Zig","Experiments in running software across platforms."},
+    {"awesome-openclaw-examples","HTML","300 AI agent workflows, each with a prompt, a KPI and security notes."},
+    {"lightclaw","Python","Approve plans and follow local coding agents from a phone."},
+    {"pdf-editor-offline","Rust","Edit, redact, sign and search PDF files without uploading them."},
+    {"term_mcp_deepseek","Python","Approve terminal commands before an AI agent runs them."},
+    {"universe","Zig","Run Linux programs on a Mac with a custom CPU engine."},
     {"rustdroid","Rust","Inspect an Android build before starting UI tests."},
     {"noOS","Assembly","A BIOS-booted x86 operating system with its own shell."},
+    {"droidless","Rust","Run Android apps on a desktop without an emulator."},
     {"Rift","Zig","Run lightweight containers on macOS."},
     {"klyndb","Rust","A desktop client for working with SQL databases."},
     {"pyffmpegcore","Python","Preview FFmpeg commands and verify the resulting media."},
@@ -26,31 +27,66 @@ constexpr Project archive[]={
     {"React-File-Uploader","JavaScript","Preview files before uploading them in React."}
 };
 constexpr Project features[]={
-    {"MobaRust","Rust","Connect to a server, run commands and move files in one desktop workspace.","MobaRust",752},
-    {"Regex-For-Humans","JavaScript","Read a pattern in plain English and see how a single character changes the match.","Regex for Humans",609},
-    {"rustframe","Rust","Build desktop tools with TypeScript and SQLite. Research Desk shows how to search and review local documents.","rustframe",780}
+    {"MobaRust","Rust","A free alternative to MobaXterm for macOS, Windows and Linux. Open SSH sessions, move files and manage tunnels in one desktop app.","MobaRust",752,"246 stars, 33 releases, 2,800+ installer downloads"},
+    {"FreeComputerUse","TypeScript","A browser agent you teach once. It replays the task on your computer with no model calls, and repairs only the step that changed.","FreeComputerUse",788,"74 stars, 5,400+ npm downloads"},
+    {"Regex-For-Humans","JavaScript","Read a pattern in plain English and see how a single character changes the match.","Regex for Humans",609,"42 stars, 3,000+ npm downloads"},
+    {"rustframe","Rust","Build desktop tools with TypeScript and SQLite. Research Desk shows how to search and review local documents.","RustFrame",780,"27 stars, 4 releases"}
 };
-struct App{const char *name,*shortName,*file,*platform,*stack,*copy,*screens[2];};
+// GitHub star counts read on 23 December 2026. The meter lights one segment per ten stars.
+struct Level{const char *repo,*title;int stars;};
+constexpr Level levels[]={
+    {"MobaRust","MobaRust",246},
+    {"awesome-openclaw-examples","OpenClaw Examples",120},
+    {"FreeComputerUse","FreeComputerUse",74},
+    {"Regex-For-Humans","Regex for Humans",42},
+    {"rustframe","RustFrame",27},
+    {"lightclaw","LightClaw",22},
+    {"pdf-editor-offline","PDF Editor Offline",19},
+    {"term_mcp_deepseek","Term MCP",17},
+    {"universe","UNIVERSE",16}
+};
+// Months count from January 2014, so the lanes share one 13-year axis.
+struct Job{const char *company,*role,*dates,*text;int start,months;};
+constexpr Job jobs[]={
+    {"Besteam","Senior Java backend engineer, Paris","Dec 2024 – now","Java 17 and Spring Boot services for health and HR portals.",131,25},
+    {"Club Med","Senior front-end engineer, Paris","Nov 2020 – Aug 2024","React and Next.js for the B2C and B2B booking engine.",82,46},
+    {"Medscape","Senior full-stack engineer, Paris","May 2019 – Sep 2020","Secure Spring Boot APIs and a Vue.js redesign for a medical platform.",64,17},
+    {"HSE24","Senior full-stack engineer, Munich","Feb 2018 – Apr 2019","Java services and React screens for a live shopping channel.",49,15},
+    {"Intellcap","Full-stack engineer, Rabat","Jul 2017 – Jan 2018","Live weather, water and energy data on web and mobile.",42,7},
+    {"Covalue","Java backend engineer, Rabat","Jan 2016 – Jun 2017","Java EE and Spring back ends for business applications.",24,18},
+    {"Freelance","Java backend engineer, Rabat","Jun 2014 – Dec 2015","Custom Java applications for small and medium-sized companies.",5,19}
+};
+constexpr const char* skills[][2]={
+    {"Backend","Java 8 to 17, Spring Boot, Spring Security, Hibernate, REST, GraphQL"},
+    {"Front end","React, Next.js, Vue.js, TypeScript, Redux"},
+    {"Mobile","Swift, SwiftUI, Kotlin, Jetpack Compose, Metal"},
+    {"Data and delivery","PostgreSQL, MySQL, MongoDB, Redis, Docker, AWS, Jenkins, GitLab CI"},
+    {"AI tooling","Claude Code, Codex, MCP servers, RAG, agent workflows"},
+    {"Education","Engineering degree in computer science and networks, ENSA Tangier, 2014"}
+};
+struct App{const char *name,*shortName,*file,*platform,*stack,*copy,*screens[2],*play,*apple;};
 constexpr App apps[]={
     {"MOVA","MOVA","MOVA","iOS & Android","SwiftUI, Kotlin, Metal",
-     "A strength coach for home workouts. Pick an exercise, rotate the 3D coach to check your form and see which muscles the movement works.",
-     {"Exercise library","Band row demonstration"}},
+     "A strength coach for home workouts. Rotate the 3D coach to check your form, see which muscles are working, or follow one of 221 guided sessions.",
+     {"Exercise library","Band row demonstration"},"com.stackattack.mova",""},
     {"MINDCRAFT","MINDCRAFT","MINDCRAFT","iOS & Android","JavaScript, Kotlin, Swift",
-     "A collection of short exercises for memory, focus and spatial reasoning. Unfold a cube, choose the matching faces and track your progress offline.",
-     {"Practice studio","Cube unfolding challenge"}},
+     "360 activities for memory, logic, focus and spatial reasoning. Unfold a cube, choose the matching faces and track your progress offline.",
+     {"Practice studio","Cube unfolding challenge"},"com.stackattack.mindcraft","6846412581"},
     {"NanoCV","NanoCV","NanoCV","iOS & Android","SwiftUI, Kotlin",
-     "Build a résumé on a phone. Choose a template, paste a job description and see which skills the résumé already mentions.",
-     {"Résumé templates","Job match report"}},
+     "Build a résumé on a phone with 60 templates. Paste a job description and see which skills the résumé already mentions.",
+     {"Résumé templates","Job match report"},"com.nanocv.app","6846566234"},
     {"PDF Editor Offline","PDF Editor","PDFEditorOffline","iOS & Android","Rust, SwiftUI, Kotlin",
      "Edit text, sign a document or rearrange pages. A local Rust engine handles PDF edits on iPhone so the file stays on the device.",
-     {"Local document library","Edit text on a PDF page"}},
+     {"Local document library","Edit text on a PDF page"},"com.stackattack.localpdf","6836254151"},
     {"Lexicon","Lexicon","Lexicon","Android","Kotlin, Jetpack Compose, Room",
-     "Listen to a word and type it from memory. Lexicon highlights the letters that need another try and saves difficult words for review.",
-     {"Spelling practice","Letter by letter correction"}},
+     "Listen to a word and type it from memory, in six languages. Lexicon highlights the letters that need another try and saves difficult words for review.",
+     {"Spelling practice","Letter by letter correction"},"com.stackattack.lexicon",""},
     {"English Dictation Offline","Dictation","EnglishDictationOffline","iOS & Android","SwiftUI, Kotlin",
-     "Practice English without a connection. Replay a sentence, type what you heard and compare it with the original word by word.",
-     {"Listening exercise","Dictation results"}}
+     "934 English lessons and 5,001 recorded sentences, all available offline. Type or handwrite what you heard, then compare it word by word.",
+     {"Listening exercise","Dictation results"},"com.stackattack.audiodictation","6826295586"}
 };
+constexpr auto playStore="https://play.google.com/store/apps/details?id=";
+constexpr auto appStore="https://apps.apple.com/app/id";
 void base64(FILE* source){
     const char* alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     unsigned char b[3];
@@ -99,8 +135,8 @@ constexpr auto mark=R"(<svg class="mark" aria-hidden="true" viewBox="0 0 58 45">
 int main(){
 cout<<R"HTML(<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Othmane BLIAL — Mobile app developer in Paris</title>
-<meta name="description" content="Explore six mobile apps and 21 public GitHub projects by Othmane BLIAL, a Paris-based developer working with Swift, Kotlin, Rust, JavaScript and TypeScript.">
+<title>Othmane BLIAL — Senior full-stack engineer and app developer in Paris</title>
+<meta name="description" content="Senior Java and full-stack engineer in Paris with 12 years of experience, seven published mobile apps and open-source tools with more than 730 GitHub stars.">
 <meta name="theme-color" content="#1538ed">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <style>
@@ -293,6 +329,45 @@ dialog strong:after{content:" ·";font-weight:400}
 .featured p{color:#c3c9d4;max-width:39ch;font-size:clamp(1.05rem,1.33vw,1.35rem)}
 .featured .link{margin-top:1.1rem;color:var(--lime)}
 .featured a:hover .link{text-decoration:underline;text-underline-offset:.25em}
+.lead{max-width:46ch;color:#c3c9d4;font-size:clamp(1.05rem,1.33vw,1.35rem);margin-top:calc(-1*clamp(.5rem,1.6vw,1.9rem))}
+.meter{--s:clamp(.62rem,.86vw,.95rem);--gap-x:clamp(.6rem,1.1vw,1.2rem);list-style:none;padding:0;margin:clamp(2rem,3.6vw,4rem) 0 var(--pad);display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--gap-x)}
+.meter a{display:block}
+.level{display:block;height:calc(var(--s)*25);background:linear-gradient(#d1ff70,#d1ff70) bottom/100% calc(var(--s)*(var(--n) - .15)) no-repeat #262b35;
+ mask-image:repeating-linear-gradient(to top,#000 0 calc(var(--s)*.7),#0000 calc(var(--s)*.7) var(--s))}
+.meter strong{display:block;margin-top:.9rem;font-weight:625;font-size:clamp(.82rem,1.05vw,1.15rem);line-height:1.22;letter-spacing:-.02em;overflow-wrap:anywhere}
+.meter small{font-size:clamp(.82rem,1vw,1.05rem);color:#c3c9d4;font-variant-numeric:tabular-nums}
+.meter a:hover .level{background-image:linear-gradient(var(--white),var(--white))}
+.meter a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .level{animation:level linear both;animation-timeline:view();animation-range:entry 30% cover 42%}
+ }
+}
+@keyframes level{from{background-size:100% 0}}
+@keyframes level-row{from{background-size:0 100%}}
+.featured .proof{margin-top:.9rem;color:var(--white);font-weight:560;font-variant-numeric:tabular-nums}
+.stores{display:flex;flex-wrap:wrap;gap:.1rem 1.6rem;margin-top:.8rem}
+.stores .link{color:var(--stage)}
+.published{display:grid;grid-template-columns:43% 51%;justify-content:space-between;align-items:start;border-top:1px solid var(--rule);margin-top:clamp(2.6rem,5.2vw,5.5rem);padding-top:clamp(1.8rem,3vw,3.2rem)}
+.published h3{font-size:clamp(1.7rem,2.9vw,3.2rem)}
+.published p{color:#343b46;font-size:clamp(1.05rem,1.33vw,1.35rem);max-width:52ch}
+#experience{background:var(--lime)}
+#experience .section-title p{font-size:clamp(1.05rem,1.33vw,1.35rem);font-weight:540}
+.axis,.jobs li{display:grid;grid-template-columns:27% 29% 1fr;column-gap:4%}
+.axis div{grid-column:3;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));font-weight:560;font-size:clamp(.8rem,1vw,.9375rem);font-variant-numeric:tabular-nums;padding-bottom:.35rem}
+.axis span{grid-column:span 2}
+.axis span:last-child{grid-column:span 1}
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{border-top:1px solid #13151a3d;padding-block:clamp(1rem,1.5vw,1.6rem);align-items:center}
+.jobs h3{font-size:clamp(1.5rem,2.15vw,2.4rem);margin-bottom:.3rem}
+.jobs p{line-height:1.4}
+.jobs small{display:block;margin-top:.3rem;font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums}
+.lane{align-self:stretch;position:relative;min-height:3.4rem;margin-block:calc(-1*clamp(1rem,1.5vw,1.6rem));background:repeating-linear-gradient(to right,#13151a2e 0 1.5px,#0000 1.5px calc(100%/6.5))}
+.lane span{position:absolute;top:22%;bottom:22%;left:calc(var(--from)/156*100%);width:calc(var(--for)/156*100%);background:var(--ink);border-radius:.4rem}
+.jobs li:first-child .lane span,.jobs li:hover .lane span{background:var(--stage)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.6rem,2.6vw,2.8rem) 4%;margin:0;border-top:1px solid #13151a3d;padding-top:clamp(2rem,3vw,3.2rem)}
+.skills dt{font:720 clamp(1.25rem,1.6vw,1.75rem)/1.1 Saira,sans-serif;letter-spacing:-.03em;margin-bottom:.45rem}
+.skills dd{margin:0;max-width:38ch}
 .tools{gap:.78rem;width:min(100%,20rem);font-size:1rem;border:1px solid #8a939d;border-radius:.55rem;padding:.82rem 1rem}
 input{background:transparent;border:0;min-width:0;width:100%;padding:0;caret-color:var(--stage)}
 input::placeholder{color:var(--muted)}
@@ -305,7 +380,7 @@ input::placeholder{color:var(--muted)}
 .repo:hover strong,.repo:hover .ico{color:var(--stage)}
 .repo:hover strong{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
 .archive-end{gap:1rem;flex-wrap:wrap;justify-content:space-between;padding-top:1.5rem;border-top:1px solid var(--rule)}
-#about{display:grid;grid-template-columns:49% 47%;justify-content:space-between;align-items:center;border-top:1px solid var(--rule)}
+#about{display:grid;grid-template-columns:49% 47%;justify-content:space-between;align-items:center}
 #about img{width:100%;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 85%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-composite:intersect}
 #about p{max-width:46ch;font-size:clamp(1.1rem,1.49vw,1.55rem);line-height:1.5;margin-top:1.3rem}
 #about .link{margin-top:1.25rem;color:var(--stage)}
@@ -320,6 +395,10 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
 .footer{border-top:1px solid #ffffff53;padding-top:1.35rem}
 .footer .row{gap:3.2vw}
 @media(max-width:70rem){
+ .meter{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 7%}
+ .meter a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.5rem 1rem}
+ .meter strong{margin:0;font-size:1.0625rem}.meter small{font-size:1rem}
+ .level{grid-area:2/1/auto/span 2;height:1rem;background-position:left;background-size:calc(var(--n)*4% - .5%) 100%;mask-image:repeating-linear-gradient(to right,#000 0 2.9%,#0000 2.9% 4%);animation-name:level-row}
  .details{padding-left:0}.showcase{grid-template-columns:45% 51%}
  .app{gap:.48rem}.featured a{gap:5%}
 }
@@ -333,6 +412,13 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
  #about{grid-template-columns:40% 58%}
 }
 @media(max-width:43rem){
+ .meter{grid-template-columns:1fr;gap:1.25rem}
+ .published{grid-template-columns:1fr;gap:1rem}
+ .axis{display:none}
+ .jobs li{grid-template-columns:1fr;gap:.55rem;padding-block:1.25rem}
+ .lane{min-height:.8rem;margin:.35rem 0 0;background:#13151a1f;border-radius:.3rem}
+ .lane span{top:0;bottom:0;border-radius:.3rem}
+ .skills{grid-template-columns:1fr;gap:1.3rem}
  .step{gap:.39rem}.step span{display:none}
  .step button{width:44px;height:44px}
  #apps{padding-block:2.5rem 3rem}
@@ -425,7 +511,7 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
 <div class="hero"><div class="wrap">
 <header>
 <a href="#top" class="identity" aria-label="Othmane Blial home">)HTML"<<mark<<R"HTML(</a>
-<nav aria-label="Portfolio"><a href="#apps">Apps</a><a href="#source">Projects</a><a href="#about">About</a></nav>
+<nav aria-label="Portfolio"><a href="#apps">Apps</a><a href="#source">GitHub</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
 <a href="#contact" class="action">Get in touch )HTML"<<arrow<<R"HTML(</a>
 </header>
 <h1 aria-label="Othmane BLIAL">)HTML";word("OTHMANE");word("BLIAL");cout<<R"HTML(</h1>
@@ -441,14 +527,14 @@ cout<<R"HTML(</div>
 <button type="button" class="dial" aria-label="Next app. Drag or use arrow keys to select." title="Turn to choose an app"><canvas width="256" height="256" aria-hidden="true"></canvas></button>
 </div>
 <div class="intro">
-<div><p>App developer<br>based in Paris.</p>
+<div><p>Java engineer,<br>app developer,<br>Paris.</p>
 <a class="link" href="https://github.com/OthmaneBlial"><svg aria-hidden="true" class="ico" viewBox="0 0 16 16"><use href="#github"/></svg>GitHub )HTML"<<arrow<<R"HTML(</a></div>
 <div class="opener">
 <p>Press a key to explore</p>
 <a href="#apps" class="open-app"><span><span class="verb">View </span><span class="target">MOVA</span></span>)HTML"<<down<<R"HTML(</a></div>
 </div>
 </div>
-<div class="hero-foot"><span>Swift, Kotlin, Rust, <span>JavaScript &amp; TypeScript</span></span><a href="#apps" class="link">All six apps )HTML"<<down<<R"HTML(</a></div>
+<div class="hero-foot"><span>12 years in software, <span>7 published apps, 738 GitHub stars</span></span><a href="#apps" class="link">See the apps )HTML"<<down<<R"HTML(</a></div>
 </div></div>
 <section id="apps" class="wrap">
 <div class="section-title"><h2>Mobile apps</h2>
@@ -462,7 +548,7 @@ int index=0;
 for(auto p:apps){
     cout<<"<button class=app aria-label='"<<p.name<<"' aria-pressed="<<(index==0?"true":"false")
         <<" data-show="<<index++<<" data-short='"<<p.shortName<<"' data-platform='"<<p.platform
-        <<"' data-stack='"<<p.stack<<"' data-description='"<<p.copy<<"'>"
+        <<"' data-stack='"<<p.stack<<"' data-play='"<<p.play<<"' data-apple='"<<p.apple<<"' data-description='"<<p.copy<<"'>"
         <<"<img alt='' width=52 height=52 src='media/"<<p.file<<".webp'><span>"<<p.shortName<<"</span></button>\n";
 }
 cout<<R"HTML(</div>
@@ -472,11 +558,19 @@ cout<<R"HTML(</div>
 <h3>)HTML"<<apps[0].name<<"</h3><p>"<<apps[0].copy<<"</p>"
     <<"<div class=tech><span class=platform>"<<apps[0].platform<<"</span><span class=stack>"<<apps[0].stack<<R"HTML(</span></div></div>
 <button class="action" id="inspect" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg><span>Play demo</span></button>
+<div class="stores"><a class="link" data-store="apple" hidden>App Store )HTML"<<arrow<<R"HTML(</a><a class="link" data-store="play" href=")HTML"<<playStore<<apps[0].play<<R"HTML(">Google Play )HTML"<<arrow<<R"HTML(</a></div>
 </div>
 <div class="preview">
 <button class="device" aria-haspopup="dialog"><img class="phone" width="660" height="1434" src="media/screens/0.webp" alt="Exercise library"></button>
 <button class="device" aria-haspopup="dialog"><img class="phone" width="660" height="1434" src="media/screens/1.webp" alt="Band row demonstration"></button>
 </div>
+</div>
+<div class="published">
+<h3>Seven apps on Google Play, four on the App Store</h3>
+<div><p>I take an app from the first screen to the store listing: SwiftUI and Jetpack Compose interfaces, offline storage, text and handwriting recognition on the device, 3D in Metal, one-time purchases, translations and updates.</p>
+<div class="stores"><a class="link" href="https://apps.apple.com/us/developer/othmane-blial/id6826295588">App Store profile )HTML"<<arrow<<R"HTML(</a>
+<a class="link" href="https://play.google.com/store/apps/developer?id=Stack+Attack">Google Play profile )HTML"<<arrow<<R"HTML(</a>
+<a class="link" href="https://play.google.com/store/apps/details?id=com.stackattack.audiodictationes">Spanish dictation app )HTML"<<arrow<<R"HTML(</a></div></div>
 </div>
 </section>
 <dialog aria-label="App screenshots">
@@ -489,13 +583,18 @@ cout<<R"HTML(</div>
 <button aria-label="Next screen">)HTML"<<arrowRight<<R"HTML(</button>
 </div></dialog>
 <section id="source"><div class="wrap">
-<div class="section-title"><h2>GitHub projects</h2><a href="#archive" class="link">Browse all 21 projects )HTML"<<down<<R"HTML(</a></div>
+<div class="section-title"><h2>GitHub projects</h2><a href="#archive" class="link">Browse all 23 projects )HTML"<<down<<R"HTML(</a></div>
+<p class="lead">738 stars and 133 forks across my public repositories. Each light on the meter is about ten stars, counted in December 2026.</p>
+<ul class="meter">
+)HTML";
+for(auto l:levels)cout<<"<li><a href='"<<gh<<l.repo<<"' style='--n:"<<(l.stars+5)/10<<"'><span class=level></span><strong>"<<l.title<<"</strong><small>"<<l.stars<<" stars</small></a></li>\n";
+cout<<R"HTML(</ul>
 <div class="featured">
 )HTML";
 for(auto p:features){
     cout<<"<a href='"<<gh<<p.name<<"'><img loading=lazy width=1400 height="<<p.height<<" alt='' src='media/"<<p.name<<".webp'>"
         <<"<div><h3>"<<p.title<<"</h3><p>"<<p.text
-        <<"</p><span class=link>View on GitHub "<<arrow<<"</span></div></a>\n";
+        <<"</p><p class=proof>"<<p.proof<<"</p><span class=link>View on GitHub "<<arrow<<"</span></div></a>\n";
 }
 cout<<R"HTML(</div></div></section>
 <section class="wrap" id="archive">
@@ -514,20 +613,35 @@ cout<<R"HTML(</div>
 <span id="status" role="status"></span>
 <button class="action" id="more" aria-controls="repos" aria-expanded="false" hidden>Show all projects</button>
 </div></section>
+<section id="experience"><div class="wrap">
+<div class="section-title"><h2>Experience</h2><p>12 years in healthcare, travel, e-commerce and HR</p></div>
+<div class="axis" aria-hidden="true"><div>)HTML";
+for(int year=2014;year<2027;year+=2)cout<<"<span>"<<year<<"</span>";
+cout<<R"HTML(</div></div>
+<ol class="jobs">
+)HTML";
+for(auto j:jobs)cout<<"<li><div><h3>"<<j.company<<"</h3><p>"<<j.role<<"</p></div><div><p>"<<j.text<<"</p><small>"<<j.dates
+    <<"</small></div><div class=lane aria-hidden=true><span style='--from:"<<j.start<<";--for:"<<j.months<<"'></span></div></li>\n";
+cout<<R"HTML(</ol>
+<dl class="skills">
+)HTML";
+for(auto s:skills)cout<<"<div><dt>"<<s[0]<<"</dt><dd>"<<s[1]<<"</dd></div>\n";
+cout<<R"HTML(</dl>
+</div></section>
 <section id="about" class="wrap">
 <img src="media/keycaps.webp" loading="lazy" alt="" width="1632" height="1360">
 <div>
 <h2>About me</h2>
-<p>I’m Othmane BLIAL, a senior full-stack engineer based in Paris. I build native apps for iPhone and Android. I also make desktop tools in Rust and web apps in JavaScript and TypeScript.</p>
+<p>I’m Othmane BLIAL, a senior full-stack engineer based in Paris. I have worked with Java and Spring since 2014, and with React and Vue on large consumer sites. I also build native apps for iPhone and Android, and desktop tools in Rust.</p>
 <p>I care about what still works in airplane mode. In PDF Editor Offline, a Rust engine edits files right on the iPhone. In Lexicon, learners can practice spelling on Android without a connection.</p>
-<a class="link" href="#contact">Discuss an app )HTML"<<down<<R"HTML(</a>
+<a class="link" href="#contact">Discuss a project )HTML"<<down<<R"HTML(</a>
 </div></section>
 </main>
 <footer id="contact"><div class="wrap">
 <h2 aria-label="Let’s talk">)HTML";word("LET'S");word("TALK");cout<<R"HTML(</h2>
-<p>Have an app in mind? Tell me who it’s for and what they need to do. A rough sketch is welcome.</p>
+<p>Have an app in mind, or need a senior Java and full-stack engineer? Tell me who it’s for and what they need to do. I work remotely and part-time.</p>
 <div class="contact-row">
-<a class="email" href="mailto:blial.othmane@gmail.com?subject=App%20project">blial.othmane@gmail.com )HTML"<<arrow<<R"HTML(</a>
+<a class="email" href="mailto:blial.othmane@gmail.com?subject=Project">blial.othmane@gmail.com )HTML"<<arrow<<R"HTML(</a>
 <button id="copy" class="action" hidden><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span aria-live="polite">Copy email</span></button>
 </div>
 <div class="footer"><a class="identity" href="#top" aria-label="Othmane BLIAL home">)HTML"<<mark<<R"HTML(</a>
@@ -765,6 +879,11 @@ async function select(n){
   document.querySelector('.platform').textContent=data.platform;
   document.querySelector('.stack').textContent=data.stack;
   document.querySelector('.details p').textContent=data.description;
+  for(const link of document.querySelectorAll('[data-store]')){
+    const id=data[link.dataset.store];
+    link.hidden=!id;
+    link.href=(link.dataset.store==='play'?')HTML"<<playStore<<R"HTML(':')HTML"<<appStore<<R"HTML(')+id;
+  }
   document.querySelector('.step span').textContent='0'+(selected+1)+' / 0'+apps.length;
   document.querySelector('.open-app .target').textContent=data.short;
   face.setAttribute('aria-label','View '+name);

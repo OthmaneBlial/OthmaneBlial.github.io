@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Othmane BLIAL — Mobile app developer in Paris</title>
-<meta name="description" content="Explore six mobile apps and 21 public GitHub projects by Othmane BLIAL, a Paris-based developer working with Swift, Kotlin, Rust, JavaScript and TypeScript.">
+<title>Othmane BLIAL — Senior full-stack engineer and app developer in Paris</title>
+<meta name="description" content="Senior Java and full-stack engineer in Paris with 12 years of experience, seven published mobile apps and open-source tools with more than 730 GitHub stars.">
 <meta name="theme-color" content="#1538ed">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <style>
@@ -194,6 +194,45 @@ dialog strong:after{content:" ·";font-weight:400}
 .featured p{color:#c3c9d4;max-width:39ch;font-size:clamp(1.05rem,1.33vw,1.35rem)}
 .featured .link{margin-top:1.1rem;color:var(--lime)}
 .featured a:hover .link{text-decoration:underline;text-underline-offset:.25em}
+.lead{max-width:46ch;color:#c3c9d4;font-size:clamp(1.05rem,1.33vw,1.35rem);margin-top:calc(-1*clamp(.5rem,1.6vw,1.9rem))}
+.meter{--s:clamp(.62rem,.86vw,.95rem);--gap-x:clamp(.6rem,1.1vw,1.2rem);list-style:none;padding:0;margin:clamp(2rem,3.6vw,4rem) 0 var(--pad);display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--gap-x)}
+.meter a{display:block}
+.level{display:block;height:calc(var(--s)*25);background:linear-gradient(#d1ff70,#d1ff70) bottom/100% calc(var(--s)*(var(--n) - .15)) no-repeat #262b35;
+ mask-image:repeating-linear-gradient(to top,#000 0 calc(var(--s)*.7),#0000 calc(var(--s)*.7) var(--s))}
+.meter strong{display:block;margin-top:.9rem;font-weight:625;font-size:clamp(.82rem,1.05vw,1.15rem);line-height:1.22;letter-spacing:-.02em;overflow-wrap:anywhere}
+.meter small{font-size:clamp(.82rem,1vw,1.05rem);color:#c3c9d4;font-variant-numeric:tabular-nums}
+.meter a:hover .level{background-image:linear-gradient(var(--white),var(--white))}
+.meter a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .level{animation:level linear both;animation-timeline:view();animation-range:entry 30% cover 42%}
+ }
+}
+@keyframes level{from{background-size:100% 0}}
+@keyframes level-row{from{background-size:0 100%}}
+.featured .proof{margin-top:.9rem;color:var(--white);font-weight:560;font-variant-numeric:tabular-nums}
+.stores{display:flex;flex-wrap:wrap;gap:.1rem 1.6rem;margin-top:.8rem}
+.stores .link{color:var(--stage)}
+.published{display:grid;grid-template-columns:43% 51%;justify-content:space-between;align-items:start;border-top:1px solid var(--rule);margin-top:clamp(2.6rem,5.2vw,5.5rem);padding-top:clamp(1.8rem,3vw,3.2rem)}
+.published h3{font-size:clamp(1.7rem,2.9vw,3.2rem)}
+.published p{color:#343b46;font-size:clamp(1.05rem,1.33vw,1.35rem);max-width:52ch}
+#experience{background:var(--lime)}
+#experience .section-title p{font-size:clamp(1.05rem,1.33vw,1.35rem);font-weight:540}
+.axis,.jobs li{display:grid;grid-template-columns:27% 29% 1fr;column-gap:4%}
+.axis div{grid-column:3;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));font-weight:560;font-size:clamp(.8rem,1vw,.9375rem);font-variant-numeric:tabular-nums;padding-bottom:.35rem}
+.axis span{grid-column:span 2}
+.axis span:last-child{grid-column:span 1}
+.jobs{list-style:none;margin:0;padding:0}
+.jobs li{border-top:1px solid #13151a3d;padding-block:clamp(1rem,1.5vw,1.6rem);align-items:center}
+.jobs h3{font-size:clamp(1.5rem,2.15vw,2.4rem);margin-bottom:.3rem}
+.jobs p{line-height:1.4}
+.jobs small{display:block;margin-top:.3rem;font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums}
+.lane{align-self:stretch;position:relative;min-height:3.4rem;margin-block:calc(-1*clamp(1rem,1.5vw,1.6rem));background:repeating-linear-gradient(to right,#13151a2e 0 1.5px,#0000 1.5px calc(100%/6.5))}
+.lane span{position:absolute;top:22%;bottom:22%;left:calc(var(--from)/156*100%);width:calc(var(--for)/156*100%);background:var(--ink);border-radius:.4rem}
+.jobs li:first-child .lane span,.jobs li:hover .lane span{background:var(--stage)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.6rem,2.6vw,2.8rem) 4%;margin:0;border-top:1px solid #13151a3d;padding-top:clamp(2rem,3vw,3.2rem)}
+.skills dt{font:720 clamp(1.25rem,1.6vw,1.75rem)/1.1 Saira,sans-serif;letter-spacing:-.03em;margin-bottom:.45rem}
+.skills dd{margin:0;max-width:38ch}
 .tools{gap:.78rem;width:min(100%,20rem);font-size:1rem;border:1px solid #8a939d;border-radius:.55rem;padding:.82rem 1rem}
 input{background:transparent;border:0;min-width:0;width:100%;padding:0;caret-color:var(--stage)}
 input::placeholder{color:var(--muted)}
@@ -206,7 +245,7 @@ input::placeholder{color:var(--muted)}
 .repo:hover strong,.repo:hover .ico{color:var(--stage)}
 .repo:hover strong{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
 .archive-end{gap:1rem;flex-wrap:wrap;justify-content:space-between;padding-top:1.5rem;border-top:1px solid var(--rule)}
-#about{display:grid;grid-template-columns:49% 47%;justify-content:space-between;align-items:center;border-top:1px solid var(--rule)}
+#about{display:grid;grid-template-columns:49% 47%;justify-content:space-between;align-items:center}
 #about img{width:100%;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 85%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-composite:intersect}
 #about p{max-width:46ch;font-size:clamp(1.1rem,1.49vw,1.55rem);line-height:1.5;margin-top:1.3rem}
 #about .link{margin-top:1.25rem;color:var(--stage)}
@@ -221,6 +260,10 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
 .footer{border-top:1px solid #ffffff53;padding-top:1.35rem}
 .footer .row{gap:3.2vw}
 @media(max-width:70rem){
+ .meter{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 7%}
+ .meter a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.5rem 1rem}
+ .meter strong{margin:0;font-size:1.0625rem}.meter small{font-size:1rem}
+ .level{grid-area:2/1/auto/span 2;height:1rem;background-position:left;background-size:calc(var(--n)*4% - .5%) 100%;mask-image:repeating-linear-gradient(to right,#000 0 2.9%,#0000 2.9% 4%);animation-name:level-row}
  .details{padding-left:0}.showcase{grid-template-columns:45% 51%}
  .app{gap:.48rem}.featured a{gap:5%}
 }
@@ -234,6 +277,13 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
  #about{grid-template-columns:40% 58%}
 }
 @media(max-width:43rem){
+ .meter{grid-template-columns:1fr;gap:1.25rem}
+ .published{grid-template-columns:1fr;gap:1rem}
+ .axis{display:none}
+ .jobs li{grid-template-columns:1fr;gap:.55rem;padding-block:1.25rem}
+ .lane{min-height:.8rem;margin:.35rem 0 0;background:#13151a1f;border-radius:.3rem}
+ .lane span{top:0;bottom:0;border-radius:.3rem}
+ .skills{grid-template-columns:1fr;gap:1.3rem}
  .step{gap:.39rem}.step span{display:none}
  .step button{width:44px;height:44px}
  #apps{padding-block:2.5rem 3rem}
@@ -326,7 +376,7 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
 <div class="hero"><div class="wrap">
 <header>
 <a href="#top" class="identity" aria-label="Othmane Blial home"><svg class="mark" aria-hidden="true" viewBox="0 0 58 45"><path fill="currentColor" d="M0 16h8v13H0zM12 7h8v31h-8zM24 0h8v45h-8zM36 9h8v27h-8zM48 15h8v15h-8z"/></svg></a>
-<nav aria-label="Portfolio"><a href="#apps">Apps</a><a href="#source">Projects</a><a href="#about">About</a></nav>
+<nav aria-label="Portfolio"><a href="#apps">Apps</a><a href="#source">GitHub</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
 <a href="#contact" class="action">Get in touch <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 </header>
 <h1 aria-label="Othmane BLIAL"><svg aria-hidden='true' viewBox='0 0 779 154' fill='currentColor' fill-rule='evenodd'><path transform='translate(0)' d='M36 0H65Q101 0 101 36V118Q101 154 65 154H36Q0 154 0 118V36Q0 0 36 0M45 31Q35 31 35 42V112Q35 123 45 123H56Q66 123 66 112V42Q66 31 56 31Z'/><path transform='translate(108)' d='M0 0H94V32H65V154H29V32H0Z'/><path transform='translate(209)' d='M0 0H35V60H66V0H101V154H66V92H35V154H0Z'/><path transform='translate(317)' d='M0 0H44L68.5 77L93 0H137V154H104V64L80 140H57L33 64V154H0Z'/><path transform='translate(461)' d='M0 154L30 0H84L114 154H78L74 127H40L36 154ZM45 98H69L57 29Z'/><path transform='translate(582)' d='M0 0H34L72 84L70 0H104V154H70L32 71L34 154H0Z'/><path transform='translate(693)' d='M0 0H86V31H35V61H79V91H35V123H86V154H0Z'/></svg><svg aria-hidden='true' viewBox='0 0 446 154' fill='currentColor' fill-rule='evenodd'><path transform='translate(0)' d='M0 0H66Q98 0 98 32V50Q98 69 84 75Q101 81 101 101V122Q101 154 68 154H0ZM35 30V62H54Q64 62 64 52V40Q64 30 54 30ZM35 91V124H56Q66 124 66 114V101Q66 91 56 91Z'/><path transform='translate(108)' d='M0 0H35V122H84V154H0Z'/><path transform='translate(199)' d='M0 0H35V154H0Z'/><path transform='translate(241)' d='M0 154L30 0H84L114 154H78L74 127H40L36 154ZM45 98H69L57 29Z'/><path transform='translate(362)' d='M0 0H35V122H84V154H0Z'/></svg></h1>
@@ -346,14 +396,14 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
 <button type="button" class="dial" aria-label="Next app. Drag or use arrow keys to select." title="Turn to choose an app"><canvas width="256" height="256" aria-hidden="true"></canvas></button>
 </div>
 <div class="intro">
-<div><p>App developer<br>based in Paris.</p>
+<div><p>Java engineer,<br>app developer,<br>Paris.</p>
 <a class="link" href="https://github.com/OthmaneBlial"><svg aria-hidden="true" class="ico" viewBox="0 0 16 16"><use href="#github"/></svg>GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a></div>
 <div class="opener">
 <p>Press a key to explore</p>
 <a href="#apps" class="open-app"><span><span class="verb">View </span><span class="target">MOVA</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a></div>
 </div>
 </div>
-<div class="hero-foot"><span>Swift, Kotlin, Rust, <span>JavaScript &amp; TypeScript</span></span><a href="#apps" class="link">All six apps <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a></div>
+<div class="hero-foot"><span>12 years in software, <span>7 published apps, 738 GitHub stars</span></span><a href="#apps" class="link">See the apps <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a></div>
 </div></div>
 <section id="apps" class="wrap">
 <div class="section-title"><h2>Mobile apps</h2>
@@ -362,23 +412,31 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
 <button id="next-app" aria-label="Next app"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#next"/></svg></button>
 </div></div>
 <div class="rack" role="group" aria-label="Mobile apps">
-<button class=app aria-label='MOVA' aria-pressed=true data-show=0 data-short='MOVA' data-platform='iOS & Android' data-stack='SwiftUI, Kotlin, Metal' data-description='A strength coach for home workouts. Pick an exercise, rotate the 3D coach to check your form and see which muscles the movement works.'><img alt='' width=52 height=52 src='media/MOVA.webp'><span>MOVA</span></button>
-<button class=app aria-label='MINDCRAFT' aria-pressed=false data-show=1 data-short='MINDCRAFT' data-platform='iOS & Android' data-stack='JavaScript, Kotlin, Swift' data-description='A collection of short exercises for memory, focus and spatial reasoning. Unfold a cube, choose the matching faces and track your progress offline.'><img alt='' width=52 height=52 src='media/MINDCRAFT.webp'><span>MINDCRAFT</span></button>
-<button class=app aria-label='NanoCV' aria-pressed=false data-show=2 data-short='NanoCV' data-platform='iOS & Android' data-stack='SwiftUI, Kotlin' data-description='Build a résumé on a phone. Choose a template, paste a job description and see which skills the résumé already mentions.'><img alt='' width=52 height=52 src='media/NanoCV.webp'><span>NanoCV</span></button>
-<button class=app aria-label='PDF Editor Offline' aria-pressed=false data-show=3 data-short='PDF Editor' data-platform='iOS & Android' data-stack='Rust, SwiftUI, Kotlin' data-description='Edit text, sign a document or rearrange pages. A local Rust engine handles PDF edits on iPhone so the file stays on the device.'><img alt='' width=52 height=52 src='media/PDFEditorOffline.webp'><span>PDF Editor</span></button>
-<button class=app aria-label='Lexicon' aria-pressed=false data-show=4 data-short='Lexicon' data-platform='Android' data-stack='Kotlin, Jetpack Compose, Room' data-description='Listen to a word and type it from memory. Lexicon highlights the letters that need another try and saves difficult words for review.'><img alt='' width=52 height=52 src='media/Lexicon.webp'><span>Lexicon</span></button>
-<button class=app aria-label='English Dictation Offline' aria-pressed=false data-show=5 data-short='Dictation' data-platform='iOS & Android' data-stack='SwiftUI, Kotlin' data-description='Practice English without a connection. Replay a sentence, type what you heard and compare it with the original word by word.'><img alt='' width=52 height=52 src='media/EnglishDictationOffline.webp'><span>Dictation</span></button>
+<button class=app aria-label='MOVA' aria-pressed=true data-show=0 data-short='MOVA' data-platform='iOS & Android' data-stack='SwiftUI, Kotlin, Metal' data-play='com.stackattack.mova' data-apple='' data-description='A strength coach for home workouts. Rotate the 3D coach to check your form, see which muscles are working, or follow one of 221 guided sessions.'><img alt='' width=52 height=52 src='media/MOVA.webp'><span>MOVA</span></button>
+<button class=app aria-label='MINDCRAFT' aria-pressed=false data-show=1 data-short='MINDCRAFT' data-platform='iOS & Android' data-stack='JavaScript, Kotlin, Swift' data-play='com.stackattack.mindcraft' data-apple='6846412581' data-description='360 activities for memory, logic, focus and spatial reasoning. Unfold a cube, choose the matching faces and track your progress offline.'><img alt='' width=52 height=52 src='media/MINDCRAFT.webp'><span>MINDCRAFT</span></button>
+<button class=app aria-label='NanoCV' aria-pressed=false data-show=2 data-short='NanoCV' data-platform='iOS & Android' data-stack='SwiftUI, Kotlin' data-play='com.nanocv.app' data-apple='6846566234' data-description='Build a résumé on a phone with 60 templates. Paste a job description and see which skills the résumé already mentions.'><img alt='' width=52 height=52 src='media/NanoCV.webp'><span>NanoCV</span></button>
+<button class=app aria-label='PDF Editor Offline' aria-pressed=false data-show=3 data-short='PDF Editor' data-platform='iOS & Android' data-stack='Rust, SwiftUI, Kotlin' data-play='com.stackattack.localpdf' data-apple='6836254151' data-description='Edit text, sign a document or rearrange pages. A local Rust engine handles PDF edits on iPhone so the file stays on the device.'><img alt='' width=52 height=52 src='media/PDFEditorOffline.webp'><span>PDF Editor</span></button>
+<button class=app aria-label='Lexicon' aria-pressed=false data-show=4 data-short='Lexicon' data-platform='Android' data-stack='Kotlin, Jetpack Compose, Room' data-play='com.stackattack.lexicon' data-apple='' data-description='Listen to a word and type it from memory, in six languages. Lexicon highlights the letters that need another try and saves difficult words for review.'><img alt='' width=52 height=52 src='media/Lexicon.webp'><span>Lexicon</span></button>
+<button class=app aria-label='English Dictation Offline' aria-pressed=false data-show=5 data-short='Dictation' data-platform='iOS & Android' data-stack='SwiftUI, Kotlin' data-play='com.stackattack.audiodictation' data-apple='6826295586' data-description='934 English lessons and 5,001 recorded sentences, all available offline. Type or handwrite what you heard, then compare it word by word.'><img alt='' width=52 height=52 src='media/EnglishDictationOffline.webp'><span>Dictation</span></button>
 </div>
 <div class="showcase">
 <div class="details">
 <div aria-live="polite" aria-atomic="true">
-<h3>MOVA</h3><p>A strength coach for home workouts. Pick an exercise, rotate the 3D coach to check your form and see which muscles the movement works.</p><div class=tech><span class=platform>iOS & Android</span><span class=stack>SwiftUI, Kotlin, Metal</span></div></div>
+<h3>MOVA</h3><p>A strength coach for home workouts. Rotate the 3D coach to check your form, see which muscles are working, or follow one of 221 guided sessions.</p><div class=tech><span class=platform>iOS & Android</span><span class=stack>SwiftUI, Kotlin, Metal</span></div></div>
 <button class="action" id="inspect" aria-haspopup="dialog"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg><span>Play demo</span></button>
+<div class="stores"><a class="link" data-store="apple" hidden>App Store <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a><a class="link" data-store="play" href="https://play.google.com/store/apps/details?id=com.stackattack.mova">Google Play <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a></div>
 </div>
 <div class="preview">
 <button class="device" aria-haspopup="dialog"><img class="phone" width="660" height="1434" src="media/screens/0.webp" alt="Exercise library"></button>
 <button class="device" aria-haspopup="dialog"><img class="phone" width="660" height="1434" src="media/screens/1.webp" alt="Band row demonstration"></button>
 </div>
+</div>
+<div class="published">
+<h3>Seven apps on Google Play, four on the App Store</h3>
+<div><p>I take an app from the first screen to the store listing: SwiftUI and Jetpack Compose interfaces, offline storage, text and handwriting recognition on the device, 3D in Metal, one-time purchases, translations and updates.</p>
+<div class="stores"><a class="link" href="https://apps.apple.com/us/developer/othmane-blial/id6826295588">App Store profile <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class="link" href="https://play.google.com/store/apps/developer?id=Stack+Attack">Google Play profile <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class="link" href="https://play.google.com/store/apps/details?id=com.stackattack.audiodictationes">Spanish dictation app <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a></div></div>
 </div>
 </section>
 <dialog aria-label="App screenshots">
@@ -391,23 +449,37 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
 <button aria-label="Next screen"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#next"/></svg></button>
 </div></dialog>
 <section id="source"><div class="wrap">
-<div class="section-title"><h2>GitHub projects</h2><a href="#archive" class="link">Browse all 21 projects <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a></div>
+<div class="section-title"><h2>GitHub projects</h2><a href="#archive" class="link">Browse all 23 projects <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a></div>
+<p class="lead">738 stars and 133 forks across my public repositories. Each light on the meter is about ten stars, counted in December 2026.</p>
+<ul class="meter">
+<li><a href='https://github.com/OthmaneBlial/MobaRust' style='--n:25'><span class=level></span><strong>MobaRust</strong><small>246 stars</small></a></li>
+<li><a href='https://github.com/OthmaneBlial/awesome-openclaw-examples' style='--n:12'><span class=level></span><strong>OpenClaw Examples</strong><small>120 stars</small></a></li>
+<li><a href='https://github.com/OthmaneBlial/FreeComputerUse' style='--n:7'><span class=level></span><strong>FreeComputerUse</strong><small>74 stars</small></a></li>
+<li><a href='https://github.com/OthmaneBlial/Regex-For-Humans' style='--n:4'><span class=level></span><strong>Regex for Humans</strong><small>42 stars</small></a></li>
+<li><a href='https://github.com/OthmaneBlial/rustframe' style='--n:3'><span class=level></span><strong>RustFrame</strong><small>27 stars</small></a></li>
+<li><a href='https://github.com/OthmaneBlial/lightclaw' style='--n:2'><span class=level></span><strong>LightClaw</strong><small>22 stars</small></a></li>
+<li><a href='https://github.com/OthmaneBlial/pdf-editor-offline' style='--n:2'><span class=level></span><strong>PDF Editor Offline</strong><small>19 stars</small></a></li>
+<li><a href='https://github.com/OthmaneBlial/term_mcp_deepseek' style='--n:2'><span class=level></span><strong>Term MCP</strong><small>17 stars</small></a></li>
+<li><a href='https://github.com/OthmaneBlial/universe' style='--n:2'><span class=level></span><strong>UNIVERSE</strong><small>16 stars</small></a></li>
+</ul>
 <div class="featured">
-<a href='https://github.com/OthmaneBlial/MobaRust'><img loading=lazy width=1400 height=752 alt='' src='media/MobaRust.webp'><div><h3>MobaRust</h3><p>Connect to a server, run commands and move files in one desktop workspace.</p><span class=link>View on GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></span></div></a>
-<a href='https://github.com/OthmaneBlial/Regex-For-Humans'><img loading=lazy width=1400 height=609 alt='' src='media/Regex-For-Humans.webp'><div><h3>Regex for Humans</h3><p>Read a pattern in plain English and see how a single character changes the match.</p><span class=link>View on GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></span></div></a>
-<a href='https://github.com/OthmaneBlial/rustframe'><img loading=lazy width=1400 height=780 alt='' src='media/rustframe.webp'><div><h3>rustframe</h3><p>Build desktop tools with TypeScript and SQLite. Research Desk shows how to search and review local documents.</p><span class=link>View on GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></span></div></a>
+<a href='https://github.com/OthmaneBlial/MobaRust'><img loading=lazy width=1400 height=752 alt='' src='media/MobaRust.webp'><div><h3>MobaRust</h3><p>A free alternative to MobaXterm for macOS, Windows and Linux. Open SSH sessions, move files and manage tunnels in one desktop app.</p><p class=proof>246 stars, 33 releases, 2,800+ installer downloads</p><span class=link>View on GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></span></div></a>
+<a href='https://github.com/OthmaneBlial/FreeComputerUse'><img loading=lazy width=1400 height=788 alt='' src='media/FreeComputerUse.webp'><div><h3>FreeComputerUse</h3><p>A browser agent you teach once. It replays the task on your computer with no model calls, and repairs only the step that changed.</p><p class=proof>74 stars, 5,400+ npm downloads</p><span class=link>View on GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></span></div></a>
+<a href='https://github.com/OthmaneBlial/Regex-For-Humans'><img loading=lazy width=1400 height=609 alt='' src='media/Regex-For-Humans.webp'><div><h3>Regex for Humans</h3><p>Read a pattern in plain English and see how a single character changes the match.</p><p class=proof>42 stars, 3,000+ npm downloads</p><span class=link>View on GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></span></div></a>
+<a href='https://github.com/OthmaneBlial/rustframe'><img loading=lazy width=1400 height=780 alt='' src='media/rustframe.webp'><div><h3>RustFrame</h3><p>Build desktop tools with TypeScript and SQLite. Research Desk shows how to search and review local documents.</p><p class=proof>27 stars, 4 releases</p><span class=link>View on GitHub <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></span></div></a>
 </div></div></section>
 <section class="wrap" id="archive">
 <div class="section-title"><h2 tabindex="-1">Project archive</h2>
 <label class="tools row"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search projects or languages" placeholder="Find a project or language"></label></div>
 <div id="repos">
-<a class=repo href='https://github.com/OthmaneBlial/FreeComputerUse'><strong>FreeComputerUse</strong><p>A browser agent that uses Playwright to carry out tasks.</p><small>TypeScript</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
-<a class=repo href='https://github.com/OthmaneBlial/awesome-openclaw-examples'><strong>awesome-openclaw-examples</strong><p>A collection of runnable OpenClaw workflows.</p><small>HTML</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
-<a class=repo href='https://github.com/OthmaneBlial/lightclaw'><strong>lightclaw</strong><p>Review plans and follow local coding tasks from a phone.</p><small>Python</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
-<a class=repo href='https://github.com/OthmaneBlial/pdf-editor-offline'><strong>pdf-editor-offline</strong><p>Search, organize and edit PDF files locally.</p><small>Rust</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
-<a class=repo href='https://github.com/OthmaneBlial/universe'><strong>universe</strong><p>Experiments in running software across platforms.</p><small>Zig</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class=repo href='https://github.com/OthmaneBlial/awesome-openclaw-examples'><strong>awesome-openclaw-examples</strong><p>300 AI agent workflows, each with a prompt, a KPI and security notes.</p><small>HTML</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class=repo href='https://github.com/OthmaneBlial/lightclaw'><strong>lightclaw</strong><p>Approve plans and follow local coding agents from a phone.</p><small>Python</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class=repo href='https://github.com/OthmaneBlial/pdf-editor-offline'><strong>pdf-editor-offline</strong><p>Edit, redact, sign and search PDF files without uploading them.</p><small>Rust</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class=repo href='https://github.com/OthmaneBlial/term_mcp_deepseek'><strong>term_mcp_deepseek</strong><p>Approve terminal commands before an AI agent runs them.</p><small>Python</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class=repo href='https://github.com/OthmaneBlial/universe'><strong>universe</strong><p>Run Linux programs on a Mac with a custom CPU engine.</p><small>Zig</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <a class=repo href='https://github.com/OthmaneBlial/rustdroid'><strong>rustdroid</strong><p>Inspect an Android build before starting UI tests.</p><small>Rust</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <a class=repo href='https://github.com/OthmaneBlial/noOS'><strong>noOS</strong><p>A BIOS-booted x86 operating system with its own shell.</p><small>Assembly</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class=repo href='https://github.com/OthmaneBlial/droidless'><strong>droidless</strong><p>Run Android apps on a desktop without an emulator.</p><small>Rust</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <a class=repo href='https://github.com/OthmaneBlial/Rift'><strong>Rift</strong><p>Run lightweight containers on macOS.</p><small>Zig</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <a class=repo href='https://github.com/OthmaneBlial/klyndb'><strong>klyndb</strong><p>A desktop client for working with SQL databases.</p><small>Rust</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <a class=repo href='https://github.com/OthmaneBlial/pyffmpegcore'><strong>pyffmpegcore</strong><p>Preview FFmpeg commands and verify the resulting media.</p><small>Python</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
@@ -419,7 +491,8 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
 <a class=repo href='https://github.com/OthmaneBlial/audio-capture'><strong>audio-capture</strong><p>Record and transcribe speech on the desktop.</p><small>Rust</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <a class=repo href='https://github.com/OthmaneBlial/docsmaker'><strong>docsmaker</strong><p>Turn Markdown documentation into a static HTML site.</p><small>Python</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <a class=repo href='https://github.com/OthmaneBlial/React-File-Uploader'><strong>React-File-Uploader</strong><p>Preview files before uploading them in React.</p><small>JavaScript</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
-<a class=repo href='https://github.com/OthmaneBlial/MobaRust'><strong>MobaRust</strong><p>Connect to a server, run commands and move files in one desktop workspace.</p><small>Rust</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class=repo href='https://github.com/OthmaneBlial/MobaRust'><strong>MobaRust</strong><p>A free alternative to MobaXterm for macOS, Windows and Linux. Open SSH sessions, move files and manage tunnels in one desktop app.</p><small>Rust</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class=repo href='https://github.com/OthmaneBlial/FreeComputerUse'><strong>FreeComputerUse</strong><p>A browser agent you teach once. It replays the task on your computer with no model calls, and repairs only the step that changed.</p><small>TypeScript</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <a class=repo href='https://github.com/OthmaneBlial/Regex-For-Humans'><strong>Regex-For-Humans</strong><p>Read a pattern in plain English and see how a single character changes the match.</p><small>JavaScript</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <a class=repo href='https://github.com/OthmaneBlial/rustframe'><strong>rustframe</strong><p>Build desktop tools with TypeScript and SQLite. Research Desk shows how to search and review local documents.</p><small>Rust</small><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 </div>
@@ -427,20 +500,41 @@ footer p{font-size:clamp(1.1rem,1.55vw,1.68rem);max-width:46ch;margin-top:clamp(
 <span id="status" role="status"></span>
 <button class="action" id="more" aria-controls="repos" aria-expanded="false" hidden>Show all projects</button>
 </div></section>
+<section id="experience"><div class="wrap">
+<div class="section-title"><h2>Experience</h2><p>12 years in healthcare, travel, e-commerce and HR</p></div>
+<div class="axis" aria-hidden="true"><div><span>2014</span><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div></div>
+<ol class="jobs">
+<li><div><h3>Besteam</h3><p>Senior Java backend engineer, Paris</p></div><div><p>Java 17 and Spring Boot services for health and HR portals.</p><small>Dec 2024 – now</small></div><div class=lane aria-hidden=true><span style='--from:131;--for:25'></span></div></li>
+<li><div><h3>Club Med</h3><p>Senior front-end engineer, Paris</p></div><div><p>React and Next.js for the B2C and B2B booking engine.</p><small>Nov 2020 – Aug 2024</small></div><div class=lane aria-hidden=true><span style='--from:82;--for:46'></span></div></li>
+<li><div><h3>Medscape</h3><p>Senior full-stack engineer, Paris</p></div><div><p>Secure Spring Boot APIs and a Vue.js redesign for a medical platform.</p><small>May 2019 – Sep 2020</small></div><div class=lane aria-hidden=true><span style='--from:64;--for:17'></span></div></li>
+<li><div><h3>HSE24</h3><p>Senior full-stack engineer, Munich</p></div><div><p>Java services and React screens for a live shopping channel.</p><small>Feb 2018 – Apr 2019</small></div><div class=lane aria-hidden=true><span style='--from:49;--for:15'></span></div></li>
+<li><div><h3>Intellcap</h3><p>Full-stack engineer, Rabat</p></div><div><p>Live weather, water and energy data on web and mobile.</p><small>Jul 2017 – Jan 2018</small></div><div class=lane aria-hidden=true><span style='--from:42;--for:7'></span></div></li>
+<li><div><h3>Covalue</h3><p>Java backend engineer, Rabat</p></div><div><p>Java EE and Spring back ends for business applications.</p><small>Jan 2016 – Jun 2017</small></div><div class=lane aria-hidden=true><span style='--from:24;--for:18'></span></div></li>
+<li><div><h3>Freelance</h3><p>Java backend engineer, Rabat</p></div><div><p>Custom Java applications for small and medium-sized companies.</p><small>Jun 2014 – Dec 2015</small></div><div class=lane aria-hidden=true><span style='--from:5;--for:19'></span></div></li>
+</ol>
+<dl class="skills">
+<div><dt>Backend</dt><dd>Java 8 to 17, Spring Boot, Spring Security, Hibernate, REST, GraphQL</dd></div>
+<div><dt>Front end</dt><dd>React, Next.js, Vue.js, TypeScript, Redux</dd></div>
+<div><dt>Mobile</dt><dd>Swift, SwiftUI, Kotlin, Jetpack Compose, Metal</dd></div>
+<div><dt>Data and delivery</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Docker, AWS, Jenkins, GitLab CI</dd></div>
+<div><dt>AI tooling</dt><dd>Claude Code, Codex, MCP servers, RAG, agent workflows</dd></div>
+<div><dt>Education</dt><dd>Engineering degree in computer science and networks, ENSA Tangier, 2014</dd></div>
+</dl>
+</div></section>
 <section id="about" class="wrap">
 <img src="media/keycaps.webp" loading="lazy" alt="" width="1632" height="1360">
 <div>
 <h2>About me</h2>
-<p>I’m Othmane BLIAL, a senior full-stack engineer based in Paris. I build native apps for iPhone and Android. I also make desktop tools in Rust and web apps in JavaScript and TypeScript.</p>
+<p>I’m Othmane BLIAL, a senior full-stack engineer based in Paris. I have worked with Java and Spring since 2014, and with React and Vue on large consumer sites. I also build native apps for iPhone and Android, and desktop tools in Rust.</p>
 <p>I care about what still works in airplane mode. In PDF Editor Offline, a Rust engine edits files right on the iPhone. In Lexicon, learners can practice spelling on Android without a connection.</p>
-<a class="link" href="#contact">Discuss an app <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a>
+<a class="link" href="#contact">Discuss a project <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></a>
 </div></section>
 </main>
 <footer id="contact"><div class="wrap">
 <h2 aria-label="Let’s talk"><svg aria-hidden='true' viewBox='0 0 426 154' fill='currentColor' fill-rule='evenodd'><path transform='translate(0)' d='M0 0H35V122H84V154H0Z'/><path transform='translate(91)' d='M0 0H86V31H35V61H79V91H35V123H86V154H0Z'/><path transform='translate(184)' d='M0 0H94V32H65V154H29V32H0Z'/><path transform='translate(285)' d='M0 0H35V32L19 60H2L11 35H0Z'/><path transform='translate(327)' d='M0 33Q0 0 34 0H65Q99 0 99 33V51H64V40Q64 31 55 31H44Q35 31 35 40V48Q35 57 45 60L71 67Q99 74 99 103V121Q99 154 65 154H34Q0 154 0 121V102H35V114Q35 123 44 123H55Q64 123 64 114V105Q64 97 55 94L27 86Q0 79 0 53Z'/></svg><svg aria-hidden='true' viewBox='0 0 419 154' fill='currentColor' fill-rule='evenodd'><path transform='translate(0)' d='M0 0H94V32H65V154H29V32H0Z'/><path transform='translate(101)' d='M0 154L30 0H84L114 154H78L74 127H40L36 154ZM45 98H69L57 29Z'/><path transform='translate(222)' d='M0 0H35V122H84V154H0Z'/><path transform='translate(313)' d='M0 0H35V59L67 0H105L66 71L106 154H66L42 101L35 114V154H0Z'/></svg></h2>
-<p>Have an app in mind? Tell me who it’s for and what they need to do. A rough sketch is welcome.</p>
+<p>Have an app in mind, or need a senior Java and full-stack engineer? Tell me who it’s for and what they need to do. I work remotely and part-time.</p>
 <div class="contact-row">
-<a class="email" href="mailto:blial.othmane@gmail.com?subject=App%20project">blial.othmane@gmail.com <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
+<a class="email" href="mailto:blial.othmane@gmail.com?subject=Project">blial.othmane@gmail.com <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></a>
 <button id="copy" class="action" hidden><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span aria-live="polite">Copy email</span></button>
 </div>
 <div class="footer"><a class="identity" href="#top" aria-label="Othmane BLIAL home"><svg class="mark" aria-hidden="true" viewBox="0 0 58 45"><path fill="currentColor" d="M0 16h8v13H0zM12 7h8v31h-8zM24 0h8v45h-8zM36 9h8v27h-8zM48 15h8v15h-8z"/></svg></a>
@@ -668,6 +762,11 @@ async function select(n){
   document.querySelector('.platform').textContent=data.platform;
   document.querySelector('.stack').textContent=data.stack;
   document.querySelector('.details p').textContent=data.description;
+  for(const link of document.querySelectorAll('[data-store]')){
+    const id=data[link.dataset.store];
+    link.hidden=!id;
+    link.href=(link.dataset.store==='play'?'https://play.google.com/store/apps/details?id=':'https://apps.apple.com/app/id')+id;
+  }
   document.querySelector('.step span').textContent='0'+(selected+1)+' / 0'+apps.length;
   document.querySelector('.open-app .target').textContent=data.short;
   face.setAttribute('aria-label','View '+name);
