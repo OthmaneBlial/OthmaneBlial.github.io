@@ -639,7 +639,7 @@ cout<<R"HTML(</dl>
 </main>
 <footer id="contact"><div class="wrap">
 <h2 aria-label="Let’s talk">)HTML";word("LET'S");word("TALK");cout<<R"HTML(</h2>
-<p>Have an app in mind, or need a senior Java and full-stack engineer? Tell me who it’s for and what they need to do. I work remotely and part-time.</p>
+<p>Have an app in mind, or need a senior Java and full-stack engineer? Tell me who it’s for and what they need to do. I work remotely.</p>
 <div class="contact-row">
 <a class="email" href="mailto:blial.othmane@gmail.com?subject=Project">blial.othmane@gmail.com )HTML"<<arrow<<R"HTML(</a>
 <button id="copy" class="action" hidden><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span aria-live="polite">Copy email</span></button>
