@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regex asterisk and plus sign: zero or more, one or more</title>
+  <meta name="description" content="Both repeat the piece just before them. * means zero or more times, + means one or more times. Neither one stands for “anything” alone.">
+  <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/syntax/star-plus/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Regex For Humans">
+  <meta property="og:title" content="Regex asterisk and plus sign: zero or more, one or more">
+  <meta property="og:description" content="Both repeat the piece just before them. * means zero or more times, + means one or more times. Neither one stands for “anything” alone.">
+  <meta property="og:url" content="https://othmaneblial.github.io/Regex-For-Humans/syntax/star-plus/">
+  <meta property="og:image" content="https://othmaneblial.github.io/Regex-For-Humans/assets/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A regex in color fields above the text that it matches. The dot took a dash.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preload" href="../../workshop/web/assets/recursive-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../workshop/web/base.css?v=82723c3f869a">
+  <link rel="stylesheet" href="../../workshop/web/site.css?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/page.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/fixtures.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/read.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/flavors.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/regex-to-rules.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/ast.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/diagnostics.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/display.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/flags.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/parser.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/limits.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/reading-words.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/wording.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/traps.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/unwrap.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/regex-literal.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/python-regex.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/expectations.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/live-reader.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/speed.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/race.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/samples.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/trace.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/paint.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/run-job.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/star.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/workspace-entry.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/index.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/compiler.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/explain.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/analyze.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/diagram.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/edit-group.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/export.js?v=82723c3f869a">
+  <script src="../../theme.js"></script>
+  <script type="module" src="../../workshop/web/page.js?v=82723c3f869a"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Regex For Humans","item":"https://othmaneblial.github.io/Regex-For-Humans/"},{"@type":"ListItem","position":2,"name":"What do * and + mean in a regex?","item":"https://othmaneblial.github.io/Regex-For-Humans/syntax/star-plus/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../" aria-label="Regex For Humans, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mark-wall" d="M0 0h6v32H0z"/><path fill="#5aa5ff" d="M6 0h11v32H6z"/><path fill="#ffd21f" d="M17 0h5v32h-5z"/><path fill="#ff7557" d="M22 0h10v32H22z"/></svg><span><b>Regex</b> For Humans</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../workshop/">Workshop</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../cheat-sheet/">Cheat sheet</a>
+      <a href="../../#install">Install</a>
+      <a href="https://github.com/OthmaneBlial/Regex-For-Humans">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9"/></svg></button>
+  </header>
+  <main id="main">
+    <div class="opening small">
+      <h1>What do * and + mean in a regex?</h1>
+      <p>Both repeat the piece just before them. * means zero or more times, + means one or more times. Neither one stands for “anything” alone.</p>
+    </div>
+    <section class="reader" data-follow="" aria-label="Regex reader">
+      <div class="reader-regex">
+        <label class="reader-label" for="regex">Your regex</label>
+        <div class="field" data-lines="1" data-whole style="--n:8"><pre class="paint" aria-hidden="true" dir="ltr"><span data-c="a" data-p="0">^</span><span data-c="1" data-p="1">g</span><span data-c="2" data-p="2">o+</span><span data-c="3" data-p="3">gle</span><span data-c="a" data-p="4">$</span>&#8203;</pre><textarea id="regex" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" dir="ltr" rows="1" disabled>^go+gle$</textarea></div>
+      </div>
+      <div class="reader-bar">
+        <label>Written for <select class="reader-flavor" disabled><option value="auto">Detect automatically</option></select></label>
+        <span class="reader-detected"></span>
+        <span class="end"><button type="button" class="button quiet copy-link" disabled>Copy link</button><a class="button quiet open-workshop" href="../../workshop/">Open in the workshop</a></span>
+      </div>
+      <div class="reader-answer">
+        <p class="sentence" data-size="l" role="status"><span data-c="a" data-p="0">The whole text must be</span> <span data-c="1" data-p="1">&quot;g&quot;</span>, then <span data-c="2" data-p="2">one or more of &quot;o&quot;</span>, then <span data-c="3" data-p="3">&quot;gle&quot;</span>.</p>
+        <ul class="reader-notes" aria-label="What to look at"><li class="quiet" data-note="speed-ok"><p>No slow text found: 5 attacks tried, up to 25,000 characters. This is a test, not a proof.</p></li></ul>
+      </div>
+      <div class="reader-text">
+        <label class="reader-label" for="regex-text">Try a text</label>
+        <div class="field" data-lines="1" style="--n:9"><pre class="paint" aria-hidden="true" dir="ltr"><span data-c="1" data-p="1">g</span><span data-c="2" data-p="2">ooooo</span><span data-c="3" data-p="3">gle</span>&#8203;</pre><textarea id="regex-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" dir="ltr" rows="1" disabled>gooooogle</textarea></div>
+        <p class="verdict" role="status" data-state="yes">The whole text matches</p>
+        <div class="reader-tries"><p><span>Takes</span><button class="chip" type="button"><code dir="ltr">gogle</code></button><button class="chip" type="button"><code dir="ltr">google</code></button><button class="chip" type="button"><code dir="ltr">gooogle</code></button></p><p><span>Refuses</span><button class="chip" type="button"><code dir="ltr">oogle</code></button><button class="chip" type="button"><code dir="ltr">GOGLE</code></button><button class="chip" type="button"><code dir="ltr">goole</code></button></p></div>
+      </div>
+      <details class="reader-detail" open>
+        <summary>Part by part</summary>
+        <ol class="reader-parts"><li><code dir="ltr"><span data-c="a" data-p="0">^</span></code><span>the start of the text</span></li><li><code dir="ltr"><span data-c="1" data-p="1">g</span></code><span>&quot;g&quot;</span></li><li><code dir="ltr"><span data-c="2" data-p="2">o+</span></code><span>one or more of &quot;o&quot;</span></li><li><code dir="ltr"><span data-c="3" data-p="3">gle</span></code><span>&quot;gle&quot;</span></li><li><code dir="ltr"><span data-c="a" data-p="4">$</span></code><span>the end of the text</span></li></ol>
+      </details>
+    </section>
+    <section aria-labelledby="examples-title"><div class="section-title"><h2 id="examples-title">Examples</h2><p>Choose one to open it above.</p></div><ol class="example-list"><li><a class="example" href="../../#read=%7B%22pattern%22%3A%22%5Elo*l%24%22%2C%22text%22%3A%22ll%22%7D"><code dir="ltr"><span data-c="a" data-p="0">^</span><span data-c="1" data-p="1">l</span><span data-c="2" data-p="2">o*</span><span data-c="3" data-p="3">l</span><span data-c="a" data-p="4">$</span></code></a><p class="says"><span data-c="a" data-p="0">The whole text must be</span> <span data-c="1" data-p="1">&quot;l&quot;</span>, then <span data-c="2" data-p="2">zero or more of &quot;o&quot;</span>, then <span data-c="3" data-p="3">&quot;l&quot;</span>.</p><p class="tries"><span>Takes</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5Elo*l%24%22%2C%22text%22%3A%22ll%22%7D"><code dir="ltr">&quot;ll&quot;</code></a></p><p class="tries"><span>Refuses</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5Elo*l%24%22%2C%22text%22%3A%22lal%22%7D"><code dir="ltr">&quot;lal&quot;</code></a></p></li>
+<li><a class="example" href="../../#read=%7B%22pattern%22%3A%22%5Elo%2Bl%24%22%2C%22text%22%3A%22loool%22%7D"><code dir="ltr"><span data-c="a" data-p="0">^</span><span data-c="1" data-p="1">l</span><span data-c="2" data-p="2">o+</span><span data-c="3" data-p="3">l</span><span data-c="a" data-p="4">$</span></code></a><p class="says"><span data-c="a" data-p="0">The whole text must be</span> <span data-c="1" data-p="1">&quot;l&quot;</span>, then <span data-c="2" data-p="2">one or more of &quot;o&quot;</span>, then <span data-c="3" data-p="3">&quot;l&quot;</span>.</p><p class="tries"><span>Takes</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5Elo%2Bl%24%22%2C%22text%22%3A%22loool%22%7D"><code dir="ltr">&quot;loool&quot;</code></a></p><p class="tries"><span>Refuses</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5Elo%2Bl%24%22%2C%22text%22%3A%22ll%22%7D"><code dir="ltr">&quot;ll&quot;</code></a></p></li>
+<li><a class="example" href="../../#read=%7B%22pattern%22%3A%22%5E(%3F%3Aha)%2B%24%22%2C%22text%22%3A%22hahaha%22%7D"><code dir="ltr"><span data-c="a" data-p="0">^</span><span data-c="s" data-p="1">(?:</span><span data-c="1" data-p="2">ha</span><span data-c="s" data-p="3">)+</span><span data-c="a" data-p="4">$</span></code></a><p class="says"><span data-c="a" data-p="0">The whole text must be</span> <span data-c="1" data-p="2">&quot;ha&quot;</span>, repeated one or more times.</p><p class="tries"><span>Takes</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E(%3F%3Aha)%2B%24%22%2C%22text%22%3A%22hahaha%22%7D"><code dir="ltr">&quot;hahaha&quot;</code></a></p><p class="tries"><span>Refuses</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E(%3F%3Aha)%2B%24%22%2C%22text%22%3A%22hah%22%7D"><code dir="ltr">&quot;hah&quot;</code></a></p></li>
+<li><a class="example" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%2B%24%22%2C%22text%22%3A%2242%22%7D"><code dir="ltr"><span data-c="a" data-p="0">^</span><span data-c="1" data-p="1">\d+</span><span data-c="a" data-p="2">$</span></code></a><p class="says"><span data-c="a" data-p="0">The whole text must be</span> <span data-c="1" data-p="1">one or more digits</span>.</p><p class="tries"><span>Takes</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%2B%24%22%2C%22text%22%3A%2242%22%7D"><code dir="ltr">&quot;42&quot;</code></a></p><p class="tries"><span>Refuses</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%2B%24%22%2C%22text%22%3A%22%22%7D"><code dir="ltr">an empty text</code></a></p></li>
+<li><a class="example" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cw%7B2%2C%7D%24%22%2C%22text%22%3A%22ok%22%7D"><code dir="ltr"><span data-c="a" data-p="0">^</span><span data-c="1" data-p="1">\w{2,}</span><span data-c="a" data-p="2">$</span></code></a><p class="says"><span data-c="a" data-p="0">The whole text must be</span> <span data-c="1" data-p="1">2 or more word characters (a–z, A–Z, 0–9 or _)</span>.</p><p class="tries"><span>Takes</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cw%7B2%2C%7D%24%22%2C%22text%22%3A%22ok%22%7D"><code dir="ltr">&quot;ok&quot;</code></a></p><p class="tries"><span>Refuses</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cw%7B2%2C%7D%24%22%2C%22text%22%3A%22k%22%7D"><code dir="ltr">&quot;k&quot;</code></a></p></li></ol></section>
+    
+    <section class="article">
+        <h2>They repeat one piece</h2>
+        <p>In <code dir="ltr">ab+</code> only the <code dir="ltr">b</code> repeats. Use a group, <code dir="ltr">(?:ab)+</code>, to repeat both letters.</p>
+        <h2>Exact counts</h2>
+        <p><code dir="ltr">{3}</code> is exactly three times, <code dir="ltr">{2,}</code> is two or more, <code dir="ltr">{2,5}</code> is from two to five. That is how to write “at least 2 characters”: <code dir="ltr">.{2,}</code>.</p>
+        <h2>They take as much as they can</h2>
+        <p><code dir="ltr">&quot;.*&quot;</code> on <code dir="ltr">&quot;a&quot; and &quot;b&quot;</code> takes everything from the first quote to the last. Add <code dir="ltr">?</code> for the shortest match, or say what is allowed: <code dir="ltr">&quot;[^&quot;]*&quot;</code>.</p>
+        <h2>Repeats inside repeats can hang</h2>
+        <p><code dir="ltr">(\w+)+$</code> can freeze a server on a short text. The reader tries such texts on your regex and tells you.</p>
+    </section>
+    <nav class="related" aria-labelledby="related-title"><h2 id="related-title">Read next</h2><ul><li><a href="../../syntax/lazy/">What does .*? mean in a regex?</a></li><li><a href="../../syntax/question-mark/">What does ? mean in a regex?</a></li><li><a href="../../redos-checker/">ReDoS checker: find the text that hangs your regex</a></li></ul></nav>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="More pages">
+      <div><h2>Look up</h2><ul><li><a href="../../cheat-sheet/">Regex cheat sheet</a></li><li><a href="../../cheat-sheet/python/">Python cheat sheet</a></li><li><a href="../../recipes.html">Regex recipes</a></li><li><a href="../../syntax/metacharacters/">Metacharacters</a></li><li><a href="../../syntax/dot/">Wildcard</a></li><li><a href="../../syntax/lookahead/">Lookahead</a></li></ul></div>
+      <div><h2>By language</h2><ul><li><a href="../../python-regex-tester/">Python</a></li><li><a href="../../javascript-regex-tester/">JavaScript</a></li><li><a href="../../java-regex-tester/">Java</a></li><li><a href="../../csharp-regex-tester/">C#</a></li><li><a href="../../php-regex-tester/">PHP</a></li><li><a href="../../go-regex-tester/">Go</a></li><li><a href="../../ruby-regex-tester/">Ruby</a></li><li><a href="../../rust-regex-tester/">Rust</a></li></ul></div>
+      <div><h2>Tools</h2><ul><li><a href="../../workshop/">Workshop</a></li><li><a href="../../regex-to-english/">Regex to English</a></li><li><a href="../../regex-visualizer/">Regex visualizer</a></li><li><a href="../../redos-checker/">ReDoS checker</a></li><li><a href="../../regex101-alternative/">Compared with regex101</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans">Source on GitHub</a></li><li><a href="https://www.npmjs.com/package/regex-for-humans">npm package</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/MCP.md">MCP server</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/CLI.md">Command line</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/issues/new/choose">Report a wrong reading</a></li></ul></div>
+    </nav>
+    <p>MIT licensed. No AI at runtime, no tracking. Your regex stays in your browser.</p>
+    <p class="readmes">README in <a lang="en" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/README.md">English</a> <a lang="zh-CN" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.zh-CN.md">简体中文</a> <a lang="es" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.es.md">Español</a> <a lang="fr" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.fr.md">Français</a> <a lang="pt-BR" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.pt-BR.md">Português</a> <a lang="ja" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ja.md">日本語</a> <a lang="de" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.de.md">Deutsch</a> <a lang="hi" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.hi.md">हिन्दी</a> <a lang="ar" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ar.md">العربية</a> <a lang="ur" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ur.md">اردو</a></p>
+  </footer>
+</body>
+</html>

@@ -1,5 +1,5 @@
-import { escapeControls } from "../src/display.js?v=2ff762327c5b";
-import { LIMITS } from "../src/limits.js?v=2ff762327c5b";
+import { escapeControls } from "../src/display.js?v=82723c3f869a";
+import { LIMITS } from "../src/limits.js?v=82723c3f869a";
 
 /** One first-to-last changed region; retain line breaks and expose other controls.
  * @param {string} before

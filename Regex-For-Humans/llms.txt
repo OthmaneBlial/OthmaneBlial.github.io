@@ -1,23 +1,92 @@
 # Regex For Humans
 
-> Read a JavaScript regex in plain English, try it on examples, and edit supported patterns as deterministic rules. The browser runs tests on the device.
+> Reads a regex from JavaScript, Python, PHP (PCRE), Java, Go, C#, Ruby or Rust in plain English, tests it on texts, finds a text that makes it hang and compares two regexes. A parser and fixed rules write the words, not a language model. Everything runs on the user's device.
 
-## Start here
+## Use it from an agent
 
-- [Reader](https://othmaneblial.github.io/Regex-For-Humans/#playground): paste a regex with its original flags and add sample text.
-- [Workshop](https://othmaneblial.github.io/Regex-For-Humans/workshop/): edit rules, test matches, inspect captures and export to supported targets.
-- [Recipes and vocabulary](https://othmaneblial.github.io/Regex-For-Humans/recipes.html): browse examples and the rules that generate them.
-- [CLI guide](https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/CLI.md): use the terminal or machine-readable JSON.
-- [Rule reference](https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/LANGUAGE.md): rules, flags and engine export limits.
-- [Verification skill](https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/skills/verify-regex/SKILL.md): check a regex and report results after writing it.
+- MCP server, local, no account: `npx -y regex-for-humans --mcp`. Tools: explain_regex, test_regex, compare_regexes. Guide: https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/MCP.md
+- Terminal: `npx regex-for-humans '^\d{4}$' 2026`. Guide: https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/CLI.md
+- Library: `import { read, compile } from "regex-for-humans"`. No dependencies, MIT license.
+- Link to a reading: https://othmaneblial.github.io/Regex-For-Humans/#read= followed by URL-encoded JSON with "pattern" and "text", and "flavor" when the language is known.
 
-## Try it from a source checkout
+## Tools
 
-```sh
-node bin/regex-for-humans.js --regex '/^[A-Z]{2}-\d{4}$/' 'AB-2026'
-printf 'start\n3 digits\nend\n' | node bin/regex-for-humans.js --explain
-```
+- [Reader](https://othmaneblial.github.io/Regex-For-Humans/): paste a regex and read it.
+- [Workshop](https://othmaneblial.github.io/Regex-For-Humans/workshop/): tests, replacement, extraction, diagrams, export and short English rules that compile to a regex.
+- [Python regex tester and explainer](https://othmaneblial.github.io/Regex-For-Humans/python-regex-tester/): Paste a pattern or the whole re.compile line.
+- [JavaScript regex tester and explainer](https://othmaneblial.github.io/Regex-For-Humans/javascript-regex-tester/): Paste a regex literal or a new RegExp call.
+- [Java regex tester and explainer](https://othmaneblial.github.io/Regex-For-Humans/java-regex-tester/): Paste a pattern or the whole Pattern.compile line, double backslashes included.
+- [C# regex tester and explainer](https://othmaneblial.github.io/Regex-For-Humans/csharp-regex-tester/): Paste a pattern or a new Regex(@"…") line with its options.
+- [PHP regex tester and explainer](https://othmaneblial.github.io/Regex-For-Humans/php-regex-tester/): Paste a pattern with its delimiters, or the whole preg_match line.
+- [Go regex tester and explainer](https://othmaneblial.github.io/Regex-For-Humans/go-regex-tester/): Paste a pattern or the whole regexp.MustCompile line.
+- [Ruby regex tester and explainer](https://othmaneblial.github.io/Regex-For-Humans/ruby-regex-tester/): Paste a Ruby regex, with its slashes or not.
+- [Rust regex tester and explainer](https://othmaneblial.github.io/Regex-For-Humans/rust-regex-tester/): Paste a pattern or the whole Regex::new line.
+- [Regex to English translator](https://othmaneblial.github.io/Regex-For-Humans/regex-to-english/): Paste a regex and read it as one sentence, then part by part.
+- [Regex visualizer](https://othmaneblial.github.io/Regex-For-Humans/regex-visualizer/): Each part of the regex has a color.
+- [ReDoS checker: find the text that hangs your regex](https://othmaneblial.github.io/Regex-For-Humans/redos-checker/): Paste a regex.
+- [Regex For Humans and regex101: which one to use](https://othmaneblial.github.io/Regex-For-Humans/regex101-alternative/): Use regex101 to run a pattern in a build of the PHP, Python, Go or Java engine and follow a match step by step.
 
-`start` and `end` anchor the entire input. `3 digits` matches exactly three ASCII digits. Use `capture "id" { … }` for a named group and put each rule on its own line inside the block.
+## Symbols
 
-The source reads ordinary no-flag JavaScript patterns with their original matching behavior. Verify behavior in the target engine before using a generated export. Structural warnings identify review points, and match tests have runtime and input limits.
+- [What does the dot mean in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/dot/): The dot is the regex wildcard.
+- [How do I escape special characters in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/escape/): Put a backslash before the character.
+- [Regex metacharacters](https://othmaneblial.github.io/Regex-For-Humans/syntax/metacharacters/): Metacharacters are the symbols a regex does not read as plain text.
+- [What do ^ and $ mean in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/caret-dollar/): ^ is the start of the text and $ is the end.
+- [What do * and + mean in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/star-plus/): Both repeat the piece just before them.
+- [What does ? mean in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/question-mark/): After a piece, ? makes it optional: zero or one time.
+- [What does .*? mean in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/lazy/): .*? takes any text, as short as possible, and stops at the first place where the rest of the pattern fits.
+- [How do I match any character except one?](https://othmaneblial.github.io/Regex-For-Humans/syntax/not-character/): Put ^ first inside square brackets.
+- [How do I match a space or whitespace in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/whitespace/): \s takes one whitespace character: a space, a tab or a line break.
+- [What does \b mean in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/word-boundary/): \b is the edge of a word: the place between a letter, digit or underscore and anything else.
+- [How do I write OR in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/pipe/): The pipe | means OR.
+- [Do I need to escape a forward slash in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/slash/): The slash has no meaning inside a regex.
+- [How do I make a regex ignore case?](https://othmaneblial.github.io/Regex-For-Humans/syntax/case-insensitive/): Add the i flag after the pattern, as in /cat/i, or start the pattern with (?i) in Python, PHP, Go, Java, C#, Ruby and Rust.
+- [What does lookahead mean in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/lookahead/): A lookahead checks what comes next without taking it.
+- [What does (?:…) mean in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/non-capturing-group/): It groups pieces so that a repeat or a choice applies to all of them, and it does not save what they matched.
+- [How do named groups work in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/named-capture/): (?<name>…) saves what it matched under a name, so your code reads year instead of group 1.
+- [What does \1 mean in a regex?](https://othmaneblial.github.io/Regex-For-Humans/syntax/backreference/): \1 takes the same text that group 1 just took.
+
+## Problems
+
+- [How do I match text that does not contain a word?](https://othmaneblial.github.io/Regex-For-Humans/fix/regex-does-not-contain/): Use ^(?!.*word).*$.
+- [How do I match everything until a character?](https://othmaneblial.github.io/Regex-For-Humans/fix/regex-match-until/): Say what may not be there: ^[^:]* takes everything up to the first colon.
+- [How do I match an exact string with a regex?](https://othmaneblial.github.io/Regex-For-Humans/fix/regex-exact-match/): Put ^ before it and $ after it: ^cat$ takes cat and nothing else.
+- [Why does my regex match too much?](https://othmaneblial.github.io/Regex-For-Humans/fix/regex-matches-too-much/): Usually because .* takes as much as it can, or because the regex has no anchors and finds its text inside a longer one.
+- [Why does my regex work in the tester but not in my code?](https://othmaneblial.github.io/Regex-For-Humans/fix/regex-works-in-tester/): The tester and your code rarely run the same thing.
+- [Why does my regex accept the wrong character instead of a dot?](https://othmaneblial.github.io/Regex-For-Humans/fix/regex-dot-literal/): A bare dot takes any character.
+- [Why does my regex stop at a line break?](https://othmaneblial.github.io/Regex-For-Humans/fix/regex-across-lines/): The dot does not take line breaks.
+
+## Known regexes
+
+- [Regex for an email address](https://othmaneblial.github.io/Regex-For-Humans/regex/email/): Checks for a name, an @ and a domain with a dot.
+- [Regex for a URL](https://othmaneblial.github.io/Regex-For-Humans/regex/url/): Finds http and https addresses with a host name, an optional port and an optional path.
+- [Regex for an IPv4 address](https://othmaneblial.github.io/Regex-For-Humans/regex/ipv4/): Four numbers from 0 to 255 with dots between them.
+- [Regex for an IPv6 address](https://othmaneblial.github.io/Regex-For-Humans/regex/ipv6/): The regex that everyone pastes, 659 characters long.
+- [Regex for password validation](https://othmaneblial.github.io/Regex-For-Humans/regex/password/): At least 8 characters with a lowercase letter, an uppercase letter, a digit and a symbol.
+- [Regex for a US phone number](https://othmaneblial.github.io/Regex-For-Humans/regex/phone-number/): Ten digits with optional brackets, dots, spaces or hyphens, and an optional +1.
+- [Regex for a US ZIP code](https://othmaneblial.github.io/Regex-For-Humans/regex/zip-code/): Five digits, with an optional hyphen and four more digits.
+- [Regex for a UUID](https://othmaneblial.github.io/Regex-For-Humans/regex/uuid/): Five groups of hexadecimal digits, 8-4-4-4-12, in upper or lower case.
+- [Regex for a hex color](https://othmaneblial.github.io/Regex-For-Humans/regex/hex-color/): A hash and six hexadecimal digits, like #12aBcF.
+- [Regex for a URL slug](https://othmaneblial.github.io/Regex-For-Humans/regex/slug/): Lowercase letters and digits with single hyphens between words.
+- [Regex for a username](https://othmaneblial.github.io/Regex-For-Humans/regex/username/): A letter first, then letters, digits or underscores, with a limit on the length.
+- [Regex for a date in YYYY-MM-DD](https://othmaneblial.github.io/Regex-For-Humans/regex/date/): Four digits for the year, 01 to 12 for the month, 01 to 31 for the day.
+- [Regex for 24-hour time](https://othmaneblial.github.io/Regex-For-Humans/regex/24-hour-time/): HH:MM from 00:00 to 23:59.
+- [Regex for a semantic version](https://othmaneblial.github.io/Regex-For-Humans/regex/semver/): MAJOR.MINOR.PATCH with an optional pre-release and build, as semver.org defines it.
+- [Regex for a credit card number](https://othmaneblial.github.io/Regex-For-Humans/regex/credit-card/): Checks the first digits and the length for Visa, Mastercard, American Express, Diners Club, Discover and JCB.
+- [Regex for a JWT](https://othmaneblial.github.io/Regex-For-Humans/regex/jwt/): Three parts of base64url text with dots between them.
+- [Regex for a GitHub token](https://othmaneblial.github.io/Regex-For-Humans/regex/github-token/): ghp_ and 36 letters or digits: a classic personal access token.
+- [Regex for Base64](https://othmaneblial.github.io/Regex-For-Humans/regex/base64/): Groups of four characters, with one or two = at the end to fill the last group.
+- [Regex for a domain name](https://othmaneblial.github.io/Regex-For-Humans/regex/domain/): Labels of 1 to 63 letters, digits or hyphens, separated by dots.
+- [Regex for a MAC address](https://othmaneblial.github.io/Regex-For-Humans/regex/mac-address/): Six pairs of hexadecimal digits separated by colons or hyphens.
+- [Regex for an HTML tag and its content](https://othmaneblial.github.io/Regex-For-Humans/regex/html-tag/): Takes an opening tag, the shortest content, and the closing tag of the same name.
+- [Regex for a YouTube video id](https://othmaneblial.github.io/Regex-For-Humans/regex/youtube/): The answer that everyone copies from Stack Overflow.
+- [Regex to trim whitespace](https://othmaneblial.github.io/Regex-For-Humans/regex/trim-whitespace/): Finds the spaces at the start and at the end of a text.
+- [Regex to find repeated words](https://othmaneblial.github.io/Regex-For-Humans/regex/repeated-word/): Finds a word followed by itself, like “the the”.
+- [Regex to match text between two strings](https://othmaneblial.github.io/Regex-For-Humans/regex/between-two-strings/): Write the first marker, then (.*?), then the last marker.
+- [Regex for text inside quotes](https://othmaneblial.github.io/Regex-For-Humans/regex/between-quotes/): A quote, anything that is not a quote, and a quote.
+- [Regex for everything after the last slash](https://othmaneblial.github.io/Regex-For-Humans/regex/after-last-slash/): Takes the characters at the end that are not a slash: the file name in a path, or the last part of a URL.
+- [All recipes](https://othmaneblial.github.io/Regex-For-Humans/recipes.html): 60 tested patterns with editable rules.
+
+## Limits
+
+Texts are tested in a JavaScript engine, on an equal pattern. When no equal pattern exists, the reader says so. A speed check that finds nothing is evidence, not a proof.

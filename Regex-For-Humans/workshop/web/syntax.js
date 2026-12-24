@@ -1,4 +1,4 @@
-import { LIMITS } from "../src/limits.js?v=2ff762327c5b";
+import { LIMITS } from "../src/limits.js?v=82723c3f869a";
 
 /** @typedef {"text"|"keyword"|"string"|"capture"|"quantifier"|"assertion"|"alternation"|"comment"|"invalid"} TokenKind */
 /** @typedef {{start: number, end: number, kind: TokenKind}} SyntaxToken */
@@ -141,6 +141,18 @@ export function tokenizeRules(source, diagnostic = null) {
   return tokens;
 }
 
+/** The short `font` value is empty when a variable font has settings, so copy each part.
+ * @param {CSSStyleDeclaration} style
+ */
+export const fontOf = ({
+  fontFamily,
+  fontSize,
+  fontWeight,
+  fontVariationSettings,
+  letterSpacing,
+  lineHeight,
+}) => ({ fontFamily, fontSize, fontWeight, fontVariationSettings, letterSpacing, lineHeight });
+
 /** @param {HTMLTextAreaElement} input @param {HTMLDivElement} viewport */
 export function initializeSyntaxEditor(input, viewport) {
   const parent = input.parentElement;
@@ -159,9 +171,8 @@ export function initializeSyntaxEditor(input, viewport) {
     });
     Object.assign(content.style, {
       padding: style.padding,
-      font: style.font,
+      ...fontOf(style),
       tabSize: style.tabSize,
-      letterSpacing: style.letterSpacing,
       wordSpacing: style.wordSpacing,
       fontKerning: style.fontKerning,
       direction: style.direction,

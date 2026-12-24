@@ -1,12 +1,12 @@
-import { classMayContainStrings } from "./ast.js?v=2ff762327c5b";
-import { fail } from "./diagnostics.js?v=2ff762327c5b";
-import { escapeControls, quoteText } from "./display.js?v=2ff762327c5b";
-import { explainNode } from "./explain.js?v=2ff762327c5b";
-import { applyModifiers, supportsModifiers } from "./flags.js?v=2ff762327c5b";
+import { classMayContainStrings } from "./ast.js?v=82723c3f869a";
+import { fail } from "./diagnostics.js?v=82723c3f869a";
+import { escapeControls, quoteText } from "./display.js?v=82723c3f869a";
+import { explainNode } from "./explain.js?v=82723c3f869a";
+import { applyModifiers, supportsModifiers } from "./flags.js?v=82723c3f869a";
 
-/** @typedef {import('./ast.js?v=2ff762327c5b').AtomNode} AtomNode */
-/** @typedef {import('./ast.js?v=2ff762327c5b').Repetition} Repetition */
-/** @typedef {import('./ast.js?v=2ff762327c5b').ParsedRules} ParsedRules */
+/** @typedef {import('./ast.js?v=82723c3f869a').AtomNode} AtomNode */
+/** @typedef {import('./ast.js?v=82723c3f869a').Repetition} Repetition */
+/** @typedef {import('./ast.js?v=82723c3f869a').ParsedRules} ParsedRules */
 
 const locationOfOptions = { line: 1, column: 1 };
 
@@ -49,7 +49,7 @@ function escapeClass(values, unicodeSets) {
   return values.map((character) => escapeCharacter(character, true, unicodeSets)).join("");
 }
 
-/** @param {import('./ast.js?v=2ff762327c5b').ClassMember} member @param {boolean} unicodeSets @param {import('./ast.js?v=2ff762327c5b').ClassSetOperation} [operation] @returns {string} */
+/** @param {import('./ast.js?v=82723c3f869a').ClassMember} member @param {boolean} unicodeSets @param {import('./ast.js?v=82723c3f869a').ClassSetOperation} [operation] @returns {string} */
 function classMemberSource(member, unicodeSets, operation = "union") {
   switch (member.kind) {
     case "literal":
@@ -77,14 +77,14 @@ function classMemberSource(member, unicodeSets, operation = "union") {
   }
 }
 
-/** @param {{members: import('./ast.js?v=2ff762327c5b').ClassMember[], negative: boolean, operation?: import('./ast.js?v=2ff762327c5b').ClassSetOperation}} set @param {boolean} unicodeSets @returns {string} */
+/** @param {{members: import('./ast.js?v=82723c3f869a').ClassMember[], negative: boolean, operation?: import('./ast.js?v=82723c3f869a').ClassSetOperation}} set @param {boolean} unicodeSets @returns {string} */
 function classSetSource(set, unicodeSets) {
   const operation = set.operation ?? "union";
   const separator = operation === "intersection" ? "&&" : operation === "subtraction" ? "--" : "";
   return `[${set.negative ? "^" : ""}${set.members.map((member) => classMemberSource(member, unicodeSets, operation)).join(separator)}]`;
 }
 
-/** @param {import('./ast.js?v=2ff762327c5b').ClassMember[]} members @param {boolean} unicodeSets @param {number} start @param {import('./ast.js?v=2ff762327c5b').ClassSetOperation} [operation] @returns {import('../index.d.ts').CharacterClassMember[]} */
+/** @param {import('./ast.js?v=82723c3f869a').ClassMember[]} members @param {boolean} unicodeSets @param {number} start @param {import('./ast.js?v=82723c3f869a').ClassSetOperation} [operation] @returns {import('../index.d.ts').CharacterClassMember[]} */
 function classMemberTraces(members, unicodeSets, start, operation = "union") {
   let cursor = start;
   return members.map((member, index) => {
@@ -192,7 +192,7 @@ export function compileAst(parsed, options = {}) {
   const requested = normalizeOptions(options);
   const selected = new Set(requested);
   if (!selected.has("v")) selected.add("u");
-  /** @param {import('./ast.js?v=2ff762327c5b').RuleNode[]} nodes @returns {boolean} */
+  /** @param {import('./ast.js?v=82723c3f869a').RuleNode[]} nodes @returns {boolean} */
   const hasUnscopedLineAnchor = (nodes) =>
     nodes.some((node) =>
       node.kind === "anchor"
@@ -226,7 +226,7 @@ export function compileAst(parsed, options = {}) {
   let checkedStringSets = false;
   let checkedSetOperations = false;
 
-  /** @param {import('./ast.js?v=2ff762327c5b').Location} location */
+  /** @param {import('./ast.js?v=82723c3f869a').Location} location */
   function checkLookbehind(location) {
     if (checkedLookbehind) return;
     try {
@@ -242,7 +242,7 @@ export function compileAst(parsed, options = {}) {
     checkedLookbehind = true;
   }
 
-  /** @param {import('./ast.js?v=2ff762327c5b').PropertyAtomNode|Extract<import('./ast.js?v=2ff762327c5b').ClassMember, {kind: 'unicodeProperty'}>} property @param {import('./ast.js?v=2ff762327c5b').Location} location */
+  /** @param {import('./ast.js?v=82723c3f869a').PropertyAtomNode|Extract<import('./ast.js?v=82723c3f869a').ClassMember, {kind: 'unicodeProperty'}>} property @param {import('./ast.js?v=82723c3f869a').Location} location */
   function checkProperty(property, location) {
     const aliasLocation = {
       ...property.propertyLocation,
@@ -300,7 +300,7 @@ export function compileAst(parsed, options = {}) {
     }
   }
 
-  /** @param {{members: import('./ast.js?v=2ff762327c5b').ClassMember[], negative: boolean, operation?: import('./ast.js?v=2ff762327c5b').ClassSetOperation, location: import('./ast.js?v=2ff762327c5b').Location}} set */
+  /** @param {{members: import('./ast.js?v=82723c3f869a').ClassMember[], negative: boolean, operation?: import('./ast.js?v=82723c3f869a').ClassSetOperation, location: import('./ast.js?v=82723c3f869a').Location}} set */
   function checkClass(set) {
     if (set.operation) {
       if (!unicodeSets)
@@ -363,7 +363,7 @@ export function compileAst(parsed, options = {}) {
   /**
    * Whether the source after a numbered reference could start with a digit (`\\1` then `0`
    * reads as `\\10`). Unknown followers, such as the end of a plain group, count as digits.
-   * @param {import('./ast.js?v=2ff762327c5b').RuleNode | undefined} node
+   * @param {import('./ast.js?v=82723c3f869a').RuleNode | undefined} node
    * @returns {boolean}
    */
   function startsWithDigit(node) {
@@ -375,7 +375,7 @@ export function compileAst(parsed, options = {}) {
   }
 
   /**
-   * @param {import('./ast.js?v=2ff762327c5b').RuleNode[]} nodes @param {string} [effectiveFlags] @param {boolean} [scoped]
+   * @param {import('./ast.js?v=82723c3f869a').RuleNode[]} nodes @param {string} [effectiveFlags] @param {boolean} [scoped]
    * @param {boolean} [enclosed] @param {boolean} [closed] Nothing that could be a digit follows the last node.
    */
   function emit(

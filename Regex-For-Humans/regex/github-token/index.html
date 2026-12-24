@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regex for a GitHub token: the pattern, explained and tested</title>
+  <meta name="description" content="ghp_ and 36 letters or digits: a classic personal access token. This is the rule that the gitleaks scanner uses.">
+  <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/regex/github-token/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Regex For Humans">
+  <meta property="og:title" content="Regex for a GitHub token: the pattern, explained and tested">
+  <meta property="og:description" content="ghp_ and 36 letters or digits: a classic personal access token. This is the rule that the gitleaks scanner uses.">
+  <meta property="og:url" content="https://othmaneblial.github.io/Regex-For-Humans/regex/github-token/">
+  <meta property="og:image" content="https://othmaneblial.github.io/Regex-For-Humans/assets/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A regex in color fields above the text that it matches. The dot took a dash.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preload" href="../../workshop/web/assets/recursive-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../workshop/web/base.css?v=82723c3f869a">
+  <link rel="stylesheet" href="../../workshop/web/site.css?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/page.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/fixtures.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/read.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/flavors.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/regex-to-rules.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/ast.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/diagnostics.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/display.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/flags.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/parser.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/limits.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/reading-words.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/wording.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/traps.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/unwrap.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/regex-literal.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/python-regex.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/expectations.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/live-reader.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/speed.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/race.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/samples.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/trace.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/paint.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/run-job.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/star.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/workspace-entry.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/index.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/compiler.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/explain.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/analyze.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/diagram.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/edit-group.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/export.js?v=82723c3f869a">
+  <script src="../../theme.js"></script>
+  <script type="module" src="../../workshop/web/page.js?v=82723c3f869a"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Regex For Humans","item":"https://othmaneblial.github.io/Regex-For-Humans/"},{"@type":"ListItem","position":2,"name":"Regex for a GitHub token","item":"https://othmaneblial.github.io/Regex-For-Humans/regex/github-token/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../" aria-label="Regex For Humans, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mark-wall" d="M0 0h6v32H0z"/><path fill="#5aa5ff" d="M6 0h11v32H6z"/><path fill="#ffd21f" d="M17 0h5v32h-5z"/><path fill="#ff7557" d="M22 0h10v32H22z"/></svg><span><b>Regex</b> For Humans</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../workshop/">Workshop</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../cheat-sheet/">Cheat sheet</a>
+      <a href="../../#install">Install</a>
+      <a href="https://github.com/OthmaneBlial/Regex-For-Humans">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9"/></svg></button>
+  </header>
+  <main id="main">
+    <div class="opening small">
+      <h1>Regex for a GitHub token</h1>
+      <p>ghp_ and 36 letters or digits: a classic personal access token. This is the rule that the gitleaks scanner uses.</p>
+    </div>
+    <section class="reader" data-follow="" aria-label="Regex reader">
+      <div class="reader-regex">
+        <label class="reader-label" for="regex">Your regex</label>
+        <div class="field" data-lines="1" data-whole style="--n:19"><pre class="paint" aria-hidden="true" dir="ltr"><span data-c="1" data-p="0">ghp_</span><span data-c="2" data-p="1">[0-9a-zA-Z]{36}</span>&#8203;</pre><textarea id="regex" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" dir="ltr" rows="1" disabled>ghp_[0-9a-zA-Z]{36}</textarea></div>
+      </div>
+      <div class="reader-bar">
+        <label>Written for <select class="reader-flavor" disabled><option value="auto">Detect automatically</option><option value="go" selected>Go</option></select></label>
+        <span class="reader-detected"></span>
+        <span class="end"><button type="button" class="button quiet copy-link" disabled>Copy link</button><a class="button quiet open-workshop" href="../../workshop/">Open in the workshop</a></span>
+      </div>
+      <div class="reader-answer">
+        <p class="sentence" data-size="l" role="status">Finds <span data-c="1" data-p="0">&quot;ghp_&quot;</span>, then <span data-c="2" data-p="1">36 letters or digits (a–z, A–Z, 0–9)</span>.</p>
+        <ul class="reader-notes" aria-label="What to look at"><li data-note="translated"><p>This is a Go pattern. The tests run in your JavaScript engine on an equivalent pattern.</p></li><li class="quiet" data-note="speed-linear"><p>Go reads any text in a time that grows with its length, so this regex cannot freeze it.</p></li></ul>
+      </div>
+      <div class="reader-text">
+        <label class="reader-label" for="regex-text">Try a text</label>
+        <div class="field" data-lines="many" style="--n:40"><pre class="paint" aria-hidden="true" dir="ltr"><span data-c="1" data-p="0">ghp_</span><span data-c="2" data-p="1">a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2</span>&#8203;</pre><textarea id="regex-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" dir="ltr" rows="1" disabled>ghp_a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2</textarea></div>
+        <p class="verdict" role="status" data-state="yes">The whole text matches</p>
+        <div class="reader-tries"><p><span>Takes</span><button class="chip" type="button"><code dir="ltr">ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</code></button><button class="chip" type="button"><code dir="ltr">ghp_b1a29cbcA21caaAatbcmaeb2s18c12AAjAc2</code></button><button class="chip" type="button"><code dir="ltr">ghp_a2Abg2dabc2acBa121b1Dcb1b2abbcHa1A1A</code></button></p><p><span>Refuses</span><button class="chip" type="button"><code dir="ltr">GHP_2jGA22S3S21aBaAAw16iAnC232ACAADAx11B</code></button><button class="chip" type="button"><code dir="ltr">ghp_J2a1AZ1accb96cb1cc1Db2woaIbbc29T1cc\u00a0</code></button><button class="chip" type="button"><code dir="ltr">ghp_HbccJEayb22yc2avaaAua2a_cabaaLjw22ba</code></button></p></div>
+      </div>
+      <details class="reader-detail" open>
+        <summary>Part by part</summary>
+        <ol class="reader-parts"><li><code dir="ltr"><span data-c="1" data-p="0">ghp_</span></code><span>&quot;ghp_&quot;</span></li><li><code dir="ltr"><span data-c="2" data-p="1">[0-9a-zA-Z]{36}</span></code><span>36 letters or digits (a–z, A–Z, 0–9)</span></li></ol>
+      </details>
+    </section>
+    
+    <section aria-labelledby="texts-title"><div class="section-title"><h2 id="texts-title">Tested texts</h2></div><p class="tries"><span>Takes</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22ghp_%5B0-9a-zA-Z%5D%7B36%7D%22%2C%22text%22%3A%22ghp_a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2%22%2C%22flavor%22%3A%22go%22%7D"><code dir="ltr">&quot;ghp_a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2a1B2&quot;</code></a></p><p class="tries"><span>Refuses</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22ghp_%5B0-9a-zA-Z%5D%7B36%7D%22%2C%22text%22%3A%22ghp_short%22%2C%22flavor%22%3A%22go%22%7D"><code dir="ltr">&quot;ghp_short&quot;</code></a></p></section><section class="article code" aria-labelledby="code-title"><h2 id="code-title">In another language</h2><details><summary>Python</summary><pre dir="ltr" tabindex="0"><code>import re
+
+regex = re.compile(r&quot;ghp_[0-9A-Za-z]{36}&quot;)</code></pre></details><details><summary>Java</summary><pre dir="ltr" tabindex="0"><code>public final class RegexExample {
+    public static final java.util.regex.Pattern regex = java.util.regex.Pattern.compile(&quot;(?&lt;![\\uD800-\\uDBFF])ghp_[0-9A-Za-z]{36}&quot;);
+}</code></pre></details><details><summary>Go</summary><pre dir="ltr" tabindex="0"><code>package main
+
+import &quot;regexp&quot;
+
+func main() {
+    regex, err := regexp.Compile(`ghp_[0-9A-Za-z]{36}`)
+    if err != nil { panic(err) }
+    _ = regex
+}</code></pre></details><details><summary>C#</summary><pre dir="ltr" tabindex="0"><code>var regex = new System.Text.RegularExpressions.Regex(@&quot;(?&lt;![\uD800-\uDBFF])ghp_[0-9A-Za-z]{36}&quot;, System.Text.RegularExpressions.RegexOptions.CultureInvariant, System.TimeSpan.FromMilliseconds(1200));</code></pre></details><details><summary>PHP</summary><pre dir="ltr" tabindex="0"><code>&lt;?php
+
+$regex = '~ghp_[0-9A-Za-z]{36}~u';</code></pre></details><details><summary>Ruby</summary><pre dir="ltr" tabindex="0"><code>regex = /ghp_[0-9A-Za-z]{36}/</code></pre></details><details><summary>Rust</summary><pre dir="ltr" tabindex="0"><code>use regex::Regex;
+
+fn main() -&gt; Result&lt;(), regex::Error&gt; {
+    let _regex = Regex::new(r&quot;ghp_[0-9A-Za-z]{36}&quot;)?;
+    Ok(())
+}</code></pre></details></section>
+    <section class="article">
+        <h2>The other prefixes</h2>
+        <p>GitHub also uses <code dir="ltr">gho_</code>, <code dir="ltr">ghu_</code>, <code dir="ltr">ghs_</code> and <code dir="ltr">ghr_</code>. Fine-grained tokens start with <code dir="ltr">github_pat_</code> and are longer.</p>
+        <h2>If you find one</h2>
+        <p>Revoke it first, then remove it from the history. Deleting the line in a new commit leaves the token in the old one.</p>
+    </section>
+    <nav class="related" aria-labelledby="related-title"><h2 id="related-title">Read next</h2><ul><li><a href="../../regex/jwt/">Regex for a JWT</a></li><li><a href="../../regex/base64/">Regex for Base64</a></li><li><a href="../../go-regex-tester/">Go regex tester and explainer</a></li></ul></nav>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="More pages">
+      <div><h2>Look up</h2><ul><li><a href="../../cheat-sheet/">Regex cheat sheet</a></li><li><a href="../../cheat-sheet/python/">Python cheat sheet</a></li><li><a href="../../recipes.html">Regex recipes</a></li><li><a href="../../syntax/metacharacters/">Metacharacters</a></li><li><a href="../../syntax/dot/">Wildcard</a></li><li><a href="../../syntax/lookahead/">Lookahead</a></li></ul></div>
+      <div><h2>By language</h2><ul><li><a href="../../python-regex-tester/">Python</a></li><li><a href="../../javascript-regex-tester/">JavaScript</a></li><li><a href="../../java-regex-tester/">Java</a></li><li><a href="../../csharp-regex-tester/">C#</a></li><li><a href="../../php-regex-tester/">PHP</a></li><li><a href="../../go-regex-tester/">Go</a></li><li><a href="../../ruby-regex-tester/">Ruby</a></li><li><a href="../../rust-regex-tester/">Rust</a></li></ul></div>
+      <div><h2>Tools</h2><ul><li><a href="../../workshop/">Workshop</a></li><li><a href="../../regex-to-english/">Regex to English</a></li><li><a href="../../regex-visualizer/">Regex visualizer</a></li><li><a href="../../redos-checker/">ReDoS checker</a></li><li><a href="../../regex101-alternative/">Compared with regex101</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans">Source on GitHub</a></li><li><a href="https://www.npmjs.com/package/regex-for-humans">npm package</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/MCP.md">MCP server</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/CLI.md">Command line</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/issues/new/choose">Report a wrong reading</a></li></ul></div>
+    </nav>
+    <p>MIT licensed. No AI at runtime, no tracking. Your regex stays in your browser.</p>
+    <p class="readmes">README in <a lang="en" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/README.md">English</a> <a lang="zh-CN" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.zh-CN.md">简体中文</a> <a lang="es" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.es.md">Español</a> <a lang="fr" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.fr.md">Français</a> <a lang="pt-BR" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.pt-BR.md">Português</a> <a lang="ja" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ja.md">日本語</a> <a lang="de" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.de.md">Deutsch</a> <a lang="hi" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.hi.md">हिन्दी</a> <a lang="ar" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ar.md">العربية</a> <a lang="ur" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ur.md">اردو</a></p>
+  </footer>
+</body>
+</html>
