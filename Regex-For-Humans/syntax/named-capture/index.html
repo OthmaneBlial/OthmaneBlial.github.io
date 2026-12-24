@@ -3,40 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Put a name inside (?&lt;name&gt;…) to read that part of a JavaScript match from its groups object.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
-  <title>How do named capture groups work in JavaScript? · Regex For Humans</title>
+  <title>Regex named groups: (?&lt;name&gt;…) and (?P&lt;name&gt;…) by language</title>
+  <meta name="description" content="(?&lt;name&gt;…) saves what it matched under a name, so your code reads year instead of group 1. Python writes it (?P&lt;name&gt;…).">
   <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/syntax/named-capture/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Regex For Humans">
+  <meta property="og:title" content="Regex named groups: (?&lt;name&gt;…) and (?P&lt;name&gt;…) by language">
+  <meta property="og:description" content="(?&lt;name&gt;…) saves what it matched under a name, so your code reads year instead of group 1. Python writes it (?P&lt;name&gt;…).">
+  <meta property="og:url" content="https://othmaneblial.github.io/Regex-For-Humans/syntax/named-capture/">
+  <meta property="og:image" content="https://othmaneblial.github.io/Regex-For-Humans/assets/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A regex in color fields above the text that it matches. The dot took a dash.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-  <link rel="stylesheet" href="../../styles.css?v=038bdb7add94">
-  <link rel="stylesheet" href="../../reference.css">
+  <link rel="preload" href="../../workshop/web/assets/recursive-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../workshop/web/base.css?v=82723c3f869a">
+  <link rel="stylesheet" href="../../workshop/web/site.css?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/page.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/fixtures.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/read.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/flavors.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/regex-to-rules.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/ast.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/diagnostics.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/display.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/flags.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/parser.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/limits.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/reading-words.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/wording.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/traps.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/unwrap.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/regex-literal.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/python-regex.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/expectations.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/live-reader.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/speed.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/race.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/samples.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/trace.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/paint.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/run-job.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/star.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/workspace-entry.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/index.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/compiler.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/explain.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/analyze.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/diagram.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/edit-group.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/export.js?v=82723c3f869a">
   <script src="../../theme.js"></script>
-  
+  <script type="module" src="../../workshop/web/page.js?v=82723c3f869a"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Regex For Humans","item":"https://othmaneblial.github.io/Regex-For-Humans/"},{"@type":"ListItem","position":2,"name":"How do named groups work in a regex?","item":"https://othmaneblial.github.io/Regex-For-Humans/syntax/named-capture/"}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="../../">Regex For Humans</a>
-      <nav class="catalog-nav" aria-label="Main navigation"><a href="../../recipes.html">Recipes</a><a href="../../#playground">Reader</a></nav>
-    </div>
+    <a class="wordmark" href="../../" aria-label="Regex For Humans, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mark-wall" d="M0 0h6v32H0z"/><path fill="#5aa5ff" d="M6 0h11v32H6z"/><path fill="#ffd21f" d="M17 0h5v32h-5z"/><path fill="#ff7557" d="M22 0h10v32H22z"/></svg><span><b>Regex</b> For Humans</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../workshop/">Workshop</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../cheat-sheet/">Cheat sheet</a>
+      <a href="../../#install">Install</a>
+      <a href="https://github.com/OthmaneBlial/Regex-For-Humans">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9"/></svg></button>
   </header>
-  <main class="wrap reference" id="main" tabindex="-1">
-    <div class="section-head"><h1>How do named capture groups work in JavaScript?</h1><p>Put a name inside (?&lt;name&gt;…) to read that part of a JavaScript match from its groups object.</p></div>
-    
-    
-    <section>
-      <h2>Example</h2>
-      <div class="reference-pattern"><code><span class="slash">/</span><span data-c="a">^</span><span data-c="1">ORD-</span><span data-c="s">(?&lt;id&gt;</span><span data-c="2">\d{4}</span><span data-c="s">)</span><span data-c="a">$</span><span class="slash">/u</span></code></div>
-      <p>On <code>&quot;ORD-1234&quot;</code>, the match is <code>&quot;ORD-1234&quot;</code>.</p>
-      <p>The groups object contains <code>{&quot;id&quot;:&quot;1234&quot;}</code>.</p>
-      <p>On <code>&quot;ORD-123&quot;</code>, there is no match.</p>
-      <p><a class="text-link" href="../../workshop/#tests=eyJmb3JtYXQiOiJyZWdleC1mb3ItaHVtYW5zLXRlc3RzIiwidmVyc2lvbiI6MSwicnVsZXMiOiJzdGFydFxuXCJPUkQtXCJcbmNhcHR1cmUgXCJpZFwiIHtcbiAgNCBkaWdpdHNcbn1cbmVuZCIsImZsYWdzIjoidSIsIm1vZGUiOiJzZWFyY2giLCJjYXNlcyI6W3sidGV4dCI6Ik9SRC0xMjM0IiwiZXhwZWN0ZWQiOnRydWV9LHsidGV4dCI6Ik9SRC0xMjMiLCJleHBlY3RlZCI6ZmFsc2V9XX0">Try this example in the workshop ↗</a></p>
+  <main id="main">
+    <div class="opening small">
+      <h1>How do named groups work in a regex?</h1>
+      <p>(?&lt;name&gt;…) saves what it matched under a name, so your code reads year instead of group 1. Python writes it (?P&lt;name&gt;…).</p>
+    </div>
+    <section class="reader" data-follow="" aria-label="Regex reader">
+      <div class="reader-regex">
+        <label class="reader-label" for="regex">Your regex</label>
+        <div class="field" data-lines="1" data-whole style="--n:32"><pre class="paint" aria-hidden="true" dir="ltr"><span data-c="s" data-p="0">(?P&lt;year&gt;</span><span data-c="1" data-p="1">\d{4}</span><span data-c="s" data-p="2">)</span><span data-c="2" data-p="3">-</span><span data-c="s" data-p="4">(?P&lt;month&gt;</span><span data-c="3" data-p="5">\d{2}</span><span data-c="s" data-p="6">)</span>&#8203;</pre><textarea id="regex" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" dir="ltr" rows="1" disabled>(?P&lt;year&gt;\d{4})-(?P&lt;month&gt;\d{2})</textarea></div>
+      </div>
+      <div class="reader-bar">
+        <label>Written for <select class="reader-flavor" disabled><option value="auto">Detect automatically</option><option value="python" selected>Python</option></select></label>
+        <span class="reader-detected"></span>
+        <span class="end"><button type="button" class="button quiet copy-link" disabled>Copy link</button><a class="button quiet open-workshop" href="../../workshop/">Open in the workshop</a></span>
+      </div>
+      <div class="reader-answer">
+        <p class="sentence" data-size="l" role="status">Finds <span data-c="1" data-p="1">4 digits</span> as &quot;year&quot;, then <span data-c="2" data-p="3">&quot;-&quot;</span>, then <span data-c="3" data-p="5">2 digits</span> as &quot;month&quot;.</p>
+        <ul class="reader-notes" aria-label="What to look at"><li data-note="unicodeDigits"><p>In Python, \d also matches digits from other scripts, such as Arabic digits.</p></li><li data-note="translated"><p>This is a Python pattern. The tests run in your JavaScript engine on an equivalent pattern.</p></li><li class="quiet" data-note="speed-ok"><p>Nothing here repeats often enough to slow this regex down.</p></li></ul>
+      </div>
+      <div class="reader-text">
+        <label class="reader-label" for="regex-text">Try a text</label>
+        <div class="field" data-lines="1" style="--n:7"><pre class="paint" aria-hidden="true" dir="ltr"><span data-c="1" data-p="1">2026</span><span data-c="2" data-p="3">-</span><span data-c="3" data-p="5">12</span>&#8203;</pre><textarea id="regex-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" dir="ltr" rows="1" disabled>2026-12</textarea></div>
+        <p class="verdict" role="status" data-state="yes">The whole text matches</p>
+        <div class="reader-tries"><p><span>Takes</span><button class="chip" type="button"><code dir="ltr">1111-11</code></button><button class="chip" type="button"><code dir="ltr">2573-96</code></button><button class="chip" type="button"><code dir="ltr">1449-93</code></button></p><p><span>Refuses</span><button class="chip" type="button"><code dir="ltr">4a94-23</code></button><button class="chip" type="button"><code dir="ltr">1910-4\u00a0</code></button><button class="chip" type="button"><code dir="ltr">7012-2-</code></button></p></div>
+      </div>
+      <details class="reader-detail" open>
+        <summary>Part by part</summary>
+        <ol class="reader-parts"><li><code dir="ltr"><span data-c="s" data-p="0">(?P&lt;year&gt;</span></code><span>capture as &quot;year&quot;:</span></li><li style="--depth:1"><code dir="ltr"><span data-c="1" data-p="1">\d{4}</span></code><span>4 digits</span></li><li><code dir="ltr"><span data-c="s" data-p="2">)</span></code><span>end of capture</span></li><li><code dir="ltr"><span data-c="2" data-p="3">-</span></code><span>&quot;-&quot;</span></li><li><code dir="ltr"><span data-c="s" data-p="4">(?P&lt;month&gt;</span></code><span>capture as &quot;month&quot;:</span></li><li style="--depth:1"><code dir="ltr"><span data-c="3" data-p="5">\d{2}</span></code><span>2 digits</span></li><li><code dir="ltr"><span data-c="s" data-p="6">)</span></code><span>end of capture</span></li></ol>
+      </details>
     </section>
-    <figure class="reference-diagram" tabindex="0" aria-label="Scrollable railroad diagram"><img src="./diagram.svg" alt="Railroad diagram of the example above"></figure>
-    <section><h2>Common mistake</h2><p>A capture can still be absent when its branch does not match. Check the result of exec() before accessing result.groups, especially after changing an optional group.</p></section>
-    <nav aria-label="Related guides"><h2>Related guides</h2><ul><li><a href="../../syntax/lookahead/">What does lookahead mean in a regex?</a></li><li><a href="../../syntax/non-capturing-group/">What does (?:…) mean in a regex?</a></li><li><a href="../../syntax/backreference/">What does a backreference match?</a></li></ul></nav>
-  
+    <section aria-labelledby="examples-title"><div class="section-title"><h2 id="examples-title">Examples</h2><p>Choose one to open it above.</p></div><ol class="example-list"><li><a class="example" href="../../#read=%7B%22pattern%22%3A%22%5EORD-(%3F%3Cid%3E%5C%5Cd%7B4%7D)%24%22%2C%22text%22%3A%22ORD-1234%22%7D"><code dir="ltr"><span data-c="a" data-p="0">^</span><span data-c="1" data-p="1">ORD-</span><span data-c="s" data-p="2">(?&lt;id&gt;</span><span data-c="2" data-p="3">\d{4}</span><span data-c="s" data-p="4">)</span><span data-c="a" data-p="5">$</span></code></a><p class="says"><span data-c="a" data-p="0">The whole text must be</span> <span data-c="1" data-p="1">&quot;ORD-&quot;</span>, then <span data-c="2" data-p="3">4 digits</span> as &quot;id&quot;.</p><p class="tries"><span>Takes</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5EORD-(%3F%3Cid%3E%5C%5Cd%7B4%7D)%24%22%2C%22text%22%3A%22ORD-1234%22%7D"><code dir="ltr">&quot;ORD-1234&quot;</code></a></p><p class="tries"><span>Refuses</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5EORD-(%3F%3Cid%3E%5C%5Cd%7B4%7D)%24%22%2C%22text%22%3A%22ORD-123%22%7D"><code dir="ltr">&quot;ORD-123&quot;</code></a></p></li>
+<li><a class="example" href="../../#read=%7B%22pattern%22%3A%22%5EORD-(%3FP%3Cid%3E%5C%5Cd%7B4%7D)%24%22%2C%22text%22%3A%22ORD-1234%22%2C%22flavor%22%3A%22go%22%7D"><code dir="ltr"><span data-c="a" data-p="0">^</span><span data-c="1" data-p="1">ORD-</span><span data-c="s" data-p="2">(?P&lt;id&gt;</span><span data-c="2" data-p="3">\d{4}</span><span data-c="s" data-p="4">)</span><span data-c="a" data-p="5">$</span></code></a><p class="says"><span data-c="a" data-p="0">The whole text must be</span> <span data-c="1" data-p="1">&quot;ORD-&quot;</span>, then <span data-c="2" data-p="3">4 digits</span> as &quot;id&quot;.</p><p class="tries"><span>Takes</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5EORD-(%3FP%3Cid%3E%5C%5Cd%7B4%7D)%24%22%2C%22text%22%3A%22ORD-1234%22%2C%22flavor%22%3A%22go%22%7D"><code dir="ltr">&quot;ORD-1234&quot;</code></a></p><p class="tries"><span>Refuses</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5EORD-(%3FP%3Cid%3E%5C%5Cd%7B4%7D)%24%22%2C%22text%22%3A%22ORD-123%22%2C%22flavor%22%3A%22go%22%7D"><code dir="ltr">&quot;ORD-123&quot;</code></a></p></li>
+<li><a class="example" href="../../#read=%7B%22pattern%22%3A%22%5E(%3F%3Cq%3E%5B%5C%22'%5D).*%5C%5Ck%3Cq%3E%24%22%2C%22text%22%3A%22%5C%22a%5C%22%22%7D"><code dir="ltr"><span data-c="a" data-p="0">^</span><span data-c="s" data-p="1">(?&lt;q&gt;</span><span data-c="1" data-p="2">[&quot;']</span><span data-c="s" data-p="3">)</span><span data-c="2" data-p="4">.*</span><span data-c="3" data-p="5">\k&lt;q&gt;</span><span data-c="a" data-p="6">$</span></code></a><p class="says"><span data-c="a" data-p="0">The whole text must be</span> <span data-c="1" data-p="2">'&quot;' or &quot;'&quot;</span> as &quot;q&quot;, then <span data-c="2" data-p="4">any text on one line (or nothing)</span>, then <span data-c="3" data-p="5">the same text as group &quot;q&quot;</span>.</p><p class="tries"><span>Takes</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E(%3F%3Cq%3E%5B%5C%22'%5D).*%5C%5Ck%3Cq%3E%24%22%2C%22text%22%3A%22%5C%22a%5C%22%22%7D"><code dir="ltr">&quot;\&quot;a\&quot;&quot;</code></a></p><p class="tries"><span>Refuses</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E(%3F%3Cq%3E%5B%5C%22'%5D).*%5C%5Ck%3Cq%3E%24%22%2C%22text%22%3A%22%5C%22a'%22%7D"><code dir="ltr">&quot;\&quot;a'&quot;</code></a></p></li></ol></section>
+    
+    <section class="article">
+        <h2>Read it in code</h2>
+        <p>JavaScript: <code dir="ltr">match.groups.year</code>. Python: <code dir="ltr">match[&quot;year&quot;]</code>. PHP: <code dir="ltr">$m['year']</code>. C#: <code dir="ltr">match.Groups[&quot;year&quot;].Value</code>. Java: <code dir="ltr">matcher.group(&quot;year&quot;)</code>. Ruby: <code dir="ltr">match[:year]</code>. Rust: <code dir="ltr">&amp;caps[&quot;year&quot;]</code>. Go: <code dir="ltr">match[re.SubexpIndex(&quot;year&quot;)]</code>.</p>
+        <h2>Which spelling</h2>
+        <p>JavaScript, C#, Java and Ruby use <code dir="ltr">(?&lt;name&gt;…)</code>. Python only knows <code dir="ltr">(?P&lt;name&gt;…)</code>. PHP, Rust and Go 1.22 or later accept both. Java names cannot contain an underscore.</p>
+        <h2>A name can be empty</h2>
+        <p>If a group sits in a branch that was not used, its value is <code dir="ltr">undefined</code>, <code dir="ltr">None</code> or an empty string, depending on the language. Test it before using it.</p>
+    </section>
+    <nav class="related" aria-labelledby="related-title"><h2 id="related-title">Read next</h2><ul><li><a href="../../syntax/non-capturing-group/">What does (?:…) mean in a regex?</a></li><li><a href="../../syntax/backreference/">What does \1 mean in a regex?</a></li><li><a href="../../python-regex-tester/">Python regex tester and explainer</a></li></ul></nav>
   </main>
+  <footer class="site-footer">
+    <nav aria-label="More pages">
+      <div><h2>Look up</h2><ul><li><a href="../../cheat-sheet/">Regex cheat sheet</a></li><li><a href="../../cheat-sheet/python/">Python cheat sheet</a></li><li><a href="../../recipes.html">Regex recipes</a></li><li><a href="../../syntax/metacharacters/">Metacharacters</a></li><li><a href="../../syntax/dot/">Wildcard</a></li><li><a href="../../syntax/lookahead/">Lookahead</a></li></ul></div>
+      <div><h2>By language</h2><ul><li><a href="../../python-regex-tester/">Python</a></li><li><a href="../../javascript-regex-tester/">JavaScript</a></li><li><a href="../../java-regex-tester/">Java</a></li><li><a href="../../csharp-regex-tester/">C#</a></li><li><a href="../../php-regex-tester/">PHP</a></li><li><a href="../../go-regex-tester/">Go</a></li><li><a href="../../ruby-regex-tester/">Ruby</a></li><li><a href="../../rust-regex-tester/">Rust</a></li></ul></div>
+      <div><h2>Tools</h2><ul><li><a href="../../workshop/">Workshop</a></li><li><a href="../../regex-to-english/">Regex to English</a></li><li><a href="../../regex-visualizer/">Regex visualizer</a></li><li><a href="../../redos-checker/">ReDoS checker</a></li><li><a href="../../regex101-alternative/">Compared with regex101</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans">Source on GitHub</a></li><li><a href="https://www.npmjs.com/package/regex-for-humans">npm package</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/MCP.md">MCP server</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/CLI.md">Command line</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/issues/new/choose">Report a wrong reading</a></li></ul></div>
+    </nav>
+    <p>MIT licensed. No AI at runtime, no tracking. Your regex stays in your browser.</p>
+    <p class="readmes">README in <a lang="en" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/README.md">English</a> <a lang="zh-CN" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.zh-CN.md">简体中文</a> <a lang="es" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.es.md">Español</a> <a lang="fr" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.fr.md">Français</a> <a lang="pt-BR" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.pt-BR.md">Português</a> <a lang="ja" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ja.md">日本語</a> <a lang="de" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.de.md">Deutsch</a> <a lang="hi" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.hi.md">हिन्दी</a> <a lang="ar" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ar.md">العربية</a> <a lang="ur" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ur.md">اردو</a></p>
+  </footer>
 </body>
 </html>

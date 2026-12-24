@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regex for a US ZIP code: the pattern, explained and tested</title>
+  <meta name="description" content="Five digits, with an optional hyphen and four more digits. It checks the form, not whether the code is in use.">
+  <link rel="canonical" href="https://othmaneblial.github.io/Regex-For-Humans/regex/zip-code/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Regex For Humans">
+  <meta property="og:title" content="Regex for a US ZIP code: the pattern, explained and tested">
+  <meta property="og:description" content="Five digits, with an optional hyphen and four more digits. It checks the form, not whether the code is in use.">
+  <meta property="og:url" content="https://othmaneblial.github.io/Regex-For-Humans/regex/zip-code/">
+  <meta property="og:image" content="https://othmaneblial.github.io/Regex-For-Humans/assets/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A regex in color fields above the text that it matches. The dot took a dash.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preload" href="../../workshop/web/assets/recursive-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../workshop/web/base.css?v=82723c3f869a">
+  <link rel="stylesheet" href="../../workshop/web/site.css?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/page.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/fixtures.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/read.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/flavors.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/regex-to-rules.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/ast.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/diagnostics.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/display.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/flags.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/parser.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/limits.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/reading-words.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/wording.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/traps.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/unwrap.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/regex-literal.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/python-regex.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/expectations.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/live-reader.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/speed.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/race.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/samples.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/trace.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/paint.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/run-job.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/star.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/web/workspace-entry.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/index.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/compiler.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/explain.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/analyze.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/diagram.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/edit-group.js?v=82723c3f869a">
+  <link rel="modulepreload" href="../../workshop/src/export.js?v=82723c3f869a">
+  <script src="../../theme.js"></script>
+  <script type="module" src="../../workshop/web/page.js?v=82723c3f869a"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Regex For Humans","item":"https://othmaneblial.github.io/Regex-For-Humans/"},{"@type":"ListItem","position":2,"name":"Regex for a US ZIP code","item":"https://othmaneblial.github.io/Regex-For-Humans/regex/zip-code/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../../" aria-label="Regex For Humans, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="mark-wall" d="M0 0h6v32H0z"/><path fill="#5aa5ff" d="M6 0h11v32H6z"/><path fill="#ffd21f" d="M17 0h5v32h-5z"/><path fill="#ff7557" d="M22 0h10v32H22z"/></svg><span><b>Regex</b> For Humans</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../workshop/">Workshop</a>
+      <a href="../../recipes.html">Recipes</a>
+      <a href="../../cheat-sheet/">Cheat sheet</a>
+      <a href="../../#install">Install</a>
+      <a href="https://github.com/OthmaneBlial/Regex-For-Humans">GitHub</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z"/><circle cx="12" cy="12" r="9"/></svg></button>
+  </header>
+  <main id="main">
+    <div class="opening small">
+      <h1>Regex for a US ZIP code</h1>
+      <p>Five digits, with an optional hyphen and four more digits. It checks the form, not whether the code is in use.</p>
+    </div>
+    <section class="reader" data-follow="" aria-label="Regex reader">
+      <div class="reader-regex">
+        <label class="reader-label" for="regex">Your regex</label>
+        <div class="field" data-lines="1" data-whole style="--n:18"><pre class="paint" aria-hidden="true" dir="ltr"><span data-c="a" data-p="0">^</span><span data-c="1" data-p="1">\d{5}</span><span data-c="s" data-p="2">(?:</span><span data-c="2" data-p="3">-</span><span data-c="3" data-p="4">\d{4}</span><span data-c="s" data-p="5">)?</span><span data-c="a" data-p="6">$</span>&#8203;</pre><textarea id="regex" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" dir="ltr" rows="1" disabled>^\d{5}(?:-\d{4})?$</textarea></div>
+      </div>
+      <div class="reader-bar">
+        <label>Written for <select class="reader-flavor" disabled><option value="auto">Detect automatically</option></select></label>
+        <span class="reader-detected"></span>
+        <span class="end"><button type="button" class="button quiet copy-link" disabled>Copy link</button><a class="button quiet open-workshop" href="../../workshop/">Open in the workshop</a></span>
+      </div>
+      <div class="reader-answer">
+        <p class="sentence" data-size="l" role="status"><span data-c="a" data-p="0">The whole text must be</span> <span data-c="1" data-p="1">5 digits</span>, then optionally (<span data-c="2" data-p="3">&quot;-&quot;</span>, then <span data-c="3" data-p="4">4 digits</span>).</p>
+        <ul class="reader-notes" aria-label="What to look at"><li class="quiet" data-note="speed-ok"><p>Nothing here repeats often enough to slow this regex down.</p></li></ul>
+      </div>
+      <div class="reader-text">
+        <label class="reader-label" for="regex-text">Try a text</label>
+        <div class="field" data-lines="1" style="--n:5"><pre class="paint" aria-hidden="true" dir="ltr"><span data-c="1" data-p="1">02108</span>&#8203;</pre><textarea id="regex-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" dir="ltr" rows="1" disabled>02108</textarea></div>
+        <p class="verdict" role="status" data-state="yes">The whole text matches</p>
+        <div class="reader-tries"><p><span>Takes</span><button class="chip" type="button"><code dir="ltr">11111</code></button><button class="chip" type="button"><code dir="ltr">33435</code></button><button class="chip" type="button"><code dir="ltr">27108</code></button></p><p><span>Refuses</span><button class="chip" type="button"><code dir="ltr">-1501</code></button><button class="chip" type="button"><code dir="ltr">2a991</code></button><button class="chip" type="button"><code dir="ltr">22a32</code></button></p></div>
+      </div>
+      <details class="reader-detail" open>
+        <summary>Part by part</summary>
+        <ol class="reader-parts"><li><code dir="ltr"><span data-c="a" data-p="0">^</span></code><span>the start of the text</span></li><li><code dir="ltr"><span data-c="1" data-p="1">\d{5}</span></code><span>5 digits</span></li><li><code dir="ltr"><span data-c="s" data-p="2">(?:</span></code><span>group:</span></li><li style="--depth:1"><code dir="ltr"><span data-c="2" data-p="3">-</span></code><span>&quot;-&quot;</span></li><li style="--depth:1"><code dir="ltr"><span data-c="3" data-p="4">\d{4}</span></code><span>4 digits</span></li><li><code dir="ltr"><span data-c="s" data-p="5">)?</span></code><span>end of group, optional</span></li><li><code dir="ltr"><span data-c="a" data-p="6">$</span></code><span>the end of the text</span></li></ol>
+      </details>
+    </section>
+    
+    <section aria-labelledby="texts-title"><div class="section-title"><h2 id="texts-title">Tested texts</h2></div><p class="tries"><span>Takes</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%7B5%7D(%3F%3A-%5C%5Cd%7B4%7D)%3F%24%22%2C%22text%22%3A%2202108%22%7D"><code dir="ltr">&quot;02108&quot;</code></a><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%7B5%7D(%3F%3A-%5C%5Cd%7B4%7D)%3F%24%22%2C%22text%22%3A%2220500-0003%22%7D"><code dir="ltr">&quot;20500-0003&quot;</code></a><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%7B5%7D(%3F%3A-%5C%5Cd%7B4%7D)%3F%24%22%2C%22text%22%3A%2200000%22%7D"><code dir="ltr">&quot;00000&quot;</code></a></p><p class="tries"><span>Refuses</span><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%7B5%7D(%3F%3A-%5C%5Cd%7B4%7D)%3F%24%22%2C%22text%22%3A%222108%22%7D"><code dir="ltr">&quot;2108&quot;</code></a><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%7B5%7D(%3F%3A-%5C%5Cd%7B4%7D)%3F%24%22%2C%22text%22%3A%22205000003%22%7D"><code dir="ltr">&quot;205000003&quot;</code></a><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%7B5%7D(%3F%3A-%5C%5Cd%7B4%7D)%3F%24%22%2C%22text%22%3A%2220500-003%22%7D"><code dir="ltr">&quot;20500-003&quot;</code></a><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%7B5%7D(%3F%3A-%5C%5Cd%7B4%7D)%3F%24%22%2C%22text%22%3A%2220500%200003%22%7D"><code dir="ltr">&quot;20500 0003&quot;</code></a><a class="chip" href="../../#read=%7B%22pattern%22%3A%22%5E%5C%5Cd%7B5%7D(%3F%3A-%5C%5Cd%7B4%7D)%3F%24%22%2C%22text%22%3A%2220500-0003%5Cn%22%7D"><code dir="ltr">&quot;20500-0003\n&quot;</code></a></p></section><section class="article code" aria-labelledby="code-title"><h2 id="code-title">In another language</h2><details><summary>Python</summary><pre dir="ltr" tabindex="0"><code>import re
+
+regex = re.compile(r&quot;\A[0-9]{5}(?:-[0-9]{4}){0,1}\Z&quot;)</code></pre></details><details><summary>Java</summary><pre dir="ltr" tabindex="0"><code>public final class RegexExample {
+    public static final java.util.regex.Pattern regex = java.util.regex.Pattern.compile(&quot;\\A[0-9]{5}(?:-[0-9]{4}){0,1}\\z&quot;);
+}</code></pre></details><details><summary>Go</summary><pre dir="ltr" tabindex="0"><code>package main
+
+import &quot;regexp&quot;
+
+func main() {
+    regex, err := regexp.Compile(`\A[0-9]{5}(?:-[0-9]{4}){0,1}\z`)
+    if err != nil { panic(err) }
+    _ = regex
+}</code></pre></details><details><summary>C#</summary><pre dir="ltr" tabindex="0"><code>var regex = new System.Text.RegularExpressions.Regex(@&quot;\A[0-9]{5}(?:-[0-9]{4}){0,1}\z&quot;, System.Text.RegularExpressions.RegexOptions.CultureInvariant, System.TimeSpan.FromMilliseconds(1200));</code></pre></details><details><summary>PHP</summary><pre dir="ltr" tabindex="0"><code>&lt;?php
+
+$regex = '~\A[0-9]{5}(?:-[0-9]{4}){0,1}\z~u';</code></pre></details><details><summary>Ruby</summary><pre dir="ltr" tabindex="0"><code>regex = /\A[0-9]{5}(?:-[0-9]{4}){0,1}\z/</code></pre></details><details><summary>Rust</summary><pre dir="ltr" tabindex="0"><code>use regex::Regex;
+
+fn main() -&gt; Result&lt;(), regex::Error&gt; {
+    let _regex = Regex::new(r&quot;\A[0-9]{5}(?:-[0-9]{4}){0,1}\z&quot;)?;
+    Ok(())
+}</code></pre></details></section>
+    <section class="article">
+        <h2>Keep it as text</h2>
+        <p>New England ZIP codes begin with 0. Stored as a number, <code dir="ltr">02139</code> becomes 2139.</p>
+        <h2>Other countries</h2>
+        <p>UK, Canadian and Irish codes contain letters. If your form is international, accept free text and let the carrier check it.</p>
+    </section>
+    <nav class="related" aria-labelledby="related-title"><h2 id="related-title">Read next</h2><ul><li><a href="../../regex/phone-number/">Regex for a US phone number</a></li><li><a href="../../syntax/question-mark/">What does ? mean in a regex?</a></li><li><a href="../../fix/regex-exact-match/">How do I match an exact string with a regex?</a></li></ul></nav>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="More pages">
+      <div><h2>Look up</h2><ul><li><a href="../../cheat-sheet/">Regex cheat sheet</a></li><li><a href="../../cheat-sheet/python/">Python cheat sheet</a></li><li><a href="../../recipes.html">Regex recipes</a></li><li><a href="../../syntax/metacharacters/">Metacharacters</a></li><li><a href="../../syntax/dot/">Wildcard</a></li><li><a href="../../syntax/lookahead/">Lookahead</a></li></ul></div>
+      <div><h2>By language</h2><ul><li><a href="../../python-regex-tester/">Python</a></li><li><a href="../../javascript-regex-tester/">JavaScript</a></li><li><a href="../../java-regex-tester/">Java</a></li><li><a href="../../csharp-regex-tester/">C#</a></li><li><a href="../../php-regex-tester/">PHP</a></li><li><a href="../../go-regex-tester/">Go</a></li><li><a href="../../ruby-regex-tester/">Ruby</a></li><li><a href="../../rust-regex-tester/">Rust</a></li></ul></div>
+      <div><h2>Tools</h2><ul><li><a href="../../workshop/">Workshop</a></li><li><a href="../../regex-to-english/">Regex to English</a></li><li><a href="../../regex-visualizer/">Regex visualizer</a></li><li><a href="../../redos-checker/">ReDoS checker</a></li><li><a href="../../regex101-alternative/">Compared with regex101</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans">Source on GitHub</a></li><li><a href="https://www.npmjs.com/package/regex-for-humans">npm package</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/MCP.md">MCP server</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/CLI.md">Command line</a></li><li><a href="https://github.com/OthmaneBlial/Regex-For-Humans/issues/new/choose">Report a wrong reading</a></li></ul></div>
+    </nav>
+    <p>MIT licensed. No AI at runtime, no tracking. Your regex stays in your browser.</p>
+    <p class="readmes">README in <a lang="en" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/README.md">English</a> <a lang="zh-CN" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.zh-CN.md">简体中文</a> <a lang="es" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.es.md">Español</a> <a lang="fr" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.fr.md">Français</a> <a lang="pt-BR" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.pt-BR.md">Português</a> <a lang="ja" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ja.md">日本語</a> <a lang="de" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.de.md">Deutsch</a> <a lang="hi" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.hi.md">हिन्दी</a> <a lang="ar" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ar.md">العربية</a> <a lang="ur" href="https://github.com/OthmaneBlial/Regex-For-Humans/blob/main/docs/i18n/README.ur.md">اردو</a></p>
+  </footer>
+</body>
+</html>

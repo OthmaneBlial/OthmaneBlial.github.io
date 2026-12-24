@@ -1,5 +1,5 @@
-import { expectationChecks, readExpectation } from "./expectations.js?v=2ff762327c5b";
-import { OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=2ff762327c5b";
+import { expectationChecks, readExpectation } from "./expectations.js?v=82723c3f869a";
+import { OUTPUT_LIMITS, OutputBudget } from "./output-budget.js?v=82723c3f869a";
 
 /** @typedef {import("./worker-protocol.d.ts").TestPayload} TestPayload */
 /** @typedef {import("./worker-protocol.d.ts").TestRequest} TestRequest */
