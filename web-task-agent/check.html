@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Check a claim against its page: Web Task Agent</title>
+  <meta name="description" content="Paste sentences from a report and the text of the page they cite. See which quotes, numbers, dates and names are really there. Runs in your browser." />
+  <meta property="og:title" content="Check a claim against its page: Web Task Agent" />
+  <meta property="og:description" content="Paste sentences from a report and the text of the page they cite. See which quotes, numbers, dates and names are really there. Runs in your browser." />
+  <meta property="og:image" content="https://othmaneblial.github.io/web-task-agent/assets/social-preview.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://othmaneblial.github.io/web-task-agent/check.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=marker-1" />
+  <link rel="stylesheet" href="assets/report-rows.css?v=marker-1" />
+  <link rel="stylesheet" href="identity.css?v=marker-1" />
+  <script src="assets/report-checker.js" defer></script>
+  <script src="check.js" defer></script>
+</head>
+<body data-page="check">
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html"><mark>Web Task Agent</mark></a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a aria-current="page" href="check.html">Try it</a>
+        <a href="sample-check.html">Sample result</a>
+        <a href="verify.html">Receipts</a>
+        <a href="docs.html">Docs</a>
+        <a href="https://github.com/OthmaneBlial/web-task-agent">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <h1 class="page-h1">Paste a claim. Paste the page.</h1>
+      <p class="page-lede">This runs the same matcher as the command line, inside this tab. Nothing you paste is sent or saved.</p>
+      <div class="paste">
+        <label><span>Sentences from the report</span><textarea id="report" rows="8" spellcheck="false"></textarea></label>
+        <label><span>Text of the cited page</span><textarea id="page" rows="8" spellcheck="false"></textarea></label>
+      </div>
+      <div class="paste-bar"><p id="status" role="status"></p><button class="button" id="example" type="button">Load the example</button><button class="button" id="clear" type="button">Clear</button></div>
+      <div class="heads" aria-hidden="true" hidden><b></b><b>The report says</b><b>The page says</b></div>
+      <div id="rows"></div>
+      <p class="quiet">Not found means the words are not in the text you pasted. It does not mean the claim is false. A browser page can’t open other sites, so use the command line to check every link in a report at once:</p>
+      <pre class="command"><code>npx --yes github:OthmaneBlial/web-task-agent check report.md</code></pre>
+      <noscript><p>This page needs JavaScript. The command line version doesn’t need a browser.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>

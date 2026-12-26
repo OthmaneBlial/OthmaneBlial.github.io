@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>What the great space telescopes cost, weigh and found: report check</title>
+<style>
+:root{--paper:#fff;--desk:#e9edf1;--ink:#12161c;--soft:#56606d;--rule:#cfd6de;--pen:#ffe63b;--red:#c8102e;--amber:#8a5a00;--teal:#0b6477;--green:#14663a;--link:#1746c7}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:.15em}
+main,header,footer{max-width:1180px;margin:0 auto;padding:0 28px}
+header{padding-top:40px}
+.brand{margin:0 0 28px;font-weight:600;font-size:15px}
+.brand mark{background:linear-gradient(transparent 8%,var(--pen) 8%,var(--pen) 92%,transparent 92%);color:inherit;padding:0 .12em;margin:0 -.12em}
+h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
+.sum{margin:14px 0 26px;color:var(--soft);max-width:68ch}
+.bar{display:flex;gap:3px;height:14px;margin:0 0 14px}
+.bar span{flex:var(--n) 1 0;min-width:6px;background:var(--c)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.pick label{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 14px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;cursor:pointer;font-size:15px}
+.pick label::before{content:"";width:10px;height:10px;background:var(--c,var(--ink))}
+input[name=show]{position:absolute;opacity:0;width:1px;height:1px}
+#all:checked~header [for=all],#f-missing:checked~header [for=f-missing],#f-partial:checked~header [for=f-partial],#f-unread:checked~header [for=f-unread],#f-found:checked~header [for=f-found]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+#all:focus-visible~header [for=all],#f-missing:focus-visible~header [for=f-missing],#f-partial:focus-visible~header [for=f-partial],#f-unread:focus-visible~header [for=f-unread],#f-found:focus-visible~header [for=f-found]{outline:3px solid var(--link);outline-offset:2px}
+#f-missing:checked~main article:not(.missing),#f-partial:checked~main article:not(.partial),#f-unread:checked~main article:not(.unread),#f-found:checked~main article:not(.found){display:none}
+details{margin:26px 0 0;background:var(--paper);border-radius:4px;padding:16px 24px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+footer{padding-top:26px;padding-bottom:56px;color:var(--soft);font-size:15px}
+footer p{max-width:75ch}
+@media(max-width:760px){main,header,footer{padding-left:16px;padding-right:16px}header{padding-top:24px}}
+@media print{body{background:#fff}.pick{display:none}article{break-inside:avoid}mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.missing{--c:var(--red)}.partial{--c:#e59a00}.unread{--c:#6d8b99}.found{--c:#2f8f5b}
+.heads,article{display:grid;grid-template-columns:112px minmax(0,1fr) minmax(0,1fr)}
+.heads{color:var(--soft);font-size:14px;padding:0 0 8px}
+.heads b{font-weight:600;padding:0 24px}
+article{background:var(--paper);border-top:1px solid var(--rule)}
+article:first-of-type{border-radius:4px 4px 0 0;border-top:0}
+article:last-of-type{border-radius:0 0 4px 4px}
+.tag{margin:0;padding:22px 0 22px 18px;border-left:6px solid var(--c);font-weight:600;font-size:15px;line-height:1.3}
+.tag small{display:block;font-weight:400;color:var(--soft);margin-top:4px;font-size:13px}
+.says{margin:0;padding:20px 24px;font-size:17px;overflow-wrap:anywhere}
+.page{padding:20px 24px;border-left:1px solid var(--rule);min-width:0}
+.source+.source{margin-top:18px;padding-top:18px;border-top:1px dashed var(--rule)}
+.from{margin:0 0 6px;font-size:14px;overflow-wrap:anywhere}
+.from span{color:var(--soft)}
+blockquote{margin:0;font:17px/1.55 Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;overflow-wrap:anywhere}
+.reason{margin:0;color:var(--soft)}
+.note{margin:8px 0 0;font-size:14px;color:var(--amber)}
+mark{background:none;color:inherit}
+mark.gone{color:var(--red);text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:.22em}
+mark.loose{text-decoration:underline dotted #b87a00 2px;text-underline-offset:.22em}
+mark.near{text-decoration:underline solid var(--red) 2px;text-underline-offset:.2em}
+mark.hit{background:linear-gradient(transparent 8%,var(--pen) 8%,var(--pen) 92%,transparent 92%);color:inherit;padding:0 .12em;margin:0 -.12em}
+@media(max-width:760px){.heads{display:none}article{grid-template-columns:minmax(0,1fr)}.tag{padding:14px 16px 0;display:flex;gap:10px;align-items:baseline}.tag small{margin:0}.says{border-left:6px solid var(--c);padding:8px 16px 16px}.page{border-left:6px solid var(--c);border-top:1px dashed var(--rule);padding:14px 16px 18px}}
+</style>
+</head>
+<body>
+<input type="radio" name="show" id="all" checked aria-label="Show all"><input type="radio" name="show" id="f-missing" aria-label="Show not found"><input type="radio" name="show" id="f-partial" aria-label="Show partial"><input type="radio" name="show" id="f-unread" aria-label="Show unreadable"><input type="radio" name="show" id="f-found" aria-label="Show found">
+<header>
+<p class="brand"><mark>Web Task Agent</mark> report check</p>
+<h1>What the great space telescopes cost, weigh and found</h1>
+<p class="sum">12 of 25 cited sentences matched the page they cite. 22 of 25 pages could be read.</p>
+<div class="bar" role="img" aria-label="3 not found, 7 partial, 3 unreadable, 12 found"><span class="missing" style="--n:3"></span><span class="partial" style="--n:7"></span><span class="unread" style="--n:3"></span><span class="found" style="--n:12"></span></div>
+<div class="pick"><label for="all">All 25</label><label class="missing" for="f-missing">Not found 3</label><label class="partial" for="f-partial">Partial 7</label><label class="unread" for="f-unread">Unreadable 3</label><label class="found" for="f-found">Found 12</label></div>
+</header>
+<main>
+<div class="heads" aria-hidden="true"><b></b><b>The report says</b><b>The cited page says</b></div>
+<article class="missing" id="c-356437e87dd1">
+<h2 class="tag">Not found<small>line 5</small></h2>
+<p class="says"><mark class="hit" title="On the page">NASA</mark> says <mark class="hit" title="On the page">Hubble</mark> has made more than <mark class="gone" title="Not on the page">1.6 million</mark> observations over its lifetime.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://science.nasa.gov/mission/hubble/overview/about-hubble/" rel="noopener noreferrer nofollow">About Hubble - NASA Science</a> <span>science.nasa.gov</span></p><blockquote><mark class="hit">Hubble</mark> has made more than 1.7 million observations over the course of its lifetime.</blockquote></div></div>
+</article>
+<article class="missing" id="c-0873608faa4a">
+<h2 class="tag">Not found<small>line 13</small></h2>
+<p class="says">At <mark class="gone" title="Not on the page">22,753</mark> kilograms with its booster, it was the heaviest payload a shuttle had ever launched.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://www.nasa.gov/mission/chandra-x-ray-observatory/" rel="noopener noreferrer nofollow">Chandra X-ray Observatory - NASA Science</a> <span>nasa.gov</span></p><p class="reason">Nothing on the page resembles this sentence.</p></div></div>
+</article>
+<article class="missing" id="c-7967d5811099">
+<h2 class="tag">Not found<small>line 21</small></h2>
+<p class="says"><mark class="hit" title="On the page">WMAP</mark> found that ordinary atoms make up only <mark class="gone" title="Not on the page">4.6%</mark> of the universe.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://map.gsfc.nasa.gov/universe/uni_matter.html" rel="noopener noreferrer nofollow">WMAP Overview - NASA Science</a> <span>map.gsfc.nasa.gov</span></p><blockquote>Determined that ordinary atoms (also called baryons) make up only about 5% of the universe.</blockquote></div></div>
+</article>
+<article class="partial" id="c-97c9712fb42e">
+<h2 class="tag">Partial<small>line 5</small></h2>
+<p class="says">It circles <mark class="hit" title="On the page">Earth</mark> about every <mark class="hit" title="On the page">95</mark> minutes at an altitude of roughly <mark class="gone" title="Not on the page">320</mark> miles.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://science.nasa.gov/mission/hubble/overview/faqs/" rel="noopener noreferrer nofollow">Hubble FAQs - NASA Science</a> <span>science.nasa.gov</span></p><blockquote>Hubble orbits at a speed of 17,000 miles per hour (27,000 kph) and completes one orbit approximately every <mark class="hit">95</mark> minutes.</blockquote></div></div>
+</article>
+<article class="partial" id="c-e84c2fe70df2">
+<h2 class="tag">Partial<small>line 5</small></h2>
+<p class="says">Astronauts visited it five times between <mark class="loose" title="On the page, but attached to something else">1993</mark> and <mark class="loose" title="On the page, but attached to something else">2009</mark> to repair and upgrade it.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/" rel="noopener noreferrer nofollow">Astronaut Missions to Hubble - NASA Science</a> <span>science.nasa.gov</span></p><blockquote>The ability to make repairs and upgrade Hubble&#39;s instruments while in orbit became even more important when in 1990, shortly after deployment, NASA discovered that the observatory&#39;s primary mirror had an aberration that affected the clarity of the telescope&#39;s early images.</blockquote><p class="note">1993 is on the page, but attached to something else.</p><p class="note">2009 is on the page, but attached to something else.</p></div></div>
+</article>
+<article class="partial" id="c-f7e4c0cff932">
+<h2 class="tag">Partial<small>line 13</small></h2>
+<p class="says">Spitzer data helped reveal the seven Earth-size planets around the star <mark class="hit" title="On the page">TRAPPIST-1</mark>, about <mark class="loose" title="On the page, but attached to something else">40</mark> light-years away.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://en.wikipedia.org/wiki/TRAPPIST-1" rel="noopener noreferrer nofollow">TRAPPIST-1 - Wikipedia</a> <span>en.wikipedia.org</span></p><blockquote><mark class="hit">TRAPPIST-1</mark> is in the constellation Aquarius, [27] five degrees south of the celestial equator. [e] [1] [39] It is a relatively close star [40] located <mark class="hit">40.66±0.04</mark> light-years from Earth, [f] [1] with a large proper motion [g] [40] and no companion stars.</blockquote><p class="note">The page has a more precise figure than 40: 40.66±0.04.</p></div></div>
+</article>
+<article class="partial" id="c-fb4502845355">
+<h2 class="tag">Partial<small>line 17</small></h2>
+<p class="says">Kepler watched more than <mark class="loose" title="On the page, but attached to something else">530,000</mark> stars and found <mark class="loose" title="On the page, but attached to something else">2,662</mark> confirmed planets.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://en.wikipedia.org/wiki/Kepler_space_telescope" rel="noopener noreferrer nofollow">Kepler space telescope - Wikipedia</a> <span>en.wikipedia.org</span></p><blockquote>Kepler observed <mark class="hit">530,506</mark> stars, and had detected 2,778 confirmed planets as of June 16, 2023.</blockquote><p class="note">The page has a more precise figure than 530,000: 530,506.</p><p class="note">2,662 is on the page, but attached to something else.</p></div></div>
+</article>
+<article class="partial" id="c-3cd11e3b7105">
+<h2 class="tag">Partial<small>line 21</small></h2>
+<p class="says">The Planck mission put the age of the universe at <mark class="loose" title="On the page, but attached to something else">13.8 billion</mark> years.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://en.wikipedia.org/wiki/Planck_(spacecraft)" rel="noopener noreferrer nofollow">Planck (spacecraft) - Wikipedia</a> <span>en.wikipedia.org</span></p><blockquote>According to the team, the Universe is <mark class="hit">13.798±0.037 billion</mark>-years-old, and contains 4.82%±0.05% ordinary matter, 26.8%±0.4% dark matter and 69%±1% dark energy.</blockquote><p class="note">The page has a more precise figure than 13.8 billion: 13.798±0.037 billion.</p></div></div>
+</article>
+<article class="partial" id="c-5c7514bff5ef">
+<h2 class="tag">Partial<small>line 25</small></h2>
+<p class="says">The <mark class="hit" title="On the page">Nancy Grace Roman Space Telescope</mark> has a <mark class="gone" title="Not on the page">2.4</mark>-meter mirror and a field of view at least <mark class="hit" title="On the page">100</mark> times larger than <mark class="hit" title="On the page">Hubble&#39;s</mark>.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://science.nasa.gov/mission/roman-space-telescope/" rel="noopener noreferrer nofollow">Nancy Grace Roman Space Telescope - NASA Science</a> <span>science.nasa.gov</span></p><blockquote>Named after NASA&#39;s first chief astronomer, the &#39;mother of the Hubble Space Telescope,&#39; the <mark class="hit">Nancy Grace Roman Space Telescope</mark> will have a field of view at least <mark class="hit">100</mark> times larger than <mark class="hit">Hubble&#39;s</mark>, potentially measuring light from a billion galaxies in its lifetime.</blockquote></div></div>
+</article>
+<article class="partial" id="c-476a8e1c0182">
+<h2 class="tag">Partial<small>line 25</small></h2>
+<p class="says">Its <mark class="hit" title="On the page">Wide Field Instrument</mark> is a <mark class="loose" title="On the page, but attached to something else">300</mark>-megapixel camera.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope" rel="noopener noreferrer nofollow">Nancy Grace Roman Space Telescope - Wikipedia</a> <span>en.wikipedia.org</span></p><blockquote>The <mark class="hit">Wide-Field Instrument</mark> (WFI) is a <mark class="hit">300.8</mark>-megapixel multi-band visible and near-infrared camera, providing image sharpness comparable to the Hubble Space Telescope over a 0.28-square-degree field of view, 100 times larger than imaging cameras on the Hubble.</blockquote><p class="note">The page has a more precise figure than 300: 300.8.</p></div></div>
+</article>
+<article class="unread" id="c-e1e493af397e">
+<h2 class="tag">Unreadable<small>line 13</small></h2>
+<p class="says">Spitzer was switched off on January 30, 2020 after more than 16 years in space.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://www.jpl.nasa.gov/missions/spitzer-space-telescope/" rel="noopener noreferrer nofollow">jpl.nasa.gov</a> <span>jpl.nasa.gov</span></p><p class="reason">Couldn’t read this page: the site refused automated reading (HTTP 403).</p></div></div>
+</article>
+<article class="unread" id="c-54b6f4932365">
+<h2 class="tag">Unreadable<small>line 21</small></h2>
+<p class="says">Gaia measured the positions of nearly two billion stars before it was retired in March 2025.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia" rel="noopener noreferrer nofollow">esa.int</a> <span>esa.int</span></p><p class="reason">Couldn’t read this page: dead link (HTTP 404).</p></div></div>
+</article>
+<article class="unread" id="c-01eeec299bff">
+<h2 class="tag">Unreadable<small>line 25</small></h2>
+<p class="says">SPHEREx launched on March 11, 2025 and will map the whole sky in 102 colors.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://www.jpl.nasa.gov/missions/spherex/" rel="noopener noreferrer nofollow">jpl.nasa.gov</a> <span>jpl.nasa.gov</span></p><p class="reason">Couldn’t read this page: the site refused automated reading (HTTP 403).</p></div></div>
+</article>
+<article class="found" id="c-42eb1a2e3bb9">
+<h2 class="tag">Found<small>line 5</small></h2>
+<p class="says">The <mark class="hit" title="On the page">Hubble Space Telescope</mark> was launched on <mark class="hit" title="On the page">April 24, 1990</mark>, and its main mirror is <mark class="hit" title="On the page">2.4</mark> meters across.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://en.wikipedia.org/wiki/Hubble_Space_Telescope" rel="noopener noreferrer nofollow">Hubble Space Telescope - Wikipedia</a> <span>en.wikipedia.org</span></p><blockquote>Design and fabrication of the NASA <mark class="hit">2.4</mark>-meter space telescope.</blockquote></div></div>
+</article>
+<article class="found" id="c-003b4dfc6b07">
+<h2 class="tag">Found<small>line 9</small></h2>
+<p class="says">Webb lifted off on <mark class="hit" title="On the page">December 25, 2021</mark> on an <mark class="hit" title="On the page">Ariane 5</mark> rocket from <mark class="hit" title="On the page">French Guiana</mark>.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://en.wikipedia.org/wiki/James_Webb_Space_Telescope" rel="noopener noreferrer nofollow">James Webb Space Telescope - Wikipedia</a> <span>en.wikipedia.org</span></p><blockquote>Launch date <mark class="hit">25 December 2021</mark> (2021-12-25), 12:20 UTC [4]</blockquote></div></div>
+</article>
+<article class="found" id="c-e63ee649877b">
+<h2 class="tag">Found<small>line 9</small></h2>
+<p class="says">Its primary mirror is <mark class="hit" title="On the page">6.5</mark> meters wide and is made of <mark class="hit" title="On the page">18</mark> hexagonal segments.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://science.nasa.gov/mission/webb/webbs-mirrors/" rel="noopener noreferrer nofollow">Webb&#39;s Mirrors - NASA Science</a> <span>science.nasa.gov</span></p><blockquote>Each of the primary mirror&#39;s <mark class="hit">18</mark> hexagonal-shaped mirror segments is 1.32 meters (4.3 feet) in diameter, flat to flat.</blockquote></div></div>
+</article>
+<article class="found" id="c-37830dedc13b">
+<h2 class="tag">Found<small>line 9</small></h2>
+<p class="says">The five-layer sunshield is about the size of a tennis court.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://science.nasa.gov/mission/webb/webbs-sunshield/" rel="noopener noreferrer nofollow">Webb&#39;s Sunshield - NASA Science</a> <span>science.nasa.gov</span></p><blockquote>The sunshield is roughly the size of a tennis court.</blockquote></div></div>
+</article>
+<article class="found" id="c-a4cdfbfcb593">
+<h2 class="tag">Found<small>line 9</small></h2>
+<p class="says">The telescope orbits the <mark class="hit" title="On the page">Sun</mark> <mark class="hit" title="On the page">1.5 million</mark> kilometers from <mark class="hit" title="On the page">Earth</mark>, at the second <mark class="hit" title="On the page">Lagrange</mark> point.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://science.nasa.gov/mission/webb/orbit/" rel="noopener noreferrer nofollow">Orbit - NASA Science</a> <span>science.nasa.gov</span></p><blockquote>The James Webb Space Telescope is not in orbit around the <mark class="hit">Earth</mark>, like the Hubble Space Telescope is - it actually orbits the <mark class="hit">Sun</mark>, <mark class="hit">1.5 million</mark> kilometers (1 million miles) away from the Earth at what is called the second <mark class="hit">Lagrange</mark> point or L2.</blockquote></div></div>
+</article>
+<article class="found" id="c-7a24188cb5f2">
+<h2 class="tag">Found<small>line 9</small></h2>
+<p class="says"><mark class="hit" title="On the page">NASA</mark>&#39;s share of the project cost about <mark class="hit" title="On the page">$9.7 billion</mark> over <mark class="hit" title="On the page">24</mark> years.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://www.planetary.org/articles/cost-of-the-jwst" rel="noopener noreferrer nofollow">How much does the James Webb Space Telescope... | The Planetary Society</a> <span>planetary.org</span></p><blockquote>The James Webb Space Telescope (JWST) is expected to cost <mark class="hit">NASA</mark> <mark class="hit">$9.7 billion</mark> over <mark class="hit">24</mark> years.</blockquote></div></div>
+</article>
+<article class="found" id="c-09f21189b7d9">
+<h2 class="tag">Found<small>line 13</small></h2>
+<p class="says">Chandra was launched by the <mark class="hit" title="On the page">Space Shuttle Columbia</mark> on <mark class="hit" title="On the page">July 23, 1999</mark>.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://en.wikipedia.org/wiki/Chandra_X-ray_Observatory" rel="noopener noreferrer nofollow">Chandra X-ray Observatory - Wikipedia</a> <span>en.wikipedia.org</span></p><blockquote>Launch date <mark class="hit">July 23, 1999</mark>, 04:30:59.984 (1999-07-23UTC04:30:59) UTC [3]</blockquote></div></div>
+</article>
+<article class="found" id="c-448b3a8b5c06">
+<h2 class="tag">Found<small>line 17</small></h2>
+<p class="says"><mark class="hit" title="On the page">NASA</mark> ended the mission on <mark class="hit" title="On the page">October 30, 2018</mark>, when the spacecraft ran out of fuel.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://science.nasa.gov/mission/kepler/" rel="noopener noreferrer nofollow">Kepler / K2 - NASA Science</a> <span>science.nasa.gov</span></p><blockquote>Before retiring the spacecraft on <mark class="hit">Oct. 30, 2018</mark>, scientists pushed Kepler to its full potential, successfully completing multiple observation campaigns and downloading valuable science data even after initial warnings of low fuel.</blockquote></div></div>
+</article>
+<article class="found" id="c-6413da4df79b">
+<h2 class="tag">Found<small>line 17</small></h2>
+<p class="says">Its successor <mark class="hit" title="On the page">TESS</mark> launched on <mark class="hit" title="On the page">April 18, 2018</mark> on a <mark class="hit" title="On the page">Falcon 9</mark> rocket.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://en.wikipedia.org/wiki/Transiting_Exoplanet_Survey_Satellite" rel="noopener noreferrer nofollow">Transiting Exoplanet Survey Satellite - Wikipedia</a> <span>en.wikipedia.org</span></p><blockquote>Launch date <mark class="hit">18 April 2018</mark>, 22:51:30 UTC [5]</blockquote></div></div>
+</article>
+<article class="found" id="c-f0355783ece5">
+<h2 class="tag">Found<small>line 17</small></h2>
+<p class="says">Astronomers have now confirmed more than <mark class="hit" title="On the page">6,000</mark> planets outside the solar system.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://science.nasa.gov/exoplanets/" rel="noopener noreferrer nofollow">Exoplanets - NASA Science</a> <span>science.nasa.gov</span></p><blockquote>&#39;We Are Seekers&#39; - And We Have Confirmed More Than <mark class="hit">6,000</mark> Worlds Beyond Our Own</blockquote></div></div>
+</article>
+<article class="found" id="c-50727c6b3412">
+<h2 class="tag">Found<small>line 21</small></h2>
+<p class="says">Euclid launched on <mark class="hit" title="On the page">July 1, 2023</mark> and will map one third of the sky over six years.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://www.esa.int/Science_Exploration/Space_Science/Euclid" rel="noopener noreferrer nofollow">Euclid</a> <span>esa.int</span></p><blockquote>Launch: <mark class="hit">1 July 2023</mark></blockquote></div></div>
+</article>
+<article class="found" id="c-6e153244a46e">
+<h2 class="tag">Found<small>line 25</small></h2>
+<p class="says">The <mark class="hit" title="On the page">Habitable Worlds Observatory</mark> is meant to look for signs of life on at least <mark class="hit" title="On the page">25</mark> potentially habitable planets.</p>
+<div class="page"><div class="source"><p class="from"><a href="https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/" rel="noopener noreferrer nofollow">Habitable Worlds Observatory - NASA Science</a> <span>science.nasa.gov</span></p><blockquote>The mission&#39;s main objective: identify and directly image <mark class="hit">25</mark> potentially habitable worlds.</blockquote></div></div>
+</article>
+
+</main>
+<footer>
+<p>NOT FOUND means the words are not on the cited page. It does not mean the claim is false. FOUND means the words are there, not that the claim is true.</p>
+<p>Checked 2026-12-26 00:30 UTC with <a href="https://github.com/OthmaneBlial/web-task-agent">web-task-agent check</a>. No AI model was used.</p>
+</footer>
+</body>
+</html>

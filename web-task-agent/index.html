@@ -3,71 +3,81 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Web Task Agent — Research you can check</title>
-  <meta name="description" content="Get a short web research report with source links and a file check you can run locally." />
-  <meta property="og:title" content="Web Task Agent — Research you can check" />
-  <meta property="og:description" content="A short report, links to its sources, and a local file check." />
-  <meta property="og:image" content="https://othmaneblial.github.io/web-task-agent/assets/social-preview.jpg" />
+  <title>Web Task Agent: check the links in an AI-written report</title>
+  <meta name="description" content="Open every link a report cites and see whether the page contains the quotes, numbers, dates and names credited to it. No API key, no AI model." />
+  <meta property="og:title" content="Web Task Agent: check the links in an AI-written report" />
+  <meta property="og:description" content="Open every link a report cites and see whether the page contains the quotes, numbers, dates and names credited to it. No API key, no AI model." />
+  <meta property="og:image" content="https://othmaneblial.github.io/web-task-agent/assets/social-preview.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://othmaneblial.github.io/web-task-agent/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=clear-copy-20260928" />
+  <link rel="stylesheet" href="styles.css?v=marker-1" />
+  <link rel="stylesheet" href="assets/report-rows.css?v=marker-1" />
+  <link rel="stylesheet" href="identity.css?v=marker-1" />
 </head>
 <body class="site-home" data-page="home">
   <div class="site-shell">
     <header class="topbar">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">W</span>
-        <span><strong>Web Task Agent</strong><small>Local research</small></span>
-      </a>
+      <a class="brand" href="index.html"><mark>Web Task Agent</mark></a>
       <nav class="topnav" aria-label="Main navigation">
+        <a href="check.html">Try it</a>
+        <a href="sample-check.html">Sample result</a>
+        <a href="verify.html">Receipts</a>
         <a href="docs.html">Docs</a>
         <a href="https://github.com/OthmaneBlial/web-task-agent">GitHub</a>
       </nav>
     </header>
-
     <main>
-      <section class="hero home-hero">
-        <div class="hero-copy">
-          <p class="eyebrow">PUBLIC WEB RESEARCH</p>
-          <h1>Get a report you can check.</h1>
-          <p class="hero-text">Ask a question. Get a short report with links to its sources.</p>
-          <div class="hero-actions">
-            <a class="button button-accent" href="receipt.html">Read the sample report</a>
-            <a class="button" href="docs.html#page=getting-started">How to run it</a>
-          </div>
-          <p class="home-note">Saved example. No setup or live search needed.</p>
+      <section class="lead">
+        <h1>Does the cited page <mark>really say that?</mark></h1>
+        <div class="lead-side">
+          <p>Give it an AI-written report. It opens every link and shows whether the page contains the quotes, numbers, dates and names credited to it.</p>
+          <pre class="command"><code>npx --yes github:OthmaneBlial/web-task-agent check report.md</code></pre>
+          <p class="quiet">Needs Node.js 22.12 or later and Git. No API key, no AI model, and your report isn’t uploaded.</p>
         </div>
-
-        <aside class="panel home-preview" aria-label="Preview of the sample report">
-          <div class="home-preview-head">
-            <span class="panel-kicker">SAMPLE REPORT</span>
-            <span class="home-status"><i aria-hidden="true"></i> Saved example</span>
-          </div>
-          <h2>Browser Agent Landscape</h2>
-          <p class="home-decision">A recommendation, what supports it, and what could change it.</p>
-          <div class="home-receipt-meta">
-            <span><strong>3</strong> source links</span>
-            <span><strong>Saved</strong> example data</span>
-          </div>
-        </aside>
       </section>
 
-      <section class="home-summary" aria-label="How it works">
-        <ol class="home-steps">
-          <li><span class="home-step-index">01</span><div><h2>Ask</h2><p>Choose a question and a research workflow.</p></div></li>
-          <li><span class="home-step-index">02</span><div><h2>Review</h2><p>Follow each finding back to its sources.</p></div></li>
-          <li><span class="home-step-index">03</span><div><h2>Check</h2><p>See whether saved files have changed.</p></div></li>
-        </ol>
-        <p class="home-privacy">Live research visits public sites. It may send source text to the AI service you choose. Reports and job data stay on your computer.</p>
+      <section aria-labelledby="real">
+        <div class="section-top">
+          <h2 id="real">What it found in one report</h2>
+          <p>An AI wrote 25 cited sentences about space telescopes from memory. 12 matched their page, 7 matched in part, 3 did not, and 3 pages couldn’t be read. <a href="sample-check.html">See all 25</a>.</p>
+        </div>
+        <div class="heads" aria-hidden="true"><b></b><b>The report says</b><b>The cited page says</b></div>
+        <article class="missing">
+          <h3 class="tag">Not found<small>line 5</small></h3>
+          <p class="says">NASA says Hubble has made more than <mark class="gone">1.6 million</mark> observations over its lifetime.</p>
+          <div class="page"><p class="from"><a href="https://science.nasa.gov/mission/hubble/overview/about-hubble/">About Hubble</a> <span>science.nasa.gov</span></p><blockquote>Hubble has made more than 1.7 million observations over the course of its lifetime.</blockquote></div>
+        </article>
+        <article class="missing">
+          <h3 class="tag">Not found<small>line 21</small></h3>
+          <p class="says">WMAP found that ordinary atoms make up only <mark class="gone">4.6%</mark> of the universe.</p>
+          <div class="page"><p class="from"><a href="https://map.gsfc.nasa.gov/universe/uni_matter.html">WMAP Overview</a> <span>map.gsfc.nasa.gov</span></p><blockquote>Determined that ordinary atoms (also called baryons) make up only about 5% of the universe.</blockquote></div>
+        </article>
+        <article class="found">
+          <h3 class="tag">Found<small>line 9</small></h3>
+          <p class="says">NASA’s share of the project cost about <mark class="hit">$9.7 billion</mark> over <mark class="hit">24</mark> years.</p>
+          <div class="page"><p class="from"><a href="https://www.planetary.org/articles/cost-of-the-jwst">Cost of the JWST</a> <span>www.planetary.org</span></p><blockquote>The James Webb Space Telescope (JWST) is expected to cost NASA <mark class="hit">$9.7 billion</mark> over <mark class="hit">24</mark> years.</blockquote></div>
+        </article>
+      </section>
+
+      <section class="verdicts" aria-label="How it works">
+        <h2>Four answers, and none of them is “false”</h2>
+        <dl>
+          <div class="found"><dt>Found</dt><dd>The words are on the page. The claim can still be wrong.</dd></div>
+          <div class="partial"><dt>Partial</dt><dd>Some of it is there, or a figure belongs to something else.</dd></div>
+          <div class="missing"><dt>Not found</dt><dd>The words aren’t there. A paraphrase can land here too.</dd></div>
+          <div class="unread"><dt>Unreadable</dt><dd>The site refused, the link is dead, or the page needs a browser. Never counted as a failure.</dd></div>
+        </dl>
+        <p>It compares words with code, so the same report and page always give the same answer. The <a href="https://github.com/OthmaneBlial/web-task-agent/blob/main/evaluation/check/RESULTS.md">test results</a> include its misses.</p>
+      </section>
+
+      <section class="two-ways">
+        <div><h2>Try it without installing</h2><p>Paste a few sentences and the text of a page. Nothing leaves the tab.</p><p><a class="button button-accent" href="check.html">Open the playground</a></p></div>
+        <div><h2>See what changed later</h2><p>Save a check as a Decision Receipt, then compare it with a later one to see which claims lost support. The file check catches changes. It cannot tell you whether a conclusion is correct.</p><p><a class="button" href="verify.html">Open the receipt verifier</a></p></div>
       </section>
     </main>
-
-    <footer class="footer">
-      <p><a href="docs.html">All guides</a> · <a href="verify.html">Check saved files</a> · <a href="https://github.com/OthmaneBlial/web-task-agent">GitHub repository</a></p>
-      <p class="home-limit">The file check catches changes. It cannot tell you whether a conclusion is correct.</p>
-    </footer>
+    <footer class="footer"><p><a href="docs.html#page=getting-started">Get started</a> · <a href="receipt.html">Sample research report</a> · <a href="challenge.html">Tamper challenge</a> · <a href="study.html">Reviewer study</a> · <a href="https://github.com/OthmaneBlial/web-task-agent">Source code, MIT</a></p></footer>
   </div>
 </body>
 </html>

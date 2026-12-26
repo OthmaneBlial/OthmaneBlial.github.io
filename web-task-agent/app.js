@@ -5,7 +5,7 @@ const DOC_PAGES = [
     slug: "getting-started",
     section: "Start",
     title: "Get started",
-    summary: "Read an example, then run live research.",
+    summary: "Check a report, or run live research.",
     path: "content/getting-started.md"
   },
   {

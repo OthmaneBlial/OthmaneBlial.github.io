@@ -4,17 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Can you catch one changed evidence file in 60 seconds? A local, telemetry-free Decision Receipt tamper challenge." />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light" />
   <meta property="og:title" content="The 60-second Decision Receipt tamper challenge" />
   <meta property="og:description" content="One AI research receipt. One changed file. Catch the broken integrity boundary locally — no upload or account." />
-  <meta property="og:image" content="https://othmaneblial.github.io/web-task-agent/assets/social-preview.jpg" />
+  <meta property="og:image" content="https://othmaneblial.github.io/web-task-agent/assets/social-preview.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://othmaneblial.github.io/web-task-agent/challenge.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <title>60-second tamper challenge — Web Task Agent</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css?v=2ff6b01" />
+  <link rel="stylesheet" href="styles.css?v=marker-1" />
   <link rel="stylesheet" href="challenge.css" />
+  <link rel="stylesheet" href="identity.css?v=marker-1" />
   <script src="assets/decision-receipt-verifier.js" defer></script>
   <script src="assets/web-verifier-fixtures.js" defer></script>
   <script src="challenge.js" defer></script>
@@ -22,17 +23,14 @@
 <body data-page="challenge">
   <a class="challenge-skip" href="#challenge-workbench">Skip to challenge</a>
   <div class="site-shell challenge-shell">
-    <header class="topbar challenge-topbar">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">W</span>
-        <span><strong>Web Task Agent</strong><small>Offline decision verification</small></span>
-      </a>
+    <header class="topbar">
+      <a class="brand" href="index.html"><mark>Web Task Agent</mark></a>
       <nav class="topnav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a aria-current="page" href="challenge.html">Challenge</a>
-        <a href="verify.html">Verifier</a>
-        <a href="study.html">Study</a>
+        <a href="check.html">Try it</a>
+        <a href="sample-check.html">Sample result</a>
+        <a aria-current="page" href="verify.html">Receipts</a>
         <a href="docs.html">Docs</a>
+        <a href="https://github.com/OthmaneBlial/web-task-agent">GitHub</a>
       </nav>
     </header>
 
