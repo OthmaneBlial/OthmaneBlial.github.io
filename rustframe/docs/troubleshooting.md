@@ -11,11 +11,19 @@ rustframe validate
 
 ### Rust and Cargo
 
-Install Rust 1.88 or newer with rustup and reopen the terminal. `rustframe doctor --json` reports `RF-DOCTOR-001` through `RF-DOCTOR-003` for Cargo, the compiler, and the resolved host triple.
+Install Rust 1.92 or newer with rustup and reopen the terminal. `rustframe doctor --json` reports `RF-DOCTOR-001` through `RF-DOCTOR-003` for Cargo, the compiler, and the resolved host triple.
 
 ### Linux WebKitGTK
 
 Install `pkg-config`, GTK 3 development files, and a WebKitGTK 4.1 development package. Debian and Ubuntu use `libgtk-3-dev` and `libwebkit2gtk-4.1-dev`; use the exact package names from your distribution rather than copying this command to an unrelated system.
+
+### Linux display
+
+`RF-DOCTOR-LINUX-004` names the display session. RustFrame windows open through X11, so a Wayland desktop needs XWayland, and a machine without a display needs `xvfb-run`. See [Platform support](./platform-support.md#linux-display-sessions).
+
+### Linux windows take half a minute to open
+
+GTK asks the desktop portal for settings before it draws. When the portal cannot start, which happens on bare window managers and in SSH or CI sessions, it waits about 25 seconds. Check it with `systemctl --user status xdg-desktop-portal`. In a session without a desktop, start the command with `dbus-run-session -- rustframe run app.html`.
 
 ### macOS Xcode tools
 
@@ -32,9 +40,11 @@ RustFrame's native development and verification hosts are Linux, Windows, and ma
 | Symptom | Why it happens | Next action |
 | --- | --- | --- |
 | `rustframe` is not found | The installer directory is not on `PATH` | Reopen the terminal, then run the installer’s printed PATH command. |
-| Rust is missing | The stock native runner is compiled on the host | Install Rust 1.88 or newer, then rerun `rustframe doctor`. |
+| Rust is missing | The stock native runner is compiled on the host | Install Rust 1.92 or newer, then rerun `rustframe doctor`. |
 | Linux WebView check fails | GTK or WebKit development packages are absent | Run the exact distribution command printed by `doctor`; package names differ by distribution. |
-| The frontend package cannot install | `rustframe-api@0.1.0-rc.2` has not completed its initial npm publication | Check the release status. Do not substitute a repository path in a public-project test. |
+| `npm install` reports `rustframe-api` not found | The project was created by a version before 0.2.1 | Create it again, or copy `vendor/rustframe-api` from a new project and set the dependency to `file:./vendor/rustframe-api`. |
+| `rustframe-player` is missing | Only one of the two installed programs was copied | Reinstall. `rustframe` and `rustframe-player` must be in the same folder. |
+| An HTML app looks unstyled or empty | It loads code from a site that is still off | Run `rustframe run app.html --inspect` to see which sites it uses, then allow them on the sheet. |
 
 ## Create and validate
 

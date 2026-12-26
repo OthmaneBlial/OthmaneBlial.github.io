@@ -1,15 +1,6 @@
-const HOME_COMMAND_TABS = document.querySelectorAll("[data-command-tab]");
-const HOME_COMMAND_PANELS = document.querySelectorAll("[data-command-panel]");
 const COPY_BUTTONS = document.querySelectorAll("[data-copy]");
 const REVEAL_ITEMS = document.querySelectorAll(".reveal");
 const GITHUB_REPO_BASE = "https://github.com/OthmaneBlial/rustframe/blob/main/";
-const FEATURED_DOC_IDS = [
-    "choosing-rustframe",
-    "architecture-overview",
-    "getting-started",
-    "runtime-and-capabilities",
-    "community-templates",
-];
 
 const DOCS = {
     "readme": {
@@ -19,6 +10,14 @@ const DOCS = {
         summary: "Start with the map of the guides, operator docs, and example references.",
         source: "docs/README.md",
         path: "docs/README.md",
+    },
+    "html-apps": {
+        title: "Run and bundle HTML files",
+        navLabel: "Run and bundle HTML files",
+        section: "core",
+        summary: "Open an HTML file as a desktop app, save data, ask for access, and share it.",
+        source: "docs/html-apps.md",
+        path: "docs/html-apps.md",
     },
     "getting-started": {
         title: "Getting started",
@@ -75,6 +74,30 @@ const DOCS = {
         summary: "Shape document desks, review queues, media libraries, and offline operations tools.",
         source: "docs/workflow-guides.md",
         path: "docs/workflow-guides.md",
+    },
+    "native-demo": {
+        title: "Real native demonstration",
+        navLabel: "Native demo",
+        section: "core",
+        summary: "Watch and reproduce the actual macOS filesystem, SQLite and review workflow.",
+        source: "docs/native-demo.md",
+        path: "docs/native-demo.md",
+    },
+    "explainer-video": {
+        title: "Narrated explainer video",
+        navLabel: "Explainer video",
+        section: "core",
+        summary: "Connect the manifest, native runtime, real workflow recording, and release evidence.",
+        source: "docs/explainer-video.md",
+        path: "docs/explainer-video.md",
+    },
+    "roadmap-execution": {
+        title: "Roadmap validation journal",
+        navLabel: "Validation journal",
+        section: "operations",
+        summary: "Exact local evidence and remaining release gates.",
+        source: "docs/validation/roadmap-execution.md",
+        path: "docs/validation/roadmap-execution.md",
     },
     "research-desk-architecture": {
         title: "Research Desk architecture case study",
@@ -246,12 +269,8 @@ const DOC_SOURCE_TO_ID = new Map(
 );
 
 setupNavigation();
-setupCommandTabs();
 setupCopyButtons();
-setupPolicyLab();
-setupSchemaLab();
 setupRevealObserver();
-setupHomePage();
 setupDocsPage();
 setupShowcasePage();
 
@@ -291,44 +310,6 @@ function setupNavigation() {
     });
 }
 
-function setupCommandTabs() {
-    if (!HOME_COMMAND_TABS.length) {
-        return;
-    }
-
-    const activateTab = (button) => {
-        const target = button.dataset.commandTab;
-        HOME_COMMAND_TABS.forEach((item) => {
-            const selected = item === button;
-            item.setAttribute("aria-selected", String(selected));
-            item.tabIndex = selected ? 0 : -1;
-        });
-        HOME_COMMAND_PANELS.forEach((panel) => {
-            panel.hidden = panel.dataset.commandPanel !== target;
-        });
-    };
-
-    HOME_COMMAND_TABS.forEach((button, index) => {
-        button.addEventListener("click", () => activateTab(button));
-        button.addEventListener("keydown", (event) => {
-            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
-                return;
-            }
-            event.preventDefault();
-            let nextIndex = index;
-            if (event.key === "ArrowLeft") nextIndex = (index - 1 + HOME_COMMAND_TABS.length) % HOME_COMMAND_TABS.length;
-            if (event.key === "ArrowRight") nextIndex = (index + 1) % HOME_COMMAND_TABS.length;
-            if (event.key === "Home") nextIndex = 0;
-            if (event.key === "End") nextIndex = HOME_COMMAND_TABS.length - 1;
-            const next = HOME_COMMAND_TABS[nextIndex];
-            activateTab(next);
-            next.focus();
-        });
-    });
-
-    activateTab(HOME_COMMAND_TABS[0]);
-}
-
 function setupCopyButtons() {
     if (!COPY_BUTTONS.length) {
         return;
@@ -342,106 +323,6 @@ function setupCopyButtons() {
             return button.closest("[data-command-panel]")?.querySelector("code")?.textContent || "";
         });
     });
-}
-
-function setupPolicyLab() {
-    const lab = document.querySelector("[data-policy-lab]");
-    if (!lab) {
-        return;
-    }
-
-    const controls = Array.from(lab.querySelectorAll("[data-capability-control]"));
-    const output = lab.querySelector("[data-policy-output]");
-    const count = lab.querySelector("[data-policy-count]");
-    const meter = lab.querySelector("[data-risk-meter]");
-    const label = lab.querySelector("[data-risk-label]");
-
-    const render = () => {
-        const selected = controls.filter((control) => control.checked).map((control) => control.value);
-        const elevated = selected.filter((permission) => permission.includes("write") || permission.startsWith("shell:"));
-        const score = Math.min(100, 18 + selected.length * 11 + elevated.length * 13);
-        output.textContent = JSON.stringify(
-            { security: { permissions: [{ window: "main", allow: selected }] } },
-            null,
-            2
-        );
-        count.textContent = `${selected.length} permission${selected.length === 1 ? "" : "s"}`;
-        meter.style.width = `${score}%`;
-        meter.style.background = score >= 70 ? "#ff4d00" : score >= 48 ? "#ffd447" : "#c7f65b";
-        label.textContent = score >= 70 ? "review broad native access" : score >= 48 ? "moderate local policy" : "narrow local policy";
-    };
-
-    controls.forEach((control) => control.addEventListener("change", render));
-    render();
-}
-
-function setupSchemaLab() {
-    const lab = document.querySelector("[data-schema-lab]");
-    const tools = globalThis.RustFrameSiteTools;
-    if (!lab || !tools) {
-        return;
-    }
-
-    const input = lab.querySelector("[data-schema-input]");
-    const output = lab.querySelector("[data-types-output]");
-    const status = lab.querySelector("[data-schema-status]");
-    const reset = lab.querySelector("[data-schema-reset]");
-    const download = lab.querySelector("[data-starter-download]");
-    let example = "";
-    let currentSchema = null;
-    let renderTimer = null;
-
-    const render = () => {
-        status.classList.remove("is-valid", "is-invalid");
-        try {
-            const schema = JSON.parse(input.value);
-            const errors = tools.validateSchema(schema);
-            if (errors.length) {
-                throw new Error(errors[0]);
-            }
-            output.textContent = tools.renderTypescript(schema);
-            status.textContent = `${schema.tables.length} table${schema.tables.length === 1 ? "" : "s"} · valid schema v${schema.version}`;
-            status.classList.add("is-valid");
-            download.disabled = false;
-            currentSchema = schema;
-        } catch (error) {
-            output.textContent = `Validation stopped\n\n${String(error.message || error)}`;
-            status.textContent = "Fix the highlighted contract";
-            status.classList.add("is-invalid");
-            download.disabled = true;
-            currentSchema = null;
-        }
-    };
-
-    input.addEventListener("input", () => {
-        window.clearTimeout(renderTimer);
-        renderTimer = window.setTimeout(render, 120);
-    });
-    reset.addEventListener("click", () => {
-        input.value = example;
-        render();
-        input.focus();
-    });
-    download.addEventListener("click", () => {
-        if (currentSchema) {
-            tools.downloadStarter(currentSchema);
-        }
-    });
-
-    fetch("examples/schema.json")
-        .then((response) => {
-            if (!response.ok) throw new Error("Unable to load the verified schema fixture");
-            return response.text();
-        })
-        .then((source) => {
-            example = source.trim();
-            input.value = example;
-            render();
-        })
-        .catch((error) => {
-            status.textContent = String(error.message || error);
-            status.classList.add("is-invalid");
-        });
 }
 
 function setupRevealObserver() {
@@ -471,24 +352,6 @@ function setupRevealObserver() {
     );
 
     REVEAL_ITEMS.forEach((item) => observer.observe(item));
-}
-
-function setupHomePage() {
-    const container = document.getElementById("featured-docs");
-    if (!container) {
-        return;
-    }
-
-    const cards = FEATURED_DOC_IDS.map((docId) => renderFeaturedDocCard(docId)).join("");
-    container.innerHTML =
-        cards +
-        `
-        <a class="doc-card doc-card-showcase" href="showcase.html">
-            <span>Showcase</span>
-            <strong>Browse the map</strong>
-            <p>See the flagship, starter, reference, and frontend-starter entries in one public surface.</p>
-        </a>
-        `;
 }
 
 function setupDocsPage() {
@@ -678,7 +541,7 @@ function renderShowcaseCard(item) {
     const authorUrl = escapeHtml(item.author?.url || "#");
     const license = escapeHtml(item.license || "Unspecified");
     const visual = item.screenshot
-        ? `<div class="showcase-visual"><img src="${escapeHtml(item.screenshot)}" width="${Number(item.width) || 1460}" height="${Number(item.height) || 940}" loading="lazy" alt="${alt}"><span class="showcase-proof" data-state="${verificationState}">${verificationState} · ${verifiedAt}</span></div>`
+        ? `<div class="showcase-visual"><img src="${escapeHtml(item.screenshot)}" width="${Number(item.width) || 1460}" height="${Number(item.height) || 940}" loading="lazy" alt="${alt}"><span class="showcase-proof" data-state="${verificationState}">${verificationState} · ${verificationState === "verified" ? "" : "last checked "}${verifiedAt}</span></div>`
         : `<div class="showcase-visual showcase-placeholder"><span>${category}</span></div>`;
     const bestForHtml = bestFor.length
         ? `<p class="showcase-meta"><strong>Best for</strong> ${escapeHtml(bestFor.join(", "))}</p>`
@@ -714,21 +577,6 @@ function renderShowcaseCard(item) {
                 </div>
             </div>
         </article>
-    `;
-}
-
-function renderFeaturedDocCard(docId) {
-    const meta = DOCS[docId];
-    if (!meta) {
-        return "";
-    }
-
-    return `
-        <a class="doc-card" href="docs.html?doc=${docId}">
-            <span>${escapeHtml(navSectionLabel(meta.section))}</span>
-            <strong>${escapeHtml(meta.title)}</strong>
-            <p>${escapeHtml(meta.summary)}</p>
-        </a>
     `;
 }
 
