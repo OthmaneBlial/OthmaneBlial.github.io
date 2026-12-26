@@ -8,7 +8,7 @@
 npx --yes github:OthmaneBlial/web-task-agent check report.md
 ```
 
-You need Node.js 22.12 or later and Git. The first run builds the tool, which took about 20 seconds here. No API key, no AI model, and your report is not uploaded. The cited sites do see a request for each page.
+You need Node.js 22.12 or later and Git. The first run downloads and builds the tool; with 25 links it took about 30 seconds here. No API key, no AI model, and your report is not uploaded. The cited sites do see a request for each page.
 
 [Try it in the browser](https://othmaneblial.github.io/web-task-agent/check.html) · [See a full result](https://othmaneblial.github.io/web-task-agent/sample-check.html) · [Test results and misses](evaluation/check/RESULTS.md)
 
