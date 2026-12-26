@@ -5,16 +5,10 @@
 ![A report about space telescopes is checked. The report says Hubble made more than 1.6 million observations, and the cited NASA page says 1.7 million.](docs/assets/result.gif)
 
 ```bash
-npx --yes github:OthmaneBlial/web-task-agent check report.md
+npx web-task-agent check report.md
 ```
 
-You need Node.js 22.12 or later and Git. The first run downloads and builds the tool; with 25 links it took about 30 seconds here. No API key, no AI model, and your report is not uploaded. The cited sites do see a request for each page.
-
-The [v0.6.0 release](https://github.com/OthmaneBlial/web-task-agent/releases/tag/v0.6.0) is already built, so it starts faster and doesn't need Git:
-
-```bash
-npx --yes https://github.com/OthmaneBlial/web-task-agent/releases/download/v0.6.0/web-task-agent-0.6.0.tgz check report.md
-```
+You need Node.js 22.12 or later. No API key, no AI model, and your report is not uploaded. The cited sites do see a request for each page. A first run with 25 links took about 10 seconds here.
 
 [Try it in the browser](https://othmaneblial.github.io/web-task-agent/check.html) · [See a full result](https://othmaneblial.github.io/web-task-agent/sample-check.html) · [Test results and misses](evaluation/check/RESULTS.md)
 

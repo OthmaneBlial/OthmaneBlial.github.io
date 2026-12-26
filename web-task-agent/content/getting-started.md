@@ -2,10 +2,10 @@
 
 ## Check a report
 
-You need Node.js 22.12 or later and Git.
+You need Node.js 22.12 or later.
 
 ```bash
-npx --yes github:OthmaneBlial/web-task-agent check report.md --html check.html
+npx web-task-agent check report.md --html check.html
 ```
 
 It opens every link the report cites and shows whether the page contains the quotes, numbers, dates and names credited to it. Open `check.html` to read the report beside the source passages. No API key is needed.
