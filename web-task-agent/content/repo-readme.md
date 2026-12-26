@@ -78,7 +78,7 @@ The [action](action.yml) checks a report and writes the problems to the job summ
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: OthmaneBlial/web-task-agent@v0.6.0
+- uses: OthmaneBlial/web-task-agent@v0.6.1
   with:
     report: docs/report.md
     fail-on: not-found
