@@ -1,47 +1,101 @@
 # Web Task Agent
 
-> Research with sources attached.
+**Does the cited page really say that?** Give it an AI-written report. It opens every link and shows whether the page contains the quotes, numbers, dates and names credited to it.
 
-Turn a research question into a local package with a short report, source links, and an offline file check.
+![A report about space telescopes is checked. The report says Hubble made more than 1.6 million observations, and the cited NASA page says 1.7 million.](docs/assets/result.gif)
 
-[Try the sample](https://othmaneblial.github.io/web-task-agent/receipt.html) · [Quick start](https://othmaneblial.github.io/web-task-agent/docs.html#page=getting-started) · [Documentation](https://othmaneblial.github.io/web-task-agent/) · [GitHub](https://github.com/OthmaneBlial/web-task-agent)
+```bash
+npx --yes github:OthmaneBlial/web-task-agent check report.md
+```
 
-## Try a saved sample
+You need Node.js 22.12 or later and Git. The first run builds the tool, which took about 20 seconds here. No API key, no AI model, and your report is not uploaded. The cited sites do see a request for each page.
 
-Requires Node.js 22.12 or later. This sample uses saved data; it needs no API key, browser, or live research request.
+[Try it in the browser](https://othmaneblial.github.io/web-task-agent/check.html) · [See a full result](https://othmaneblial.github.io/web-task-agent/sample-check.html) · [Test results and misses](evaluation/check/RESULTS.md)
+
+## A real run
+
+An AI model wrote [25 cited sentences about space telescopes](examples/check/space-telescopes.md) from memory, in one pass, without opening the links. The report was not edited after the check. On 26 December 2026 the result was **12 found, 7 partial, 3 not found, 3 unreadable**, in about 6 seconds.
+
+| The report says | The cited page says |
+| --- | --- |
+| Hubble has made more than **1.6 million** observations | "more than 1.7 million observations" ([NASA](https://science.nasa.gov/mission/hubble/overview/about-hubble/)) |
+| Ordinary atoms make up only **4.6%** of the universe | "only about 5% of the universe" ([NASA](https://map.gsfc.nasa.gov/universe/uni_matter.html)) |
+
+This is one report, not a benchmark of any model. Run it yourself from a clone:
 
 ```bash
 npm ci
+npm run start -- check examples/check/space-telescopes.md --html space.html
+```
+
+## What the answers mean
+
+| Answer | Meaning |
+| --- | --- |
+| FOUND | The words are on the page. The claim can still be wrong or out of context. |
+| PARTIAL | Some of it is there, a figure belongs to something else, or one side says "not". |
+| NOT FOUND | The words are not on the page. That does not make the claim false. |
+| UNREADABLE | The page could not be read. It never counts as a failure. |
+
+## Options
+
+| Option | What it does |
+| --- | --- |
+| `--html check.html` | One shareable page with the report beside the source passages, problems first |
+| `--json [file]` | The full result as JSON |
+| `--markdown <file>` | A short summary for a pull request |
+| `--fail-on not-found` | Exit with code 2 when a claim is not found. `partial` is stricter |
+| `--page <url>=<file>` | Use a page you saved from your own browser |
+| `--browser` | Read pages that need JavaScript in a local browser on port 9222 |
+| `--receipt <directory>` | Save a Decision Receipt to compare with a later check |
+
+It reads inline links, reference links, footnotes, numbered source lists and plain URLs. Use `check -` to read a report from another program.
+
+To see which claims lost support since last time:
+
+```bash
+npm run start -- check examples/check/space-telescopes.md --receipt check-monday
+npm run start -- check examples/check/space-telescopes.md --receipt check-friday
+npm run start -- receipt compare check-monday check-friday
+```
+
+## Limits
+
+- It compares words, not meaning. All 8 true paraphrases in the test set were missed: 6 came back NOT FOUND and 2 PARTIAL.
+- Many sites refuse automated reading. In an early trial, 13 of 23 pages could not be read. The tool respects robots.txt and never works around a login, paywall or bot check.
+- It can be fooled. On 13 public pages it had not been tuned on, 3 of 3,797 altered quotes and numbers were still marked FOUND.
+- PDF files are not read yet. Save the text and pass it with `--page`.
+- It is built for English. Decimal commas such as "3,5 %" are not understood.
+- Cited fragments under five words with no number or quote are skipped.
+
+## Use it from a coding agent
+
+The [check-report skill](.agents/skills/check-report/SKILL.md) tells Claude Code or Codex to check a report before handing it over. Copy the folder into `~/.claude/skills/` or `~/.agents/skills/`.
+
+## Use it on pull requests
+
+The [action](action.yml) checks a report and writes the problems to the job summary:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: OthmaneBlial/web-task-agent@main
+  with:
+    report: docs/report.md
+    fail-on: not-found
+```
+
+Its steps were tested locally. It has not been run on GitHub's servers yet.
+
+## Decision Receipts and live research
+
+The same command line can verify a saved research package offline, compare two packages, and run live research with your own AI key.
+
+```bash
 npm run start -- demo export browser-agent-landscape
 npm run start -- receipt verify reports/demos/browser-agent-landscape
-open reports/demos/browser-agent-landscape/receipt.html
 ```
 
-The folder contains a readable report, source snapshots, a decision receipt, and an integrity manifest. Verification checks that the package matches its manifest. It does not prove the sources or decision are correct.
-
-## Run live research
-
-Live research needs a local browser and a configured AI service. Set its key in `.env`, then preview and run a workflow:
-
-```bash
-cp .env.example .env
-# Add your AI service key to .env.
-npm run start -- workflow preview article-research --topic "browser automation"
-npm run start -- workflow run article-research --topic "browser automation" --preset focused
-```
-
-A live run visits selected public websites and may send selected evidence to your configured AI service. Reports and job data stay on your computer.
-
-## Check or compare a package
-
-```bash
-npm run start -- receipt verify reports/demos/browser-agent-landscape
-npm run start -- receipt compare earlier-package later-package
-```
-
-The diff shows changed sources, run provenance, claims, contradictions, limitations, and next validation. Reordering sources or evidence alone does not count as a change.
-
-The verifier works offline. Integrity checks show whether files changed after export; they do not prove a source is true, complete, authorized, or fresh.
+Integrity checks show whether files changed after export. They do not prove a source is true, complete, authorized, or fresh. Live research sends selected evidence to the AI service you configure. See the [getting started guide](https://othmaneblial.github.io/web-task-agent/docs.html#page=getting-started), the [tamper challenge](https://othmaneblial.github.io/web-task-agent/challenge.html) and the [example receipts](examples/receipts/).
 
 ## Local checks
 
@@ -53,12 +107,4 @@ npm run test:ci
 npm run security:review
 ```
 
-## Guides
-
-- [Quick start and workflow guide](https://othmaneblial.github.io/web-task-agent/docs.html#page=getting-started)
-- [Try the 60-second tamper challenge](https://othmaneblial.github.io/web-task-agent/challenge.html)
-- [Browse example receipts](examples/receipts/)
-- [Browse golden paths](examples/golden-paths/)
-- [Workflow catalog](examples/workflows/CATALOG.md)
-- [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Support](SUPPORT.md)
-- [Contributing](CONTRIBUTING.md) · [Release checklist](RELEASE_CHECKLIST.md)
+[Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)

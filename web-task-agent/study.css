@@ -17,7 +17,7 @@
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 34px;
-  color: #fffaf2;
+  color: #fff;
   background: #102c2b;
   box-shadow: var(--shadow-lg);
 }
@@ -26,7 +26,7 @@
   position: relative;
   padding: clamp(30px, 6vw, 78px);
   background:
-    linear-gradient(115deg, rgba(10, 38, 37, .96), rgba(15, 118, 110, .9)),
+    linear-gradient(115deg, rgba(10, 38, 37, .96), rgba(23, 70, 199, .9)),
     repeating-linear-gradient(90deg, transparent 0 44px, rgba(255,255,255,.05) 44px 45px);
 }
 
@@ -58,7 +58,7 @@
 .study-contract li + li { margin-top: 8px; }
 
 .study-announcer { min-height: 1.5rem; margin: 8px 4px; color: var(--muted); }
-.lab-panel { position: relative; margin-bottom: 20px; padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: 30px; background: rgba(255,250,242,.92); box-shadow: var(--shadow-md); }
+.lab-panel { position: relative; margin-bottom: 20px; padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: 30px; background: #fff; box-shadow: var(--shadow-md); }
 .panel-index { position: absolute; top: 22px; right: 28px; color: rgba(22,18,15,.09); font: 800 clamp(4rem, 9vw, 9rem)/.8 var(--mono-font); }
 .panel-heading { position: relative; max-width: 760px; margin-bottom: 30px; }
 .panel-heading h2 { margin: 0 0 10px; font-size: clamp(2.3rem, 5vw, 4.8rem); line-height: .92; letter-spacing: -.05em; }
@@ -71,14 +71,14 @@
 .field-label textarea { width: 100%; min-width: 0; padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: 12px; color: var(--ink); background: var(--paper-strong); font: 500 1rem/1.4 var(--body-font); letter-spacing: 0; }
 .field-label input:focus,
 .field-label select:focus,
-.field-label textarea:focus { border-color: var(--teal); outline: 3px solid rgba(15,118,110,.14); }
+.field-label textarea:focus { border-color: var(--teal); outline: 3px solid rgba(23, 70, 199, .14); }
 .field-label textarea { resize: vertical; }
 .optional { color: var(--muted); font-weight: 500; letter-spacing: 0; }
 .inline-control { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
 .inline-control input { font-family: var(--mono-font); }
 .small-button { border: 1px solid var(--line-strong); border-radius: 12px; padding: 0 14px; color: var(--ink); background: var(--bg-strong); cursor: pointer; font: 700 .8rem var(--body-font); }
 .small-button:hover,
-.small-button:focus-visible { border-color: var(--teal); outline: 3px solid rgba(15,118,110,.14); }
+.small-button:focus-visible { border-color: var(--teal); outline: 3px solid rgba(23, 70, 199, .14); }
 
 .order-fieldset,
 .consent-fieldset,
@@ -93,7 +93,7 @@
 .order-fieldset input { position: absolute; opacity: 0; }
 .order-fieldset span { display: grid; gap: 4px; height: 100%; padding: 13px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); background: var(--paper-strong); }
 .order-fieldset input:checked + span { border-color: var(--teal); color: var(--teal-deep); background: var(--teal-soft); box-shadow: inset 0 0 0 1px var(--teal); }
-.order-fieldset input:focus-visible + span { outline: 3px solid rgba(15,118,110,.14); }
+.order-fieldset input:focus-visible + span { outline: 3px solid rgba(23, 70, 199, .14); }
 .consent-fieldset { grid-column: 1 / -1; display: grid; gap: 13px; }
 .consent-fieldset label,
 .publication-fieldset > label:not(.field-label),
@@ -126,12 +126,12 @@
 .receipt-material { display: grid; gap: 18px; }
 .receipt-material > p { margin: 0; color: var(--muted); line-height: 1.65; }
 .receipt-downloads { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
-.download-card { display: grid; gap: 7px; min-height: 150px; padding: 18px; border: 1px solid rgba(15,118,110,.3); border-radius: 16px; color: var(--ink); background: var(--teal-soft); text-align: left; cursor: pointer; font: inherit; }
+.download-card { display: grid; gap: 7px; min-height: 150px; padding: 18px; border: 1px solid rgba(23, 70, 199, .3); border-radius: 16px; color: var(--ink); background: var(--teal-soft); text-align: left; cursor: pointer; font: inherit; }
 .download-card span { color: var(--teal-deep); font: 700 .7rem var(--mono-font); letter-spacing: .08em; }
 .download-card strong { font: 700 1.25rem/1.1 var(--display-font); }
 .download-card small { color: var(--muted); line-height: 1.4; }
 .download-card:hover,
-.download-card:focus-visible { border-color: var(--teal); outline: 3px solid rgba(15,118,110,.14); transform: translateY(-2px); }
+.download-card:focus-visible { border-color: var(--teal); outline: 3px solid rgba(23, 70, 199, .14); transform: translateY(-2px); }
 .download-card.is-tampered { border-color: rgba(168,81,28,.3); background: var(--rust-soft); }
 .download-card.is-tampered span { color: var(--rust); }
 .verifier-launch { justify-self: start; }
@@ -145,7 +145,7 @@
 .confidence-scale small { color: var(--muted); font: 500 .62rem var(--body-font); }
 .confidence-scale input:checked + span { border-color: var(--teal); color: #fff; background: var(--teal); }
 .confidence-scale input:checked + span small { color: #d9eee9; }
-.confidence-scale input:focus-visible + span { outline: 3px solid rgba(15,118,110,.14); }
+.confidence-scale input:focus-visible + span { outline: 3px solid rgba(23, 70, 199, .14); }
 .abandon-control { padding: 12px; border-radius: 12px; background: var(--rust-soft); }
 .complete-trial { justify-self: stretch; }
 
@@ -157,7 +157,7 @@
 .summary-card span { display: block; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
 .summary-card strong { display: block; margin-top: 5px; font-family: var(--mono-font); overflow-wrap: anywhere; }
 .finish-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
-.submission-handoff { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 20px; padding: 20px; border: 1px solid rgba(15,118,110,.28); border-radius: 18px; background: var(--teal-soft); }
+.submission-handoff { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 20px; padding: 20px; border: 1px solid rgba(23, 70, 199, .28); border-radius: 18px; background: var(--teal-soft); }
 .submission-handoff h3 { margin: 4px 0 6px; font: 700 clamp(1.35rem,2.4vw,2rem)/1.05 var(--display-font); }
 .submission-handoff p { margin: 0; max-width: 76ch; color: var(--muted); line-height: 1.55; }
 .submission-handoff .eyebrow { color: var(--teal-deep); }

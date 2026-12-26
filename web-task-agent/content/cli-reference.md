@@ -2,6 +2,7 @@
 
 The root help output is organized around the main operator paths:
 
+- checking the links in a report
 - workflow discovery and execution
 - general agent research jobs
 - queue inspection and controls
@@ -12,6 +13,8 @@ The root help output is organized around the main operator paths:
 ## Common Commands
 
 ```bash
+web-task-agent check <report.md|-> [--html <file>] [--json [file]] [--markdown <file>]
+web-task-agent check <report.md> --fail-on not-found --page <url>=<file> --receipt <directory>
 web-task-agent demo list
 web-task-agent demo export <demo-id>
 web-task-agent receipt verify <directory>

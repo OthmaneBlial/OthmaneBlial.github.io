@@ -1,6 +1,18 @@
 # Get started
 
-## Read a saved example
+## Check a report
+
+You need Node.js 22.12 or later and Git.
+
+```bash
+npx --yes github:OthmaneBlial/web-task-agent check report.md --html check.html
+```
+
+It opens every link the report cites and shows whether the page contains the quotes, numbers, dates and names credited to it. Open `check.html` to read the report beside the source passages. No API key is needed.
+
+You can also [paste a sentence and a page](https://othmaneblial.github.io/web-task-agent/check.html) in the browser, or [read a full result](https://othmaneblial.github.io/web-task-agent/sample-check.html).
+
+## Read a saved research report
 
 Open the [sample report](https://othmaneblial.github.io/web-task-agent/receipt.html). It uses saved data and does not start a search.
 
