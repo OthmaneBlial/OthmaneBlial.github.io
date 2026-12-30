@@ -584,8 +584,8 @@
       "artifact_url": "https://f-droid.org/repo/io.github.buildsbyben.shoppinglistcalc_34.apk",
       "file": "Shopping.apk",
       "status": "blocked",
-      "blocker": "unsupported API Ljava/text/DecimalFormatSymbols;->getInstance(Ljava/util/Locale;)Ljava/text/DecimalFormatSymbols;",
-      "location": "La/p;-><init>(Ljava/lang/String;ZCCI)V (DEX 1, pc 0x0019)"
+      "blocker": "unsupported API Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V",
+      "location": "Lio/github/buildsbyben/shoppinglistcalc/MainActivity;->w()V (DEX 1, pc 0x006d)"
     },
     {
       "package": "dubrowgn.microtimer",
@@ -650,9 +650,172 @@
       "origin": "third-party",
       "artifact_url": "https://f-droid.org/archive/eu.domob.shopt_10000.apk",
       "file": "Shopt.apk",
-      "status": "blocked",
-      "blocker": "unsupported widget Landroid/widget/AutoCompleteTextView;",
-      "location": "Leu/domob/shopt/ShoppingList;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x0006)"
+      "status": "interactive-subset",
+      "notes": "Create two shops, set Tea at $3.25, select the saved title from suggestions and tag it Breakfast. Expand Market and check the item.",
+      "actions": [
+        {
+          "menu": "Shops"
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "Market"
+        },
+        {
+          "tap": [
+            366,
+            25
+          ]
+        },
+        {
+          "expect": "Market",
+          "checked": false
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "Shop"
+        },
+        {
+          "tap": [
+            366,
+            25
+          ]
+        },
+        {
+          "expect": "Shop",
+          "checked": false
+        },
+        {
+          "back": true
+        },
+        {
+          "menu": "Items"
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "Tea"
+        },
+        {
+          "tap": [
+            366,
+            25
+          ]
+        },
+        {
+          "expect": "Tea"
+        },
+        {
+          "click": "Market"
+        },
+        {
+          "expect": "Market",
+          "checked": true
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "3.25"
+        },
+        {
+          "click": "Shop"
+        },
+        {
+          "focus": 1
+        },
+        {
+          "click": "Shop"
+        },
+        {
+          "back": true
+        },
+        {
+          "expect": "Tea",
+          "checked": false
+        },
+        {
+          "back": true
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "Te"
+        },
+        {
+          "expect": "Tea"
+        },
+        {
+          "click": "Tea"
+        },
+        {
+          "tap": [
+            366,
+            25
+          ]
+        },
+        {
+          "expect": "$3.25"
+        },
+        {
+          "expect": "Market",
+          "checked": true
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "Breakfast"
+        },
+        {
+          "click": "OK"
+        },
+        {
+          "expect": "Shop"
+        },
+        {
+          "click": "Market"
+        },
+        {
+          "expect": "Breakfast"
+        },
+        {
+          "expect": "Tea"
+        },
+        {
+          "expect": "$3.25"
+        },
+        {
+          "expect": "",
+          "checked": false
+        },
+        {
+          "tap": [
+            366,
+            149
+          ]
+        },
+        {
+          "expect": "",
+          "checked": true
+        }
+      ],
+      "callbacks": [
+        "Leu/domob/shopt/ListOfShops;->onAddClick(Landroid/view/View;)V",
+        "Leu/domob/shopt/ListOfItems;->onAddClick(Landroid/view/View;)V",
+        "Leu/domob/shopt/ItemDetailsAdapter$Row;->updatePriceMap()V",
+        "Leu/domob/shopt/DataAccess;->setItemShops(Leu/domob/shopt/Item;Ljava/util/Map;)V",
+        "Leu/domob/shopt/Shop;->compareTo(Ljava/lang/Object;)I",
+        "Leu/domob/shopt/ShoppingList;->onAddClick(Landroid/view/View;)V",
+        "Leu/domob/shopt/AddEntry;->onOkClick(Landroid/view/View;)V",
+        "Leu/domob/shopt/ShoppingListAdapter;->getChildView(IIZLandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;",
+        "Leu/domob/shopt/ListEntry;->compareTo(Ljava/lang/Object;)I"
+      ]
     },
     {
       "package": "com.ciarang.tallyphant",
@@ -733,9 +896,160 @@
       "origin": "third-party",
       "artifact_url": "https://f-droid.org/archive/ivl.android.moneybalance_1.apk",
       "file": "MoneyBalance.apk",
-      "status": "blocked",
-      "blocker": "unsupported API Landroid/widget/CursorAdapter;-><init>(Landroid/content/Context;Landroid/database/Cursor;I)V",
-      "location": "Livl/android/moneybalance/CalculationListActivity$CalculationAdapter;-><init>(Livl/android/moneybalance/CalculationListActivity;Landroid/content/Context;)V (DEX 1, pc 0x0004)"
+      "status": "interactive-subset",
+      "notes": "Validate a title, replace Anna with Alex, save Lunch, add Pizza twice using autocomplete and check $36.50 on both screens.",
+      "actions": [
+        {
+          "menu": "New Calculation"
+        },
+        {
+          "menu": "Save"
+        },
+        {
+          "expect": "",
+          "error": "This field is required."
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "Lunch"
+        },
+        {
+          "expect": "Lunch",
+          "error": ""
+        },
+        {
+          "focus": 1
+        },
+        {
+          "type": "Anna"
+        },
+        {
+          "focus": 2
+        },
+        {
+          "type": "Sam"
+        },
+        {
+          "expect": "Anna"
+        },
+        {
+          "expect": "Sam"
+        },
+        {
+          "tap": [
+            345,
+            218
+          ]
+        },
+        {
+          "expect": "Anna",
+          "count": 0
+        },
+        {
+          "expect": "Sam"
+        },
+        {
+          "focus": 2
+        },
+        {
+          "type": "Alex"
+        },
+        {
+          "menu": "Save"
+        },
+        {
+          "expect": "No Expenses",
+          "count": 2
+        },
+        {
+          "expect": "Sam"
+        },
+        {
+          "expect": "Alex"
+        },
+        {
+          "tap": [
+            368,
+            42
+          ]
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "Pizza"
+        },
+        {
+          "focus": 1
+        },
+        {
+          "type": "32"
+        },
+        {
+          "menu": "Save"
+        },
+        {
+          "expect": "1 expenses, $32.00 total"
+        },
+        {
+          "tap": [
+            368,
+            42
+          ]
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "pi"
+        },
+        {
+          "expect": "Pizza"
+        },
+        {
+          "click": "Pizza"
+        },
+        {
+          "expect": "Pizza"
+        },
+        {
+          "focus": 1
+        },
+        {
+          "type": "4.50"
+        },
+        {
+          "menu": "Save"
+        },
+        {
+          "expect": "2 expenses, $36.50 total"
+        },
+        {
+          "back": true
+        },
+        {
+          "expect": "Lunch"
+        },
+        {
+          "expect": "Sam, Alex"
+        },
+        {
+          "expect": "2 expenses, $36.50 total"
+        }
+      ],
+      "callbacks": [
+        "Livl/android/moneybalance/CalculationEditorActivity;->validate()Z",
+        "Livl/android/moneybalance/CalculationEditorActivity$1;->afterTextChanged(Landroid/text/Editable;)V",
+        "Livl/android/moneybalance/CalculationEditorActivity$3;->onClick(Landroid/view/View;)V",
+        "Livl/android/moneybalance/CalculationEditorActivity;->save()V",
+        "Livl/android/moneybalance/ExpenseListActivity$ExpenseAdapter;->getGroupView(IZLandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;",
+        "Livl/android/moneybalance/CalculationListActivity$CalculationAdapter;->bindView(Landroid/view/View;Landroid/content/Context;Landroid/database/Cursor;)V",
+        "Livl/android/moneybalance/ExpenseListActivity$ExpenseAdapter$1;->onClick(Landroid/view/View;)V",
+        "Livl/android/moneybalance/ExpenseEditorActivity;->validate()Z",
+        "Livl/android/moneybalance/ExpenseEditorActivity;->save()V"
+      ]
     },
     {
       "package": "com.nauj27.android.colorpicker",
@@ -790,8 +1104,8 @@
       "artifact_url": "https://f-droid.org/archive/bander.notepad_12.apk",
       "file": "Note.apk",
       "status": "blocked",
-      "blocker": "unsupported API Landroid/app/ListActivity;->registerForContextMenu(Landroid/view/View;)V",
-      "location": "Lbander/notepad/NoteList;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x001c)"
+      "blocker": "unsupported API Landroid/app/ListActivity;->managedQuery(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;",
+      "location": "Lbander/notepad/NoteList;->onResume()V (DEX 1, pc 0x004c)"
     },
     {
       "package": "org.jessies.mathdroid",
@@ -831,9 +1145,59 @@
       "origin": "third-party",
       "artifact_url": "https://f-droid.org/archive/com.tastycactus.timesheet_6.apk",
       "file": "Timesheet.apk",
-      "status": "blocked",
-      "blocker": "unsupported API Landroid/database/sqlite/SQLiteDatabase;->query(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;",
-      "location": "Lcom/tastycactus/timesheet/TimesheetDatabase;->getTasks(Z)Landroid/database/Cursor; (DEX 1, pc 0x0023)"
+      "status": "interactive-subset",
+      "notes": "Add a billable task, start it from the list and stop it. Widget updates stay inside the guest session.",
+      "actions": [
+        {
+          "menu": "Add Task"
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "Design"
+        },
+        {
+          "expect": "Billable?",
+          "checked": false
+        },
+        {
+          "click": "Billable?"
+        },
+        {
+          "expect": "Billable?",
+          "checked": true
+        },
+        {
+          "click": "Add Task"
+        },
+        {
+          "expect": "Design",
+          "checked": false
+        },
+        {
+          "click": "Design"
+        },
+        {
+          "expect": "Design",
+          "checked": true
+        },
+        {
+          "click": "Design"
+        },
+        {
+          "expect": "Design",
+          "checked": false
+        }
+      ],
+      "callbacks": [
+        "Lcom/tastycactus/timesheet/TaskEditActivity$1;->onClick(Landroid/view/View;)V",
+        "Lcom/tastycactus/timesheet/TimesheetDatabase;->newTask(Ljava/lang/String;Z)V",
+        "Lcom/tastycactus/timesheet/TimesheetActivity;->onActivityResult(IILandroid/content/Intent;)V",
+        "Lcom/tastycactus/timesheet/TimesheetActivity;->onListItemClick(Landroid/widget/ListView;Landroid/view/View;IJ)V",
+        "Lcom/tastycactus/timesheet/TimesheetDatabase;->changeTask(J)V",
+        "Lcom/tastycactus/timesheet/TimesheetAppWidgetProvider$UpdateService;->onHandleIntent(Landroid/content/Intent;)V"
+      ]
     },
     {
       "package": "de.steinpfeffer.rdt",
@@ -845,9 +1209,67 @@
       "origin": "third-party",
       "artifact_url": "https://f-droid.org/archive/de.steinpfeffer.rdt_1.apk",
       "file": "RuleOfThree.apk",
-      "status": "blocked",
-      "blocker": "unsupported API Ljava/text/DecimalFormat;->getInstance()Ljava/text/NumberFormat;",
-      "location": "Lde/steinpfeffer/rdt/MainActivity;-><init>()V (DEX 1, pc 0x0012)"
+      "status": "interactive-subset",
+      "notes": "Enter 2 kg for 6 USD, request 5 kg, verify 15.00 USD and reset the fields.",
+      "actions": [
+        {
+          "focus": 0
+        },
+        {
+          "type": "2"
+        },
+        {
+          "focus": 1
+        },
+        {
+          "type": "kg"
+        },
+        {
+          "focus": 2
+        },
+        {
+          "type": "6"
+        },
+        {
+          "focus": 3
+        },
+        {
+          "type": "USD"
+        },
+        {
+          "focus": 4
+        },
+        {
+          "type": "5"
+        },
+        {
+          "click": "Calculate"
+        },
+        {
+          "expect": "15.00"
+        },
+        {
+          "expect": "USD",
+          "count": 2
+        },
+        {
+          "click": "Reset all"
+        },
+        {
+          "expect": "15.00",
+          "count": 0
+        },
+        {
+          "expect": "",
+          "count": 8
+        }
+      ],
+      "callbacks": [
+        "Lde/steinpfeffer/rdt/MainActivity$1;->afterTextChanged(Landroid/text/Editable;)V",
+        "Lde/steinpfeffer/rdt/MainActivity$2;->onClick(Landroid/view/View;)V",
+        "Lde/steinpfeffer/rdt/RuleOfThreeCalculator;->calculate(Ljava/math/MathContext;)Ljava/math/BigDecimal;",
+        "Lde/steinpfeffer/rdt/MainActivity;->resetAllTexts()V"
+      ]
     },
     {
       "package": "de.hoffmannsgimmickstaupunkt",
@@ -899,8 +1321,8 @@
       "artifact_url": "https://f-droid.org/archive/jpf.android.diary_1.apk",
       "file": "Diary.apk",
       "status": "blocked",
-      "blocker": "unsupported API Ljava/util/GregorianCalendar;->getInstance()Ljava/util/Calendar;",
-      "location": "Ljpf/android/diary/Diary;->today()V (DEX 1, pc 0x0000)"
+      "blocker": "unsupported field Ljava/io/File;->separator:Ljava/lang/String;",
+      "location": "Ljpf/android/diary/Diary;->getHome()Ljava/io/File; (DEX 1, pc 0x0013)"
     },
     {
       "package": "caldwell.ben.trolly",
@@ -913,8 +1335,8 @@
       "artifact_url": "https://f-droid.org/archive/caldwell.ben.trolly_6.apk",
       "file": "Trolly.apk",
       "status": "blocked",
-      "blocker": "unsupported widget Landroid/widget/AutoCompleteTextView;",
-      "location": "Lcaldwell/ben/trolly/Trolly;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x0015)"
+      "blocker": "unsupported API Landroid/widget/ListView;->setOnCreateContextMenuListener(Landroid/view/View$OnCreateContextMenuListener;)V",
+      "location": "Lcaldwell/ben/trolly/Trolly;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x001c)"
     },
     {
       "package": "net.xenotropic.quizznworldcap",
@@ -942,8 +1364,8 @@
       "file": "Scribbler.apk",
       "status": "blocked",
       "trigger": "Start",
-      "blocker": "unsupported API Landroid/app/Activity;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;",
-      "location": "Lcom/gmail/altakey/effy/MainActivity$1;->onClick(Landroid/view/View;)V (DEX 1, pc 0x002d)"
+      "blocker": "unsupported API Landroid/os/Binder;-><init>()V",
+      "location": "Lcom/gmail/altakey/effy/MainService$MainBinder;-><init>(Lcom/gmail/altakey/effy/MainService;)V (DEX 1, pc 0x0002)"
     },
     {
       "package": "com.hlidskialf.android.pomodoro",
@@ -971,7 +1393,7 @@
       "artifact_url": "https://f-droid.org/archive/net.logomancy.diedroid_8.apk",
       "file": "DieDroid.apk",
       "status": "interactive-subset",
-      "notes": "Choose Dice Roller, select d4 and roll. The result must be between 1 and 4. Go Back to the list.",
+      "notes": "Select d4 and roll 1 to 4, return to the list, open Dice Pool Roller, roll a d3, check the grid and go Back.",
       "actions": [
         {
           "click": "Dice Roller"
@@ -1001,13 +1423,43 @@
         },
         {
           "expect": "Dice Roller"
+        },
+        {
+          "click": "Dice Pool Roller"
+        },
+        {
+          "expect": "Successes"
+        },
+        {
+          "choose": [
+            0,
+            1
+          ]
+        },
+        {
+          "click": "Roll"
+        },
+        {
+          "expect": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "back": true
+        },
+        {
+          "expect": "Dice Pool Roller"
         }
       ],
       "callbacks": [
         "Lnet/logomancy/diedroid/DieDroidMain;->onListItemClick(Landroid/widget/ListView;Landroid/view/View;IJ)V",
         "Lnet/logomancy/diedroid/DiceSpinListener;->onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V",
         "Lnet/logomancy/diedroid/RollActivity;->onClick(Landroid/view/View;)V",
-        "Lnet/logomancy/diedroid/DieGroup;->roll()I"
+        "Lnet/logomancy/diedroid/DieGroup;->roll()I",
+        "Lnet/logomancy/diedroid/PoolActivity;->roll()V",
+        "Lnet/logomancy/diedroid/PoolActivity$ColorAdapter;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;"
       ]
     },
     {
