@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GateMill — Compile code into a 3D-printable machine</title>
+  <meta name="description" content="Try a hand-cranked binary adder, inspect its simulated flags, then download the STL files and assembly guide. GateMill is a mechanical compiler written in Blood.">
+  <meta name="theme-color" content="#f8f6ee">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+  </svg>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="wordmark" href="#top"><img width="39" height="39" alt="" src="mark.svg">GateMill</a>
+      <nav aria-label="Main">
+        <a href="#simulator">Simulator</a>
+        <a href="#build">Build files</a>
+        <a href="GateMill.pdf">Assembly guide</a>
+      </nav>
+      <a class="github" href="https://github.com/OthmaneBlial/GateMill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .9a11.4 11.4 0 0 0-3.6 22.2c.56.1.76-.25.76-.55v-2.1c-3.15.68-3.82-1.34-3.82-1.34-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.68 1.24 3.33.95.1-.73.4-1.23.72-1.51-2.52-.29-5.17-1.26-5.17-5.62 0-1.24.45-2.26 1.17-3.06-.11-.29-.5-1.45.12-3.02 0 0 .95-.3 3.13 1.17a11 11 0 0 1 5.7 0c2.17-1.47 3.12-1.17 3.12-1.17.63 1.57.24 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.66 5.33-5.19 5.61.41.36.77 1.05.77 2.12v3.07c0 .3.21.65.78.54A11.4 11.4 0 0 0 12 .9Z"/></svg>
+        GitHub <svg aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap hero">
+      <div class="intro">
+        <p class="eyebrow">Mechanical compiler</p>
+        <h1>Compile code<br>into <em>motion.</em></h1>
+        <p class="lead">GateMill turns arithmetic into a 3D‑printable adder. Set eight levers, turn the crank and read the sum on five flags.</p>
+        <div class="actions">
+          <a class="button primary" href="#simulator">Try the adder <svg aria-hidden="true"><use href="#next"/></svg></a>
+          <a class="button" href="#build"><svg aria-hidden="true"><use href="#down"/></svg> Get STL files</a>
+        </div>
+        <div class="terminal">
+          <code>blood run -- examples/add4.gm build/add4</code>
+          <button type="button" id="copy-cmd" aria-label="Copy generation command"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <span role="status" id="clipboard"></span>
+        </div>
+      </div>
+      <figure class="drawing" aria-label="Generated CAD models">
+        <div class="stage">
+          <img width="1560" height="1560" id="model" src="models/adder.webp" alt="The four-bit crank adder with nine stacked decks, orange levers and five flag windows." fetchpriority="high">
+          <svg id="leaders" viewBox="0 0 600 600" aria-hidden="true">
+            <path d="M363 106 427 65H555M222 250 140 186H31M196 440 127 490H31"/>
+            <circle cx="363" cy="106" r="4"/><circle cx="222" cy="250" r="4"/><circle cx="196" cy="440" r="4"/>
+            <text x="555" y="55" text-anchor="end">5 FLAGS</text><text x="31" y="176">8 LEVERS</text><text x="31" y="480">CRANK</text>
+          </svg>
+        </div>
+        <figcaption>
+          <span aria-live="polite"><b id="fig-number">Fig. 01</b><span id="fig-caption">Four-bit adder</span></span>
+          <span class="pager">
+            <button type="button" id="prev" aria-label="Previous CAD model"><svg aria-hidden="true"><use href="#next"/></svg></button>
+            <button type="button" id="next-view" aria-label="Next CAD model"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+    <section class="spec" aria-label="Four-bit design">
+      <dl class="wrap">
+        <div><dt>Logic gates</dt><dd>17</dd></div>
+        <div><dt>Stacked decks</dt><dd>09</dd></div>
+        <div><dt>Parts to print</dt><dd>102</dd></div>
+        <div><dt>Simulations passed</dt><dd>256<span>/</span>256</dd></div>
+      </dl>
+    </section>
+    <section id="simulator" class="wrap section">
+      <div class="section-title">
+        <div><p class="eyebrow">Simulator</p><h2>Turn the crank.</h2></div>
+        <p>Flip the binary levers or choose an example. Each turn replays the flag travel measured in the <a href="add4.csv" download>STL simulation</a>.</p>
+      </div>
+      <div class="bench">
+        <div class="inputs">
+          <div class="bank" role="group" aria-label="Input A"><div>A <strong id="a">7</strong></div></div>
+          <div class="bank" role="group" aria-label="Input B"><div>B <strong id="b">5</strong></div></div>
+        </div>
+        <button id="crank" type="button" disabled>
+          <span class="dial"><span class="arm"></span></span>
+          <span id="turn-label">Turn crank</span>
+        </button>
+        <div class="outputs">
+          <div class="display">Sum <strong id="total">—</strong></div>
+          <div class="flags" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="examples">
+        <div role="group" aria-label="Preset sums">
+          <button type="button" aria-pressed="false">0 + 0</button>
+          <button type="button" aria-pressed="true">7 + 5</button>
+          <button type="button" aria-pressed="false">15 + 1</button>
+          <button type="button" aria-pressed="false">15 + 15</button>
+        </div>
+        <output id="result" aria-live="polite">Loading the simulated positions…</output>
+      </div>
+      <noscript>JavaScript is required for the lever controls. <a href="add4.csv">Read the 256 recorded sums.</a></noscript>
+    </section>
+    <section id="build">
+      <div class="wrap section builds">
+        <div>
+          <p class="eyebrow">Build files</p>
+          <h2>Start with one gate.</h2>
+          <p>Each ZIP includes the source, STL models, a parts list, hardware requirements and a placement map. Import the meshes in millimetres.</p>
+          <div id="kits">
+            <a href="kits/and.zip" download="GateMill-AND.zip">AND gate <span>35 parts</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+            <a href="kits/chain.zip" download="GateMill-chain.zip">AND into XOR <span>45 parts</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+            <a href="kits/add1.zip" download="GateMill-add1.zip">One-bit adder <span>36 parts</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+            <a href="kits/add4.zip" download="GateMill-add4.zip">Four-bit adder <span>102 parts</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <a class="button" href="GateMill.pdf">Assembly guide · PDF <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <figure>
+          <img src="models/input.webp" width="1560" height="1560" loading="lazy" alt="Exploded view of a deck, carriage, gold locking pin, orange lever and three toothed bars.">
+          <figcaption><span><b>Detail</b> Input deck and carry bars</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap notes" aria-label="Current validation">
+      <h2>Prototype status</h2>
+      <p>All 256 sums passed in software. A virtual printer checked the sliced paths. No parts have been printed or tested on a bench. Friction, pin fit and gravity return still need a physical trial.</p>
+      <a href="https://github.com/OthmaneBlial/GateMill/tree/main/validation">Test records <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="wordmark" href="#top"><img width="30" height="30" alt="" src="mark.svg">GateMill</a>
+      <a href="https://github.com/anomalyco/blood/releases/tag/v0.0.27">Blood 0.0.27</a>
+      <a href="https://github.com/OthmaneBlial/GateMill">Source code <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
