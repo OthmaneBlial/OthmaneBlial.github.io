@@ -4,8 +4,9 @@ const main = $('main-window'), dialog = $('dialog'), shade = $('shade');
 const width = 390, height = 620;
 const controls = new Map();
 const images = new Map();
-let engine, apk, started, watchdog, clock;
-let seq = 0, pending = 0;
+let engine, apk, started, watchdog, clock, nextFile;
+let seq = 0, pending = 0, keyTarget = 0;
+const held = new Map();
 
 const color = value => '#' + (value & 0xffffff).toString(16).padStart(6, '0') +
   (value >>> 24).toString(16).padStart(2, '0');
@@ -22,8 +23,9 @@ screen.style.height = height + 'px';
 function stop(message, error = false) {
   clearTimeout(clock);
   engine?.terminate();
-  engine = null;
-  pending = seq = 0;
+  engine = nextFile = null;
+  pending = seq = keyTarget = 0;
+  held.clear();
   pointer = null;
   screen.classList.remove('touch');
   clearTimeout(watchdog);
@@ -47,7 +49,7 @@ function stop(message, error = false) {
 }
 
 function send(op, id, text) {
-  if (!engine) return;
+  if (!engine || (nextFile && op !== 'shutdown')) return;
   if (pending >= 128) return stop('Input queue full. Please reopen the APK.', true);
   engine.postMessage({op, id, text, focused: document.hasFocus()});
   if (!pending++) {
@@ -161,6 +163,14 @@ function draw(node, active, parent = main, inherited = 0, alpha = 1) {
 function show({op, frame, timing, error, images: added, activeImages}) {
   clearTimeout(watchdog);
   if (error) return stop(apk.name + ' · ' + error, true);
+  if (nextFile) {
+    if (op === 'shutdown' || frame.exit !== undefined) {
+      const file = nextFile;
+      stop('');
+      open(file);
+    }
+    return;
+  }
   if (frame.exit !== undefined) return stop(`The app exited with code ${frame.exit}. Reopen the APK to restart.`, frame.exit !== 0);
   if (!frame.tree && !frame.picker) return stop('The app closed. Choose a file to start again.');
   clearTimeout(clock);
@@ -228,6 +238,7 @@ function show({op, frame, timing, error, images: added, activeImages}) {
   $('activity').textContent = frame.activity.replace(/;$|^L/g, '').split('/').pop();
   $('trace').textContent = frame.trace || 'Tracing is off. Enable tracing and restart the APK.';
   $('count').textContent = frame.instructions;
+  keyTarget = frame.keyTarget;
   screen.dataset.frame = ++seq;
   if (!pending) $('stage').setAttribute('aria-busy', 'false');
   if (timing) {
@@ -242,6 +253,13 @@ function show({op, frame, timing, error, images: added, activeImages}) {
 
 function open(file) {
   if (!file) return;
+  // Complete onPause/onStop/onDestroy and commit the outgoing app's writes before reopening.
+  if (engine && seq) {
+    const closing = Boolean(nextFile);
+    nextFile = file;
+    if (!closing) send('shutdown');
+    return;
+  }
   stop('Opening ' + file.name + '…');
   started = performance.now();
   apk = file;
@@ -317,11 +335,28 @@ document.onkeydown = event => {
   }
   if (event.key === 'Escape') { event.preventDefault(); return $('back').click(); }
   if (!$('picker').hidden) return;
-  if (event.target.matches('input, textarea, select, summary') || event.target.closest('button:not(#screen button)')) return;
+  if (event.target.matches('select, summary, input[type=range]') || event.target.closest('button:not(#screen button)')) return;
+  const editor = event.target.matches('input, textarea');
+  // Let the browser handle IME composition and text edits in the focused field.
+  if (editor && (!screen.contains(event.target) || (!event.target.readOnly && event.key !== 'Enter'))) return;
+  const key = ({Enter: '\r', Backspace: '\b'})[event.key] || event.key;
+  if (keyTarget && key.length === 1 && !event.isComposing) {
+    event.preventDefault();
+    held.set(event.code, {target: keyTarget, key});
+    return send('key-down', keyTarget, key);
+  }
+  if (editor) return;
   const label = ({Enter: '=', '*': 'x'})[event.key] || event.key;
   const button = [...(dialog.hidden ? main : dialog).querySelectorAll('button:enabled')].find(el => el.textContent === label);
   if (button) { event.preventDefault(); button.click(); }
 };
+
+document.onkeyup = event => {
+  const active = held.get(event.code);
+  held.delete(event.code);
+  if (active && active.target === keyTarget) send('key-up', active.target, active.key);
+};
+window.addEventListener('blur', () => held.clear());
 
 // The project page embeds the same player with the first-party sample.
 if (location.search === '?sample') {

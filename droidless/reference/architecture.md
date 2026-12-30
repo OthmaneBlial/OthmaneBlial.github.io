@@ -1,80 +1,48 @@
-# Architecture and decisions
+# How Droidless runs an APK
 
-Three crates keep ownership clear: `droidless-formats` parses immutable APK/DEX/
-XML/resource metadata; `droidless-runtime` implements execution, heap, framework
-and Views; `droidless` implements CLI and the AppKit bridge. Neither parser nor VM
-depends on AppKit or an Android SDK. APKs are read without extraction.
+Droidless implements a small Android environment in one [Blood package](https://github.com/OthmaneBlial/droidless/blob/main/runtime/package.blood). The [CLI](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/cli.blood), AppKit and the WebAssembly worker use the same APK loader, interpreter, Android calls and view layout. There is no Android system image. The [compatibility matrix](https://github.com/OthmaneBlial/droidless/blob/main/compatibility/README.md) records the exact interactions that work.
 
-DEX IDs resolve per module; signatures and class definitions resolve across
-modules. Duplicate classes are rejected. Each method call owns a Dalvik register
-frame. APK-defined methods run before framework compatibility methods. Virtual
-calls follow receiver ancestry; direct/static/super calls use the declared class.
-The native API table matches exact descriptors/signatures, not APK package names.
-The calculator's control flow/state/operators remain DEX instructions; Java Math
-calls use host math as a peripheral facility.
+![App callbacks and rendering](assets/runtime-path.svg)
 
-Guest Views live in the same managed heap as app objects. XML inflation and
-programmatic constructors produce the same View model. Measurement exports logical
-rectangles; NSButton/NSTextField render them. Native actions carry integer guest
-handles back to Rust and execute the original listeners. Guest references never
-become pointers. Rust FFI sites document synchronous lifetime/thread contracts.
+## From file to first frame
 
-## ADR 001: interpret before compiling
+1. [Read the ZIP](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/archive.blood). Read the central directory and validate each member against its local header, declared length and CRC. Keep stored and deflated entries in memory. An APK never supplies an extraction path.
+2. [Read the manifest](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/manifest.blood). Parse compiled binary XML, expand component names, identify the launcher and resolve resource references through [resources.arsc](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/resources.blood). Permissions are metadata. Declaring a permission cannot grant a host capability.
+3. [Link DEX modules](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/apk.blood). Each DEX keeps its own indices. A shared descriptor table locates class definitions across modules. Duplicate definitions and malformed tables stop loading. See [the DEX interpreter](dex-vm.md).
+4. [Launch the guest](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/activity.blood). Create the Application and launcher Activity, invoke the actual lifecycle methods and dispatch Android calls. A call to `setContentView` inflates XML or attaches a programmatic tree. Layout, deferred work and pending navigation settle before the first snapshot.
+5. [Present the result](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/session.blood). The foreground Activity or dialog contributes a tree with guest handles, logical rectangles, text, colors, image references, enabled states and event targets. A headless invocation prints JSON. The native and browser hosts project the same state onto platform controls.
 
-A bounded register interpreter is the semantic reference. Defer JIT/IR and foreign
-native translation until compatibility and profiling justify them. No ART/Dalvik
-library or emulator can substitute for DROIDLESS execution.
+## Follow one click
 
-## ADR 002: AppKit first
+In the authored [Counter](https://github.com/OthmaneBlial/droidless/blob/main/examples/counter/MainActivity.java), `onCreate` registers a listener on the Increment button. The listener increments a guest field and sets the label through Android's `TextView` API. Both operations are in the compiled APK.
 
-Development is on macOS ARM64. Native controls provide accessibility, focus and
-input without a browser. A small Objective-C C-ABI shim owns the window; Rust owns
-APK behavior. JSON View snapshots keep tests independent of a desktop session.
-Linux native rendering is a separate future backend, not an unverified claim.
+```sh
+sh tools/build.sh
+target/blood/droidless run --headless --ephemeral fixtures/generated/counter.apk \
+  --click Increment --trace-bytecode > /tmp/droidless-counter.json
+```
 
-## ADR 003: local-only CI
+Look for `onClick(Landroid/view/View;)V` in stderr and the new label in the JSON file. The interactive route sends the control's numeric handle to [event dispatch](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/events.blood). The runtime checks that the target belongs to the current screen before calling the guest. The redraw occurs after callbacks, scheduled work, layout and navigation. See [framework behavior](framework.md) for text, gestures, activities and dialogs.
 
-User instruction overrides the original GitHub CI request. `tools/ci.sh` runs
-fmt/check/test/clippy/release locally. No Actions workflow is installed and source
-repository Actions are disabled. Website deployment is separate from source CI.
+## Platform boundary
 
-## ADR 004: managed DEX call continuations
+| Part | Responsibility |
+|:--|:--|
+| [Blood VM](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/interpreter.blood) | Decode instructions, dispatch guest calls, unwind exceptions and maintain the managed heap |
+| [Android layer](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/framework.blood) | Implement supported Java and Android descriptors, view state, resources and callbacks |
+| [AppKit](https://github.com/OthmaneBlial/droidless/blob/main/runtime/native/host.m) | Create native controls, deliver keyboard and pointer events, select files, paint images and maintain the event loop |
+| [Browser](https://github.com/OthmaneBlial/droidless/blob/main/web/app.js) | Select local files, render the DOM, handle focus and resize, forward input and report errors |
+| [Worker](https://github.com/OthmaneBlial/droidless/blob/main/web/worker.mjs) | Load the compiled Blood module off the page thread, serialize requests, relay file operations and flush writes |
 
-DEX calls use a managed frame stack and iterative evaluator. Each callee carries
-its return PC; exception unwinding keeps the caller at the invoke PC. Instruction
-slices retain the same registers/results/exceptions and existing GC traversal.
-This removes Rust recursion from DEX-to-DEX calls and supplies the continuation
-needed for future waiting workers. Native bridge callbacks and class initialization
-remain synchronous. Bounded guest workers now use these continuations for queue
-and monitor waits; suspension across a native bridge/initializer stays unsupported.
-Do not replace those waits with inline execution or clone isolated app heaps.
+Each native or WebAssembly session owns its APK, VM and latest serialized reply. Hosts use the same event interface. The WebAssembly host opens the byte buffer first, reads the manifest, initializes optional storage, then sends `start`. The native CLI can inspect metadata or apply scripted events before giving the session to AppKit. Replies and compressed images are copied into caller-owned buffers. Handles are session-local integers. No guest can dereference a host address.
 
-## Dependencies
+## Lifecycle and isolation
 
-`zip` handles ZIP/deflate; `sha1` checks DEX signatures; `anyhow` retains errors;
-`serde`/`serde_json` export inspection/test data; build-only `cc` compiles AppKit.
-`cap-std`/`cap-fs-ext` supply directory-relative, no-follow host I/O for isolated
-preferences; `serde_json` also stores the bounded DROIDLESS preference format.
-None supplies Android execution, lifecycle, resources or the View model.
-Cargo.lock fixes the dependency versions.
+- [Activity transitions](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/transitions.blood) handle intents, results and Back. Closing a window or switching files finishes the stack from the top. Browser termination or an abrupt refresh cannot guarantee a final callback. Save through the APK's UI first.
+- [Deferred work](threading.md) uses guest threads and a shared heap. Headless checks advance a virtual clock. Interactive hosts schedule wakeups using elapsed time.
+- [Private storage](storage.md) is package-scoped. The host supplies a package directory, an opted-in browser store or an ephemeral session. A selected image folder is a separate, read-only grant.
+- [Security boundaries](security.md) describe trust assumptions and limits. Use only APKs you trust.
 
-## ADR 005: shared-heap serial worker executor
+## Local verification
 
-Workers have their own managed frame stack and stable guest Thread identity.
-A Rust scoped host executor receives the exclusive Runtime borrow for bounded
-slices; main Handler/UI execution resumes after it joins. Logical workers can
-migrate across executor threads while all guest objects remain in one heap.
-Serial execution avoids shared mutable heap races and makes deterministic tests
-possible. Parallel CPU execution and a persistent executor are deferred; the
-scope and current blocking/native bridge limits are explicit in [threading.md](threading.md).
-
-## ADR 006: a fixed virtual API profile
-
-Build.VERSION.SDK_INT reads 21 for every APK and host. The initial branch profile
-uses the API-21 baseline of the authored fixtures; it does not measure framework
-coverage or promise a complete Android 5.0 environment. Do not vary it to bypass
-an app's startup code or derive it from the APK's target SDK. Native final-field
-checks and rejection of guest VERSION redefinition keep APK code from replacing
-the profile. Other system metadata and
-selectable profiles will follow real execution needs with consistent values and
-branch-specific tests. [Exact current surface](framework.md#virtual-api-profile).
+The project uses [local checks](build.md#local-checks). The package manifest and lockfile pin the compiler and dependencies. `tools/ci.sh` exercises authored fixtures and both build targets. Public downloads and real Chrome replays are explicit additional commands. See [the evidence guide](verification.md) and [benchmarks](https://github.com/OthmaneBlial/droidless/blob/main/benchmarks/README.md).

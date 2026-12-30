@@ -45,14 +45,14 @@
   </div>
 </details>
 <details data-status="interactive">
-  <summary><span class="kind">Interactive</span><strong>KasCalc<small>1.0</small></strong><span>Press 9 and then √. The APK returns 3.0.</span></summary>
+  <summary><span class="kind">Interactive</span><strong>KasCalc<small>1.0</small></strong><span>Press 9 then √ for 3.0. On a fresh launch, type 7 − 5 = on the keyboard for 2.0.</span></summary>
   <div class="detail">
     <div><code>com.kasroudra.kascalc</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 6010d2f142cd8d0114ab627a44b50b5dc223b4d94ae5a235f836afbae211f505</code></p><a href="https://github.com/KasRoudra/simplecalculator/releases/download/v1.0/KasCalc.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
     <div class="code"><div>From the repo root <button data-copy="com.kasroudra.kascalc">Copy</button></div><pre><code id="com.kasroudra.kascalc">sh tools/fetch-kascalc.sh</code></pre></div>
   </div>
 </details>
 <details data-status="interactive">
-  <summary><span class="kind">Interactive</span><strong>Notepad<small>1.0</small></strong><span>Enable storage before opening. Create a note, go Back, reload, open the same file and select the note. Backup, restore, delete and undo also work in the tested flow.</span></summary>
+  <summary><span class="kind">Interactive</span><strong>Notepad<small>1.0.0</small></strong><span>Enable storage before opening. Create a note, go Back, reload, open the same file and select the note. Backup, restore, delete and undo also work in the tested flow.</span></summary>
   <div class="detail">
     <div><code>ir.cafebazaar.notepad</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 2c35d3dc1d41d2c761b52785c591973886fb671a2cc2e7ab047ede89599db47f</code></p><a href="https://github.com/MohMah/android-notepad/releases/download/v1.0.0/notepad-v1.0.0.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
     <div class="code"><div>From the repo root <button data-copy="ir.cafebazaar.notepad">Copy</button></div><pre><code id="ir.cafebazaar.notepad">sh tools/fetch-notepad.sh</code></pre></div>
@@ -129,6 +129,22 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Charmap
 python3 tools/check-contract.py --binary target/blood/droidless --corpus Cowsay</code></pre></div>
   </div>
 </details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Tallyphant<small>0.4</small></strong><span>Press + twice and − once to update the stored count from 1 to 3 to 2. Other tally settings are untested.</span></summary>
+  <div class="detail">
+    <div><code>com.ciarang.tallyphant</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 32d362bdf4b2f6af3d191977225de7b1d21475a7e05e194dd045b21c5f11344f</code></p><a href="https://f-droid.org/archive/com.ciarang.tallyphant_5.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="com.ciarang.tallyphant">Copy</button></div><pre><code id="com.ciarang.tallyphant">python3 tools/catalog.py Tallyphant
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Tallyphant</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>DieDroid<small>1.3.0</small></strong><span>Choose Dice Roller, select d4 and roll. The result must be between 1 and 4. Go Back to the list.</span></summary>
+  <div class="detail">
+    <div><code>net.logomancy.diedroid</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · ff005e9a2c9f49eca92e159c4faaf5c44ccfd591a1a3421561511b8617f1e3b5</code></p><a href="https://f-droid.org/archive/net.logomancy.diedroid_8.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="net.logomancy.diedroid">Copy</button></div><pre><code id="net.logomancy.diedroid">python3 tools/catalog.py DieDroid
+python3 tools/check-contract.py --binary target/blood/droidless --corpus DieDroid</code></pre></div>
+  </div>
+</details>
 <details data-status="screen">
   <summary><span class="kind">Screen only</span><strong>SmallestAPK<small>c6e1063</small></strong><span>One TextView using android.R.string.ok. No interactive flow, no manifest version. Pinned to a source commit.</span></summary>
   <div class="detail">
@@ -202,14 +218,6 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Shopt</
   </div>
 </details>
 <details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Tallyphant<small>0.4</small></strong><span>Open · unsupported Activity Lcom/ciarang/tallyphant/TallyphantActivity;</span></summary>
-  <div class="detail">
-    <div><code>com.ciarang.tallyphant</code><p><code>unsupported Activity Lcom/ciarang/tallyphant/TallyphantActivity;<br></code></p><p><code>SHA-256 · 32d362bdf4b2f6af3d191977225de7b1d21475a7e05e194dd045b21c5f11344f</code></p></div>
-    <div class="code"><div>From the repo root <button data-copy="com.ciarang.tallyphant">Copy</button></div><pre><code id="com.ciarang.tallyphant">python3 tools/catalog.py Tallyphant
-python3 tools/check-contract.py --binary target/blood/droidless --corpus Tallyphant</code></pre></div>
-  </div>
-</details>
-<details data-status="blocked">
   <summary><span class="kind">Blocked</span><strong>OpenTimer<small>2.2</small></strong><span>Open · Landroid/content/BroadcastReceiver;.&lt;init&gt;</span></summary>
   <div class="detail">
     <div><code>edu.killerud.kitchentimer</code><p><code>unsupported API Landroid/content/BroadcastReceiver;-&gt;&lt;init&gt;()V<br>Ledu/killerud/kitchentimer/OpenTimerActivity$4;-&gt;&lt;init&gt;(Ledu/killerud/kitchentimer/OpenTimerActivity;)V (DEX 1, pc 0x0002)</code></p><p><code>SHA-256 · 750f4c5475291daf828e00bd489f6552da01527f13a78a0ac2f04f3152d4fddb</code></p></div>
@@ -226,9 +234,9 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Anstop<
   </div>
 </details>
 <details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>MoneyBalance<small>1.0</small></strong><span>Open · unsupported Activity Livl/android/moneybalance/CalculationListActivity;</span></summary>
+  <summary><span class="kind">Blocked</span><strong>MoneyBalance<small>1.0</small></strong><span>Open · Landroid/widget/CursorAdapter;.&lt;init&gt;</span></summary>
   <div class="detail">
-    <div><code>ivl.android.moneybalance</code><p><code>unsupported Activity Livl/android/moneybalance/CalculationListActivity;<br></code></p><p><code>SHA-256 · 05f40b2185f4df741ea0dd98a3dc4ae08331045930995b9a90b4f05b19b7bd56</code></p></div>
+    <div><code>ivl.android.moneybalance</code><p><code>unsupported API Landroid/widget/CursorAdapter;-&gt;&lt;init&gt;(Landroid/content/Context;Landroid/database/Cursor;I)V<br>Livl/android/moneybalance/CalculationListActivity$CalculationAdapter;-&gt;&lt;init&gt;(Livl/android/moneybalance/CalculationListActivity;Landroid/content/Context;)V (DEX 1, pc 0x0004)</code></p><p><code>SHA-256 · 05f40b2185f4df741ea0dd98a3dc4ae08331045930995b9a90b4f05b19b7bd56</code></p></div>
     <div class="code"><div>From the repo root <button data-copy="ivl.android.moneybalance">Copy</button></div><pre><code id="ivl.android.moneybalance">python3 tools/catalog.py MoneyBalance
 python3 tools/check-contract.py --binary target/blood/droidless --corpus MoneyBalance</code></pre></div>
   </div>
@@ -258,9 +266,9 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Budget<
   </div>
 </details>
 <details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Notepad<small>1.06</small></strong><span>Open · unsupported Activity Lbander/notepad/NoteList;</span></summary>
+  <summary><span class="kind">Blocked</span><strong>Notepad<small>1.06</small></strong><span>Open · Landroid/app/ListActivity;.registerForContextMenu</span></summary>
   <div class="detail">
-    <div><code>bander.notepad</code><p><code>unsupported Activity Lbander/notepad/NoteList;<br></code></p><p><code>SHA-256 · f10b04137a7d9968f65171d97c56d793e559a76584f388589f52def440cb7ae3</code></p></div>
+    <div><code>bander.notepad</code><p><code>unsupported API Landroid/app/ListActivity;-&gt;registerForContextMenu(Landroid/view/View;)V<br>Lbander/notepad/NoteList;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x001c)</code></p><p><code>SHA-256 · f10b04137a7d9968f65171d97c56d793e559a76584f388589f52def440cb7ae3</code></p></div>
     <div class="code"><div>From the repo root <button data-copy="bander.notepad">Copy</button></div><pre><code id="bander.notepad">python3 tools/catalog.py Note
 python3 tools/check-contract.py --binary target/blood/droidless --corpus Note</code></pre></div>
   </div>
@@ -282,9 +290,9 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus TimeSca
   </div>
 </details>
 <details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Timesheet<small>1.5</small></strong><span>Open · unsupported Activity Lcom/tastycactus/timesheet/TimesheetActivity;</span></summary>
+  <summary><span class="kind">Blocked</span><strong>Timesheet<small>1.5</small></strong><span>Open · Landroid/database/sqlite/SQLiteDatabase;.query</span></summary>
   <div class="detail">
-    <div><code>com.tastycactus.timesheet</code><p><code>unsupported Activity Lcom/tastycactus/timesheet/TimesheetActivity;<br></code></p><p><code>SHA-256 · 314ffbb634b4fa7a281e36260dcd368b91ce745bb24371cb5513668d01378bee</code></p></div>
+    <div><code>com.tastycactus.timesheet</code><p><code>unsupported API Landroid/database/sqlite/SQLiteDatabase;-&gt;query(Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;<br>Lcom/tastycactus/timesheet/TimesheetDatabase;-&gt;getTasks(Z)Landroid/database/Cursor; (DEX 1, pc 0x0023)</code></p><p><code>SHA-256 · 314ffbb634b4fa7a281e36260dcd368b91ce745bb24371cb5513668d01378bee</code></p></div>
     <div class="code"><div>From the repo root <button data-copy="com.tastycactus.timesheet">Copy</button></div><pre><code id="com.tastycactus.timesheet">python3 tools/catalog.py Timesheet
 python3 tools/check-contract.py --binary target/blood/droidless --corpus Timesheet</code></pre></div>
   </div>
@@ -330,9 +338,9 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Diary</
   </div>
 </details>
 <details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Trolly<small>1.4</small></strong><span>Open · unsupported Activity Lcaldwell/ben/trolly/Trolly;</span></summary>
+  <summary><span class="kind">Blocked</span><strong>Trolly<small>1.4</small></strong><span>Open · unsupported widget Landroid/widget/AutoCompleteTextView;</span></summary>
   <div class="detail">
-    <div><code>caldwell.ben.trolly</code><p><code>unsupported Activity Lcaldwell/ben/trolly/Trolly;<br></code></p><p><code>SHA-256 · 9375c01866e2e50851b92cb27d58d66cee3553130729fce2a5c569dc04339830</code></p></div>
+    <div><code>caldwell.ben.trolly</code><p><code>unsupported widget Landroid/widget/AutoCompleteTextView;<br>Lcaldwell/ben/trolly/Trolly;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x0015)</code></p><p><code>SHA-256 · 9375c01866e2e50851b92cb27d58d66cee3553130729fce2a5c569dc04339830</code></p></div>
     <div class="code"><div>From the repo root <button data-copy="caldwell.ben.trolly">Copy</button></div><pre><code id="caldwell.ben.trolly">python3 tools/catalog.py Trolly
 python3 tools/check-contract.py --binary target/blood/droidless --corpus Trolly</code></pre></div>
   </div>
@@ -362,17 +370,9 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Pomodor
   </div>
 </details>
 <details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>DieDroid<small>1.3.0</small></strong><span>Open · unsupported Activity Lnet/logomancy/diedroid/DieDroidMain;</span></summary>
+  <summary><span class="kind">Blocked</span><strong>Simple Deadlines<small>2.3.2</small></strong><span>Open · Landroid/app/ActionBar;.setNavigationMode</span></summary>
   <div class="detail">
-    <div><code>net.logomancy.diedroid</code><p><code>unsupported Activity Lnet/logomancy/diedroid/DieDroidMain;<br></code></p><p><code>SHA-256 · ff005e9a2c9f49eca92e159c4faaf5c44ccfd591a1a3421561511b8617f1e3b5</code></p></div>
-    <div class="code"><div>From the repo root <button data-copy="net.logomancy.diedroid">Copy</button></div><pre><code id="net.logomancy.diedroid">python3 tools/catalog.py DieDroid
-python3 tools/check-contract.py --binary target/blood/droidless --corpus DieDroid</code></pre></div>
-  </div>
-</details>
-<details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Simple Deadlines<small>2.3.2</small></strong><span>Open · unsupported Activity Lcom/casimirlab/simpleDeadlines/Deadlines;</span></summary>
-  <div class="detail">
-    <div><code>com.casimirlab.simpleDeadlines</code><p><code>unsupported Activity Lcom/casimirlab/simpleDeadlines/Deadlines;<br></code></p><p><code>SHA-256 · 677a95c4493a5c17511db944c4e49420e0efd6a3f45639823f058479a83e9c5a</code></p></div>
+    <div><code>com.casimirlab.simpleDeadlines</code><p><code>unsupported API Landroid/app/ActionBar;-&gt;setNavigationMode(I)V<br>Lcom/casimirlab/simpleDeadlines/Deadlines;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x0018)</code></p><p><code>SHA-256 · 677a95c4493a5c17511db944c4e49420e0efd6a3f45639823f058479a83e9c5a</code></p></div>
     <div class="code"><div>From the repo root <button data-copy="com.casimirlab.simpleDeadlines">Copy</button></div><pre><code id="com.casimirlab.simpleDeadlines">python3 tools/catalog.py Deadlines
 python3 tools/check-contract.py --binary target/blood/droidless --corpus Deadlines</code></pre></div>
   </div>
