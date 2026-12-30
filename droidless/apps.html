@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find an Android APK to run on macOS and in the browser. Explore tested workflows, pinned APKs, DEX traces and the first missing Android API for each failed launch.">
+  <meta name="theme-color" content="#14181e">
+  <link rel="canonical" href="https://othmaneblial.github.io/droidless/apps.html">
+  <title>Android APK compatibility on macOS and Chrome · Droidless</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="apps.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap bar">
+    <a class="wordmark" href="./"><img src="assets/favicon.svg" width="36" height="36" alt="">DROIDLESS</a>
+    <nav aria-label="Main"><a href="https://github.com/OthmaneBlial/droidless/tree/main/compatibility">GitHub</a><a href="docs.html">Docs</a><a href="play/">Player ↗</a></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <div>
+        <div class="micro">Compatibility &nbsp;/&nbsp; Apple Silicon + WebAssembly</div>
+        <h1>Which APKs <mark>work?</mark></h1>
+      </div>
+      <p>Every interactive result below was replayed headless, in AppKit and in Chrome. Expand a row for the exact APK, checksum and steps. Each result covers only the path shown.</p>
+    </div>
+    <div class="tools" hidden>
+      <div role="group" aria-label="Filter results">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="interactive" aria-pressed="false">Interactive</button>
+        <button data-filter="screen" aria-pressed="false">Screen only</button>
+        <button data-filter="blocked" aria-pressed="false">Blocked</button>
+      </div>
+      <input type="search" id="search" aria-label="Search apps and APIs" placeholder="Search app or API…" autocomplete="off">
+    </div>
+    <div id="count" aria-live="polite" class="sr"></div>
+    <section aria-label="Public Android apps" id="apps">
+      <details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Simple Calculator<small>1.0</small></strong><span>Enter 7 + 5 = to see 12. All 37 button presses across eight scenarios match the reference display and DEX traces.</span></summary>
+  <div class="detail">
+    <div><code>uk.ac.nott.cs.itxpm</code><p>Use the script for this archived APK. It checks the SHA-256 digest before saving.</p><p><code>SHA-256 · 7c1adc93607c8511a3abd379f74765747d2ae72fb70c4ff5c471f13e94b98921</code></p><a href="https://github.com/OthmaneBlial/droidless/blob/main/tools/fetch-simple-calculator.sh">Fetch script ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="uk.ac.nott.cs.itxpm">Copy</button></div><pre><code id="uk.ac.nott.cs.itxpm">sh tools/fetch-simple-calculator.sh</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>KasCalc<small>1.0</small></strong><span>Press 9 and then √. The APK returns 3.0.</span></summary>
+  <div class="detail">
+    <div><code>com.kasroudra.kascalc</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 6010d2f142cd8d0114ab627a44b50b5dc223b4d94ae5a235f836afbae211f505</code></p><a href="https://github.com/KasRoudra/simplecalculator/releases/download/v1.0/KasCalc.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="com.kasroudra.kascalc">Copy</button></div><pre><code id="com.kasroudra.kascalc">sh tools/fetch-kascalc.sh</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Notepad<small>1.0</small></strong><span>Enable storage before opening. Create a note, go Back, reload, open the same file and select the note. Backup, restore, delete and undo also work in the tested flow.</span></summary>
+  <div class="detail">
+    <div><code>ir.cafebazaar.notepad</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 2c35d3dc1d41d2c761b52785c591973886fb671a2cc2e7ab047ede89599db47f</code></p><a href="https://github.com/MohMah/android-notepad/releases/download/v1.0.0/notepad-v1.0.0.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="ir.cafebazaar.notepad">Copy</button></div><pre><code id="ir.cafebazaar.notepad">sh tools/fetch-notepad.sh</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>SwpieView<small>1.3.2</small></strong><span>Pick a folder with JPEG, PNG or WebP images. Open a thumbnail and go Back. The automated Mac check supplies the folder path, while Chrome uses a folder chooser.</span></summary>
+  <div class="detail">
+    <div><code>org.voidptr.swpieview</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 7c7a17ddf254e6f7adb53786ab3928937a4de499785475278df2fe5a034f50f3</code></p><a href="https://f-droid.org/repo/org.voidptr.swpieview_15.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="org.voidptr.swpieview">Copy</button></div><pre><code id="org.voidptr.swpieview">sh tools/fetch-swpieview.sh</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Holo Counter<small>1.0</small></strong><span>Tap twice, subtract once and reset through the APK&#x27;s menu. Settings are untested.</span></summary>
+  <div class="detail">
+    <div><code>com.omegavesko.holocounter</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · c54c80dd627af0cbb05478153c6abe5d86beefbc99aea6069618a26c29b66fb5</code></p><a href="https://f-droid.org/archive/com.omegavesko.holocounter_1.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="com.omegavesko.holocounter">Copy</button></div><pre><code id="com.omegavesko.holocounter">python3 tools/catalog.py HoloCounter
+python3 tools/check-contract.py --binary target/blood/droidless --corpus HoloCounter</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Bad Pixel Detector<small>0.2</small></strong><span>Fling left twice and right once. Each color is set by the APK.</span></summary>
+  <div class="detail">
+    <div><code>tk.al54.dev.badpixels</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 43842c079c9f8cde375dc4a25ad62f7cd39237b4dcbf5ddbbb45738a620dd82f</code></p><a href="https://f-droid.org/repo/tk.al54.dev.badpixels_4.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="tk.al54.dev.badpixels">Copy</button></div><pre><code id="tk.al54.dev.badpixels">python3 tools/catalog.py BadPixels
+python3 tools/check-contract.py --binary target/blood/droidless --corpus BadPixels</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Simple Chess Clock<small>2.12.0</small></strong><span>Start the lower clock, switch sides, pause and verify both displays after another 1.4 seconds. No system ringtone provider or vibration.</span></summary>
+  <div class="detail">
+    <div><code>com.chessclock.android</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 74658480c8529769c85c6703b71e0ac940ee8d204ad83c11e3f050625c407e88</code></p><a href="https://f-droid.org/repo/com.chessclock.android_31.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="com.chessclock.android">Copy</button></div><pre><code id="com.chessclock.android">python3 tools/catalog.py ChessClock
+python3 tools/check-contract.py --binary target/blood/droidless --corpus ChessClock</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>ND Filter<small>1.2</small></strong><span>Select 1/500 s then ND 0.6 (4). Both NumberPicker listeners update the shutter speed. The host presents each wheel as a drop-down.</span></summary>
+  <div class="detail">
+    <div><code>org.kaziprst.android.ndfilter</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · a331ef57284c901382d3b8c31b0cdb6059009c49ad5a1f7200b835956040ef1d</code></p><a href="https://f-droid.org/archive/org.kaziprst.android.ndfilter_3.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="org.kaziprst.android.ndfilter">Copy</button></div><pre><code id="org.kaziprst.android.ndfilter">python3 tools/catalog.py NDFilter
+python3 tools/check-contract.py --binary target/blood/droidless --corpus NDFilter</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Page<small>1.2</small></strong><span>Type a note and save a new font size through the app menu. Sharing and device clipboard integration are outside this test.</span></summary>
+  <div class="detail">
+    <div><code>com.page.bizzle</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 918a8e017d7fd0eb9cc42dccf583643c5040476c039481c786d2d4a8fd3b7f5c</code></p><a href="https://f-droid.org/repo/com.page.bizzle_2.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="com.page.bizzle">Copy</button></div><pre><code id="com.page.bizzle">python3 tools/catalog.py Bizzle
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Bizzle</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Bodha Converter<small>1.0</small></strong><span>Type decimal 255, convert to hexadecimal ff, then to binary 11111111. The source options come from an XML string-array, the target from an ArrayAdapter.</span></summary>
+  <div class="detail">
+    <div><code>byrne.utilities.converter</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · ca1183aa31b49053df348218bddcf67febd86fe8996d0f5cdbe2428a4022f9b7</code></p><a href="https://f-droid.org/archive/byrne.utilities.converter_1.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="byrne.utilities.converter">Copy</button></div><pre><code id="byrne.utilities.converter">python3 tools/catalog.py Bodha
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Bodha</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Charmap<small>1.0.1</small></strong><span>Choose Greek and Coptic, switch on Show Editor and compose Ωβ with grid buttons. The clipboard service is isolated to the VM.</span></summary>
+  <div class="detail">
+    <div><code>com.kkinder.charmap</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 0a6266e4a5a09b38e30eb005cbd6dd3a15540bc3eaa343ebc87b2883efcb9e01</code></p><a href="https://f-droid.org/archive/com.kkinder.charmap_101.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="com.kkinder.charmap">Copy</button></div><pre><code id="com.kkinder.charmap">python3 tools/catalog.py Charmap
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Charmap</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Cowsay<small>1.4</small></strong><span>Type Droidless. Toggle Say to Think and select Paranoid. Match the balloon and expression generated from the APK&#x27;s own cow asset.</span></summary>
+  <div class="detail">
+    <div><code>ch.fixme.cowsay</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · e32225d820ae4af3fa7712576ce44fbe82cb37594b0bf022af3f06af2f9dd45b</code></p><a href="https://f-droid.org/archive/ch.fixme.cowsay_5.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="ch.fixme.cowsay">Copy</button></div><pre><code id="ch.fixme.cowsay">python3 tools/catalog.py Cowsay
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Cowsay</code></pre></div>
+  </div>
+</details>
+<details data-status="screen">
+  <summary><span class="kind">Screen only</span><strong>SmallestAPK<small>c6e1063</small></strong><span>One TextView using android.R.string.ok. No interactive flow, no manifest version. Pinned to a source commit.</span></summary>
+  <div class="detail">
+    <div><code>c.k</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 4cd031dca892b0434274af0dee6f07cacc9163a5b685ba0f363f5642e0374318</code></p><a href="https://raw.githubusercontent.com/krossovochkin/SmallestAPK/c6e1063d8b6c3b3ad852db534a8ccd63b877e92e/apk/k-release.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="c.k">Copy</button></div><pre><code id="c.k">python3 tools/catalog.py Smallest
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Smallest</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Hayago<small>1.09</small></strong><span>Open · Landroid/media/MediaPlayer;.create</span></summary>
+  <div class="detail">
+    <div><code>com.biotstoiq.hayago</code><p><code>unsupported API Landroid/media/MediaPlayer;-&gt;create(Landroid/content/Context;I)Landroid/media/MediaPlayer;<br>Lcom/biotstoiq/hayago/MainActivity;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x007d)</code></p><p><code>SHA-256 · c7f8e8b03ff8f99e99386408d159eaeadcfb1729ff86f6fed362dc719861492c</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="com.biotstoiq.hayago">Copy</button></div><pre><code id="com.biotstoiq.hayago">python3 tools/catalog.py HayaGo
+python3 tools/check-contract.py --binary target/blood/droidless --corpus HayaGo</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>RPN<small>2.0.4</small></strong><span>Open · Landroid/app/AlertDialog$Builder;.&lt;init&gt;</span></summary>
+  <div class="detail">
+    <div><code>com.ath0.rpn</code><p><code>unsupported API Landroid/app/AlertDialog$Builder;-&gt;&lt;init&gt;(Landroid/content/Context;)V<br>Lcom/ath0/rpn/Eula;-&gt;show(Landroid/app/Activity;)Z (DEX 1, pc 0x0012)</code></p><p><code>SHA-256 · 52e1f234710ebdf087e6760d0a0e4ff5d969f142b44ab61d1ce05ff526bd2bda</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="com.ath0.rpn">Copy</button></div><pre><code id="com.ath0.rpn">python3 tools/catalog.py Rpn
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Rpn</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Shopping List Calculator<small>2.5</small></strong><span>Open · Ljava/text/DecimalFormatSymbols;.getInstance</span></summary>
+  <div class="detail">
+    <div><code>io.github.buildsbyben.shoppinglistcalc</code><p><code>unsupported API Ljava/text/DecimalFormatSymbols;-&gt;getInstance(Ljava/util/Locale;)Ljava/text/DecimalFormatSymbols;<br>La/p;-&gt;&lt;init&gt;(Ljava/lang/String;ZCCI)V (DEX 1, pc 0x0019)</code></p><p><code>SHA-256 · 9091c5cc6f544ba22af3c3bdd4144023e94672a63db56c55c832380fb2cc2096</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="io.github.buildsbyben.shoppinglistcalc">Copy</button></div><pre><code id="io.github.buildsbyben.shoppinglistcalc">python3 tools/catalog.py Shopping
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Shopping</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Micro Timer<small>1.9</small></strong><span>Open · Ljava/lang/Class;.getCanonicalName</span></summary>
+  <div class="detail">
+    <div><code>dubrowgn.microtimer</code><p><code>unsupported API Ljava/lang/Class;-&gt;getCanonicalName()Ljava/lang/String;<br>Ldubrowgn/microtimer/MainActivity;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x00aa)</code></p><p><code>SHA-256 · 48e6b8e1d297e7024685e899687bd36f332e60f4a1f43b09bc78e11c331b998a</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="dubrowgn.microtimer">Copy</button></div><pre><code id="dubrowgn.microtimer">python3 tools/catalog.py MicroTimer
+python3 tools/check-contract.py --binary target/blood/droidless --corpus MicroTimer</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Giant Stopwatch<small>1.31</small></strong><span>Open · classes.dex: format: DEX SHA-1 mismatch</span></summary>
+  <div class="detail">
+    <div><code>omegacentauri.mobi.simplestopwatch</code><p><code>classes.dex: format: DEX SHA-1 mismatch<br></code></p><p><code>SHA-256 · a3634375d4455dc6dbb8f5347970f7e0362d52bc3da1a92d4f4ecf7f13a18e1f</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="omegacentauri.mobi.simplestopwatch">Copy</button></div><pre><code id="omegacentauri.mobi.simplestopwatch">python3 tools/catalog.py Stopwatch
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Stopwatch</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>GameMaster Dice<small>1.1</small></strong><span>Open · classes.dex: format: DEX SHA-1 mismatch</span></summary>
+  <div class="detail">
+    <div><code>de.duenndns.gmdice</code><p><code>classes.dex: format: DEX SHA-1 mismatch<br></code></p><p><code>SHA-256 · 69d84a361ef1e9138a325870301e0295775d7d96dae97252ee00627075f7f54f</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="de.duenndns.gmdice">Copy</button></div><pre><code id="de.duenndns.gmdice">python3 tools/catalog.py GMDice
+python3 tools/check-contract.py --binary target/blood/droidless --corpus GMDice</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>HandyNotes<small>1.6</small></strong><span>Open · manifest has no enabled MAIN/LAUNCHER Activity</span></summary>
+  <div class="detail">
+    <div><code>net.tapi.handynotes</code><p><code>manifest has no enabled MAIN/LAUNCHER Activity<br></code></p><p><code>SHA-256 · 956ae09bc52698aa6acdf93b28a340ad710759ea63356026579b6272ac699c41</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="net.tapi.handynotes">Copy</button></div><pre><code id="net.tapi.handynotes">python3 tools/catalog.py HandyNotes
+python3 tools/check-contract.py --binary target/blood/droidless --corpus HandyNotes</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Shopt<small>1.0</small></strong><span>Open · unsupported widget Landroid/widget/AutoCompleteTextView;</span></summary>
+  <div class="detail">
+    <div><code>eu.domob.shopt</code><p><code>unsupported widget Landroid/widget/AutoCompleteTextView;<br>Leu/domob/shopt/ShoppingList;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x0006)</code></p><p><code>SHA-256 · 1bf6e6f7a9aec41f35e29bbd4044cbc651aabcf724ecf2e3c8967e657d410e8c</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="eu.domob.shopt">Copy</button></div><pre><code id="eu.domob.shopt">python3 tools/catalog.py Shopt
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Shopt</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Tallyphant<small>0.4</small></strong><span>Open · unsupported Activity Lcom/ciarang/tallyphant/TallyphantActivity;</span></summary>
+  <div class="detail">
+    <div><code>com.ciarang.tallyphant</code><p><code>unsupported Activity Lcom/ciarang/tallyphant/TallyphantActivity;<br></code></p><p><code>SHA-256 · 32d362bdf4b2f6af3d191977225de7b1d21475a7e05e194dd045b21c5f11344f</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="com.ciarang.tallyphant">Copy</button></div><pre><code id="com.ciarang.tallyphant">python3 tools/catalog.py Tallyphant
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Tallyphant</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>OpenTimer<small>2.2</small></strong><span>Open · Landroid/content/BroadcastReceiver;.&lt;init&gt;</span></summary>
+  <div class="detail">
+    <div><code>edu.killerud.kitchentimer</code><p><code>unsupported API Landroid/content/BroadcastReceiver;-&gt;&lt;init&gt;()V<br>Ledu/killerud/kitchentimer/OpenTimerActivity$4;-&gt;&lt;init&gt;(Ledu/killerud/kitchentimer/OpenTimerActivity;)V (DEX 1, pc 0x0002)</code></p><p><code>SHA-256 · 750f4c5475291daf828e00bd489f6552da01527f13a78a0ac2f04f3152d4fddb</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="edu.killerud.kitchentimer">Copy</button></div><pre><code id="edu.killerud.kitchentimer">python3 tools/catalog.py OpenTimer
+python3 tools/check-contract.py --binary target/blood/droidless --corpus OpenTimer</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Anstop<small>1.5</small></strong><span>Open · Landroid/preference/PreferenceManager;.setDefaultValues</span></summary>
+  <div class="detail">
+    <div><code>An.stop</code><p><code>unsupported API Landroid/preference/PreferenceManager;-&gt;setDefaultValues(Landroid/content/Context;IZ)V<br>LAn/stop/Anstop;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x000c)</code></p><p><code>SHA-256 · 78ec7805f5a49b156fbd5f6af174c1cd8ae9900c9c7af2b2df021aca8cd5eae9</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="An.stop">Copy</button></div><pre><code id="An.stop">python3 tools/catalog.py Anstop
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Anstop</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>MoneyBalance<small>1.0</small></strong><span>Open · unsupported Activity Livl/android/moneybalance/CalculationListActivity;</span></summary>
+  <div class="detail">
+    <div><code>ivl.android.moneybalance</code><p><code>unsupported Activity Livl/android/moneybalance/CalculationListActivity;<br></code></p><p><code>SHA-256 · 05f40b2185f4df741ea0dd98a3dc4ae08331045930995b9a90b4f05b19b7bd56</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="ivl.android.moneybalance">Copy</button></div><pre><code id="ivl.android.moneybalance">python3 tools/catalog.py MoneyBalance
+python3 tools/check-contract.py --binary target/blood/droidless --corpus MoneyBalance</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Color Picker<small>2.2</small></strong><span>Open · unsupported widget Landroid/widget/AbsoluteLayout;</span></summary>
+  <div class="detail">
+    <div><code>com.nauj27.android.colorpicker</code><p><code>unsupported widget Landroid/widget/AbsoluteLayout;<br>Lcom/nauj27/android/colorpicker/TakePhotoActivity;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x001f)</code></p><p><code>SHA-256 · 54bd8c5a0b19527e4529399880aacdf4bab4c66ee17b72f886a57a4a91b30ee8</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="com.nauj27.android.colorpicker">Copy</button></div><pre><code id="com.nauj27.android.colorpicker">python3 tools/catalog.py ColorPicker
+python3 tools/check-contract.py --binary target/blood/droidless --corpus ColorPicker</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>DroidWeight<small>1.5.4</small></strong><span>Open · Ljava/lang/Thread;.getDefaultUncaughtExceptionHandler</span></summary>
+  <div class="detail">
+    <div><code>de.delusions.measure</code><p><code>unsupported API Ljava/lang/Thread;-&gt;getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;<br>Lde/delusions/measure/tools/TopExceptionHandler;-&gt;&lt;init&gt;(Landroid/app/Activity;)V (DEX 1, pc 0x0006)</code></p><p><code>SHA-256 · ec0b04f68914d4745fb97707633d33d8e29d4d5b401fe11e0b19507c055f34c6</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="de.delusions.measure">Copy</button></div><pre><code id="de.delusions.measure">python3 tools/catalog.py DroidWeight
+python3 tools/check-contract.py --binary target/blood/droidless --corpus DroidWeight</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Budget<small>3.0</small></strong><span>Open · Landroid/app/Activity;.getLoaderManager</span></summary>
+  <div class="detail">
+    <div><code>com.notriddle.budget</code><p><code>unsupported API Landroid/app/Activity;-&gt;getLoaderManager()Landroid/app/LoaderManager;<br>Lcom/notriddle/budget/EnvelopesActivity;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x001f)</code></p><p><code>SHA-256 · 0426a037c59c1a3725d6a0b1f410dd43bfc5217500f78505c97a71c276c7ec2d</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="com.notriddle.budget">Copy</button></div><pre><code id="com.notriddle.budget">python3 tools/catalog.py Budget
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Budget</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Notepad<small>1.06</small></strong><span>Open · unsupported Activity Lbander/notepad/NoteList;</span></summary>
+  <div class="detail">
+    <div><code>bander.notepad</code><p><code>unsupported Activity Lbander/notepad/NoteList;<br></code></p><p><code>SHA-256 · f10b04137a7d9968f65171d97c56d793e559a76584f388589f52def440cb7ae3</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="bander.notepad">Copy</button></div><pre><code id="bander.notepad">python3 tools/catalog.py Note
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Note</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Mathdroid<small>2.9.3</small></strong><span>Open · Ljava/util/EnumMap;.&lt;init&gt;</span></summary>
+  <div class="detail">
+    <div><code>org.jessies.mathdroid</code><p><code>unsupported API Ljava/util/EnumMap;-&gt;&lt;init&gt;(Ljava/lang/Class;)V<br>Lorg/jessies/calc/Calculator;-&gt;&lt;init&gt;()V (DEX 1, pc 0x0018)</code></p><p><code>SHA-256 · d46230ffed391643775738f8e74916e5a6bab027e1d76520fc52673fefc2fb9e</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="org.jessies.mathdroid">Copy</button></div><pre><code id="org.jessies.mathdroid">python3 tools/catalog.py Mathdroid
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Mathdroid</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Geological Time Scale<small>0.7.1</small></strong><span>Open · Landroid/content/ContentResolver;.delete</span></summary>
+  <div class="detail">
+    <div><code>org.tengel.timescale</code><p><code>unsupported API Landroid/content/ContentResolver;-&gt;delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I<br>Lorg/tengel/timescale/TimeScaleMain;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x0049)</code></p><p><code>SHA-256 · 62db29f07db67aaed926cead82cf2db28035f55ce2e6e5998320d4ffa52d164e</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="org.tengel.timescale">Copy</button></div><pre><code id="org.tengel.timescale">python3 tools/catalog.py TimeScale
+python3 tools/check-contract.py --binary target/blood/droidless --corpus TimeScale</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Timesheet<small>1.5</small></strong><span>Open · unsupported Activity Lcom/tastycactus/timesheet/TimesheetActivity;</span></summary>
+  <div class="detail">
+    <div><code>com.tastycactus.timesheet</code><p><code>unsupported Activity Lcom/tastycactus/timesheet/TimesheetActivity;<br></code></p><p><code>SHA-256 · 314ffbb634b4fa7a281e36260dcd368b91ce745bb24371cb5513668d01378bee</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="com.tastycactus.timesheet">Copy</button></div><pre><code id="com.tastycactus.timesheet">python3 tools/catalog.py Timesheet
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Timesheet</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Rule of Three<small>1.0.1</small></strong><span>Open · Ljava/text/DecimalFormat;.getInstance</span></summary>
+  <div class="detail">
+    <div><code>de.steinpfeffer.rdt</code><p><code>unsupported API Ljava/text/DecimalFormat;-&gt;getInstance()Ljava/text/NumberFormat;<br>Lde/steinpfeffer/rdt/MainActivity;-&gt;&lt;init&gt;()V (DEX 1, pc 0x0012)</code></p><p><code>SHA-256 · b24ceb8f12ab00ba125a565cc01368f8f973035d019fedab50c97b15f2709629</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="de.steinpfeffer.rdt">Copy</button></div><pre><code id="de.steinpfeffer.rdt">python3 tools/catalog.py RuleOfThree
+python3 tools/check-contract.py --binary target/blood/droidless --corpus RuleOfThree</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Dew Point<small>1.06-21</small></strong><span>Open · classes.dex: format: DEX SHA-1 mismatch</span></summary>
+  <div class="detail">
+    <div><code>de.hoffmannsgimmickstaupunkt</code><p><code>classes.dex: format: DEX SHA-1 mismatch<br></code></p><p><code>SHA-256 · 7b5582c69e84911cb5ac690d7a8e8f63eedbf2a9a610a6cb00efd6eb130c7a1f</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="de.hoffmannsgimmickstaupunkt">Copy</button></div><pre><code id="de.hoffmannsgimmickstaupunkt">python3 tools/catalog.py DewPoint
+python3 tools/check-contract.py --binary target/blood/droidless --corpus DewPoint</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Pizza Cost<small>1.05-12</small></strong><span>Open · classes.dex: format: DEX SHA-1 mismatch</span></summary>
+  <div class="detail">
+    <div><code>de.drhoffmannsoft.pizza</code><p><code>classes.dex: format: DEX SHA-1 mismatch<br></code></p><p><code>SHA-256 · 2ff999a82355938116e741f0e556dcbc6569f841dd9fa1e1bffd33147f3ae1c3</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="de.drhoffmannsoft.pizza">Copy</button></div><pre><code id="de.drhoffmannsoft.pizza">python3 tools/catalog.py PizzaCost
+python3 tools/check-contract.py --binary target/blood/droidless --corpus PizzaCost</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>KanaDrill<small>1.1.0</small></strong><span>Open · unsupported Activity Lcom/jorgecastillo/kanadrill/SettingsActivity;</span></summary>
+  <div class="detail">
+    <div><code>com.jorgecastillo.kanadrill</code><p><code>unsupported Activity Lcom/jorgecastillo/kanadrill/SettingsActivity;<br></code></p><p><code>SHA-256 · d1dd02570f4fd18ed510081a85548c6b0e9b2b5a458adf20dc90182d3a13adff</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="com.jorgecastillo.kanadrill">Copy</button></div><pre><code id="com.jorgecastillo.kanadrill">python3 tools/catalog.py Kanadrill
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Kanadrill</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Diary<small>1.0</small></strong><span>Open · Ljava/util/GregorianCalendar;.getInstance</span></summary>
+  <div class="detail">
+    <div><code>jpf.android.diary</code><p><code>unsupported API Ljava/util/GregorianCalendar;-&gt;getInstance()Ljava/util/Calendar;<br>Ljpf/android/diary/Diary;-&gt;today()V (DEX 1, pc 0x0000)</code></p><p><code>SHA-256 · f1bfcfaf22ce902c9816fde6310bf162898271e15b46242a8411fa6fd2c67d3b</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="jpf.android.diary">Copy</button></div><pre><code id="jpf.android.diary">python3 tools/catalog.py Diary
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Diary</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Trolly<small>1.4</small></strong><span>Open · unsupported Activity Lcaldwell/ben/trolly/Trolly;</span></summary>
+  <div class="detail">
+    <div><code>caldwell.ben.trolly</code><p><code>unsupported Activity Lcaldwell/ben/trolly/Trolly;<br></code></p><p><code>SHA-256 · 9375c01866e2e50851b92cb27d58d66cee3553130729fce2a5c569dc04339830</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="caldwell.ben.trolly">Copy</button></div><pre><code id="caldwell.ben.trolly">python3 tools/catalog.py Trolly
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Trolly</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Quizz&#x27;n World Capitals<small>1.0</small></strong><span>Open · Landroid/app/AlertDialog$Builder;.&lt;init&gt;</span></summary>
+  <div class="detail">
+    <div><code>net.xenotropic.quizznworldcap</code><p><code>unsupported API Landroid/app/AlertDialog$Builder;-&gt;&lt;init&gt;(Landroid/content/Context;)V<br>Lcom/google/android/divideandconquer/Eula;-&gt;show(Landroid/app/Activity;)Z (DEX 1, pc 0x0012)</code></p><p><code>SHA-256 · 2b196b62e97b6a176a6394dfb93021eca684fcc9e1f6f59b72be46ee0e55e34b</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="net.xenotropic.quizznworldcap">Copy</button></div><pre><code id="net.xenotropic.quizznworldcap">python3 tools/catalog.py WorldCapitals
+python3 tools/check-contract.py --binary target/blood/droidless --corpus WorldCapitals</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Scribbler<small>0.1.8</small></strong><span>Click Start · Landroid/app/Activity;.startService</span></summary>
+  <div class="detail">
+    <div><code>com.gmail.altakey.effy</code><p><code>unsupported API Landroid/app/Activity;-&gt;startService(Landroid/content/Intent;)Landroid/content/ComponentName;<br>Lcom/gmail/altakey/effy/MainActivity$1;-&gt;onClick(Landroid/view/View;)V (DEX 1, pc 0x002d)</code></p><p><code>SHA-256 · aa76d0eb3f457275f9ce93a44266c2dfce9fab553b0a5a2d37e8c10b71066cc4</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="com.gmail.altakey.effy">Copy</button></div><pre><code id="com.gmail.altakey.effy">python3 tools/catalog.py Scribbler
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Scribbler</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Pomodoro<small>1.2</small></strong><span>Click Start working · Landroid/app/PendingIntent;.getBroadcast</span></summary>
+  <div class="detail">
+    <div><code>com.hlidskialf.android.pomodoro</code><p><code>unsupported API Landroid/app/PendingIntent;-&gt;getBroadcast(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;<br>Lcom/hlidskialf/android/pomodoro/Pomodoro;-&gt;pendingAlert(Landroid/content/Context;IJJ)V (DEX 1, pc 0x0047)</code></p><p><code>SHA-256 · 536433d4dd983646b5f3f52868f2e82fa79b1d7aece867cd6afc664ab6e39ea5</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="com.hlidskialf.android.pomodoro">Copy</button></div><pre><code id="com.hlidskialf.android.pomodoro">python3 tools/catalog.py Pomodoro
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Pomodoro</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>DieDroid<small>1.3.0</small></strong><span>Open · unsupported Activity Lnet/logomancy/diedroid/DieDroidMain;</span></summary>
+  <div class="detail">
+    <div><code>net.logomancy.diedroid</code><p><code>unsupported Activity Lnet/logomancy/diedroid/DieDroidMain;<br></code></p><p><code>SHA-256 · ff005e9a2c9f49eca92e159c4faaf5c44ccfd591a1a3421561511b8617f1e3b5</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="net.logomancy.diedroid">Copy</button></div><pre><code id="net.logomancy.diedroid">python3 tools/catalog.py DieDroid
+python3 tools/check-contract.py --binary target/blood/droidless --corpus DieDroid</code></pre></div>
+  </div>
+</details>
+<details data-status="blocked">
+  <summary><span class="kind">Blocked</span><strong>Simple Deadlines<small>2.3.2</small></strong><span>Open · unsupported Activity Lcom/casimirlab/simpleDeadlines/Deadlines;</span></summary>
+  <div class="detail">
+    <div><code>com.casimirlab.simpleDeadlines</code><p><code>unsupported Activity Lcom/casimirlab/simpleDeadlines/Deadlines;<br></code></p><p><code>SHA-256 · 677a95c4493a5c17511db944c4e49420e0efd6a3f45639823f058479a83e9c5a</code></p></div>
+    <div class="code"><div>From the repo root <button data-copy="com.casimirlab.simpleDeadlines">Copy</button></div><pre><code id="com.casimirlab.simpleDeadlines">python3 tools/catalog.py Deadlines
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Deadlines</code></pre></div>
+  </div>
+</details>
+    </section>
+    <p id="none" hidden>No matches. Check the name or select All to search the entire catalog.</p>
+    <div class="footnote">
+      <p>Use APKs you trust. Droidless has a limited API surface and no Android sandbox. Files open locally. The package name determines which saved data an app can access.</p>
+      <a href="https://github.com/OthmaneBlial/droidless/issues/new?template=incompatible-apk.md">Report an APK ↗</a>
+    </div>
+  </main>
+  <footer class="wrap bar"><a class="wordmark" href="./"><img src="assets/favicon.svg" width="27" height="27" alt="">DROIDLESS</a><nav aria-label="Footer"><a href="docs.html#development">Test a change</a><a href="reference/catalog.json">JSON</a><a href="play/">Player ↗</a></nav></footer>
+  <p class="sr" id="copy-status" role="status"></p>
+  <script>
+    const rows = [...document.querySelectorAll('#apps details')];
+    const search = document.querySelector('#search');
+    const filters = document.querySelectorAll('[data-filter]');
+    const matches = (row, group) => group === 'all' || group === row.dataset.status;
+    function apply() {
+      const group = document.querySelector('[aria-pressed=true]').dataset.filter;
+      const term = search.value.trim().toLowerCase();
+      let count = 0;
+      for (const row of rows) {
+        row.hidden = !matches(row, group) || !row.textContent.toLowerCase().includes(term);
+        if (!row.hidden) count++;
+      }
+      document.querySelector('#count').textContent = count + ' matching apps';
+      document.querySelector('#none').hidden = count !== 0;
+    }
+    for (const button of filters) {
+      button.textContent += ' ' + rows.filter(row => matches(row, button.dataset.filter)).length;
+      button.onclick = () => {
+        for (const b of filters) b.setAttribute('aria-pressed', b === button);
+        apply();
+      };
+    }
+    search.oninput = apply;
+    document.querySelector('.tools').hidden = false;
+    apply();
+  </script>
+</body>
+</html>

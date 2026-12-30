@@ -18,7 +18,11 @@
         400
       ],
       "headless_scenarios": 7,
-      "notes": "Included in v0.2.0: native addition/multiplication/division. Styling/table/gradient/theme fidelity incomplete; full numerical behavior unverified. Public original APK unmodified and not redistributed."
+      "notes": "Included in v0.2.0: native addition/multiplication/division. Styling/table/gradient/theme fidelity incomplete; full numerical behavior unverified. Public original APK unmodified and not redistributed.",
+      "title": "Simple Calculator",
+      "archive_url": "https://archive.softwareheritage.org/api/1/content/sha256:7c1adc93607c8511a3abd379f74765747d2ae72fb70c4ff5c471f13e94b98921/raw/",
+      "fetch": "tools/fetch-simple-calculator.sh",
+      "verified_path": "Enter 7 + 5 = to see 12. All 37 button presses across eight scenarios match the reference display and DEX traces."
     },
     {
       "package": "com.kasroudra.kascalc",
@@ -32,15 +36,30 @@
       "native_keyboard_verified": false,
       "native_close_exit_zero": true,
       "headless_scenarios": 10,
-      "notes": "Basic arithmetic/native clicks. Menus/gestures/full numerical behavior unverified."
+      "notes": "Basic arithmetic/native clicks. Menus/gestures/full numerical behavior unverified.",
+      "title": "KasCalc",
+      "fetch": "tools/fetch-kascalc.sh",
+      "verified_path": "Press 9 and then √. The APK returns 3.0."
     },
     {
       "package": "c.k",
       "origin": "third-party-sample",
-      "artifact_url": "https://github.com/krossovochkin/SmallestAPK/blob/c6e1063d8b6c3b3ad852db534a8ccd63b877e92e/apk/k-release.apk",
+      "artifact_url": "https://raw.githubusercontent.com/krossovochkin/SmallestAPK/c6e1063d8b6c3b3ad852db534a8ccd63b877e92e/apk/k-release.apk",
       "sha256": "4cd031dca892b0434274af0dee6f07cacc9163a5b685ba0f363f5642e0374318",
       "status": "ui-created",
-      "notes": "Original signed sample executes Activity and creates OK TextView."
+      "notes": "One TextView using android.R.string.ok. No interactive flow, no manifest version. Pinned to a source commit.",
+      "file": "Smallest.apk",
+      "title": "SmallestAPK",
+      "version": "c6e1063",
+      "source": "https://github.com/krossovochkin/SmallestAPK/tree/c6e1063d8b6c3b3ad852db534a8ccd63b877e92e",
+      "actions": [
+        {
+          "expect": "OK"
+        }
+      ],
+      "callbacks": [
+        "Lc/k/a;->onCreate(Landroid/os/Bundle;)V"
+      ]
     },
     {
       "package": "org.droidless.counter",
@@ -282,7 +301,10 @@
       "backup_restore_completes_before_guest_system_exit": true,
       "backup_restore_exit_boundary": null,
       "guest_system_exit_handled_verified": true,
-      "guest_system_exit_status_code": 0
+      "guest_system_exit_status_code": 0,
+      "title": "Notepad",
+      "fetch": "tools/fetch-notepad.sh",
+      "verified_path": "Enable storage before opening. Create a note, go Back, reload, open the same file and select the note. Backup, restore, delete and undo also work in the tested flow."
     },
     {
       "package": "org.droidless.grids",
@@ -352,7 +374,10 @@
       "native_swipe_navigation_verified": false,
       "host_slideshow_timer_cancel_verified": true,
       "host_slideshow_worker_ui_rejection_verified": true,
-      "slideshow_verified": false
+      "slideshow_verified": false,
+      "title": "SwpieView",
+      "fetch": "tools/fetch-swpieview.sh",
+      "verified_path": "Pick a folder with JPEG, PNG or WebP images. Open a thumbnail and go Back. The automated Mac check supplies the folder path, while Chrome uses a folder chooser."
     },
     {
       "package": "org.droidless.parcels",
@@ -373,6 +398,796 @@
       "native_ui": false,
       "android_reference_verified": false,
       "notes": "Compiled guest callbacks verify MotionEvent copy/local/raw/time/pointer semantics, child translation/capture, OnTouch before default click, disabled and outside-drag behavior, view translation/alpha, timed show/long press, confirmed/double taps, scroll/fling, paused-drag suppression, CANCEL, callback GC/failure cleanup and invalid host events. Single pointer only; no multi-touch, interception, native text-touch parity or Android VelocityTracker differential evidence."
+    },
+    {
+      "package": "com.omegavesko.holocounter",
+      "title": "Holo Counter",
+      "version": "1.0",
+      "license": "MIT",
+      "source": "https://github.com/omegavesko/HoloCounter",
+      "sha256": "c54c80dd627af0cbb05478153c6abe5d86beefbc99aea6069618a26c29b66fb5",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/com.omegavesko.holocounter_1.apk",
+      "file": "HoloCounter.apk",
+      "status": "interactive-subset",
+      "notes": "Tap twice, subtract once and reset through the APK's menu. Settings are untested.",
+      "actions": [
+        {
+          "tap": [
+            120,
+            150
+          ]
+        },
+        {
+          "expect": "1"
+        },
+        {
+          "tap": [
+            145,
+            380
+          ]
+        },
+        {
+          "expect": "2"
+        },
+        {
+          "click": "Tap here to go down."
+        },
+        {
+          "expect": "1"
+        },
+        {
+          "menu": "Reset"
+        },
+        {
+          "expect": "0"
+        }
+      ],
+      "callbacks": [
+        "Lcom/omegavesko/simplecounter/MainActivity;->increment(Landroid/view/View;)V",
+        "Lcom/omegavesko/simplecounter/MainActivity;->decrement(Landroid/view/View;)V",
+        "Lcom/omegavesko/simplecounter/MainActivity;->reset()V"
+      ]
+    },
+    {
+      "package": "tk.al54.dev.badpixels",
+      "title": "Bad Pixel Detector",
+      "version": "0.2",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/SibDev/BadPixels",
+      "sha256": "43842c079c9f8cde375dc4a25ad62f7cd39237b4dcbf5ddbbb45738a620dd82f",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/repo/tk.al54.dev.badpixels_4.apk",
+      "file": "BadPixels.apk",
+      "status": "interactive-subset",
+      "notes": "Fling left twice and right once. Each color is set by the APK.",
+      "actions": [
+        {
+          "swipe": [
+            315,
+            305,
+            65,
+            305
+          ]
+        },
+        {
+          "background": "ffff0000"
+        },
+        {
+          "swipe": [
+            315,
+            305,
+            65,
+            305
+          ]
+        },
+        {
+          "background": "ff00ff00"
+        },
+        {
+          "swipe": [
+            65,
+            305,
+            315,
+            305
+          ]
+        },
+        {
+          "background": "ffff0000"
+        }
+      ],
+      "callbacks": [
+        "Ltk/al54/dev/badpixels/MainActivity$DetectGesture;->onFling(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF)Z",
+        "Ltk/al54/dev/badpixels/MainActivity;->changeColor()V"
+      ]
+    },
+    {
+      "package": "com.chessclock.android",
+      "title": "Simple Chess Clock",
+      "version": "2.12.0",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/simenheg/simple-chess-clock",
+      "sha256": "74658480c8529769c85c6703b71e0ac940ee8d204ad83c11e3f050625c407e88",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/repo/com.chessclock.android_31.apk",
+      "file": "ChessClock.apk",
+      "status": "interactive-subset",
+      "notes": "Start the lower clock, switch sides, pause and verify both displays after another 1.4 seconds. No system ringtone provider or vibration.",
+      "actions": [
+        {
+          "icons": 2
+        },
+        {
+          "expect": "10:00",
+          "count": 2
+        },
+        {
+          "tap": [
+            115,
+            115
+          ],
+          "wait_ms": 340
+        },
+        {
+          "expect": "9:59"
+        },
+        {
+          "tap": [
+            125,
+            480
+          ],
+          "wait_ms": 340
+        },
+        {
+          "tap": [
+            365,
+            310
+          ],
+          "wait_ms": 1400
+        },
+        {
+          "expect": "9:59",
+          "count": 2
+        }
+      ],
+      "callbacks": [
+        "Lcom/chessclock/android/ChessClock;->P1Click()V",
+        "Lcom/chessclock/android/ChessClock;->P2Click()V",
+        "Lcom/chessclock/android/ChessClock;->PauseToggle()V"
+      ]
+    },
+    {
+      "package": "org.kaziprst.android.ndfilter",
+      "title": "ND Filter",
+      "version": "1.2",
+      "license": "Apache-2.0",
+      "source": "https://github.com/nciric/NDFilter",
+      "sha256": "a331ef57284c901382d3b8c31b0cdb6059009c49ad5a1f7200b835956040ef1d",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/org.kaziprst.android.ndfilter_3.apk",
+      "file": "NDFilter.apk",
+      "status": "interactive-subset",
+      "notes": "Select 1/500 s then ND 0.6 (4). Both NumberPicker listeners update the shutter speed. The host presents each wheel as a drop-down.",
+      "actions": [
+        {
+          "expect": "1/4000s"
+        },
+        {
+          "choose": [
+            0,
+            12
+          ]
+        },
+        {
+          "expect": "1/250s"
+        },
+        {
+          "choose": [
+            1,
+            1
+          ]
+        },
+        {
+          "expect": "1/125s"
+        }
+      ],
+      "callbacks": [
+        "Lorg/kaziprst/android/ndfilter/ShutterSpeedActivity$1;->onValueChange(Landroid/widget/NumberPicker;II)V",
+        "Lorg/kaziprst/android/ndfilter/ShutterSpeedActivity$2;->onValueChange(Landroid/widget/NumberPicker;II)V",
+        "Lorg/kaziprst/android/ndfilter/ShutterSpeedCalculator;->calculateShutterSpeed(Landroid/content/Context;II)Ljava/lang/String;"
+      ]
+    },
+    {
+      "package": "com.page.bizzle",
+      "title": "Page",
+      "version": "1.2",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/8izzle/page",
+      "sha256": "918a8e017d7fd0eb9cc42dccf583643c5040476c039481c786d2d4a8fd3b7f5c",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/repo/com.page.bizzle_2.apk",
+      "file": "Bizzle.apk",
+      "status": "interactive-subset",
+      "notes": "Type a note and save a new font size through the app menu. Sharing and device clipboard integration are outside this test.",
+      "actions": [
+        {
+          "focus": 0
+        },
+        {
+          "type": "First draft"
+        },
+        {
+          "expect": "First draft",
+          "font": 16
+        },
+        {
+          "menu": "Font size"
+        },
+        {
+          "choose": [
+            0,
+            28
+          ]
+        },
+        {
+          "click": "Save"
+        },
+        {
+          "expect": "First draft",
+          "font": 28
+        }
+      ],
+      "callbacks": [
+        "Lcom/page/bizzle/MainActivity$1;->onTextChanged(Ljava/lang/CharSequence;III)V",
+        "Lcom/page/bizzle/MainActivity;->onOptionsItemSelected(Landroid/view/MenuItem;)Z",
+        "Lcom/page/bizzle/MainActivity$2;->onProgressChanged(Landroid/widget/SeekBar;IZ)V",
+        "Lcom/page/bizzle/MainActivity$4;->onClick(Landroid/view/View;)V"
+      ]
+    },
+    {
+      "package": "byrne.utilities.converter",
+      "title": "Bodha Converter",
+      "version": "1.0",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/dillbyrne/Bodha-Converter",
+      "sha256": "ca1183aa31b49053df348218bddcf67febd86fe8996d0f5cdbe2428a4022f9b7",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/byrne.utilities.converter_1.apk",
+      "file": "Bodha.apk",
+      "status": "interactive-subset",
+      "notes": "Type decimal 255, convert to hexadecimal ff, then to binary 11111111. The source options come from an XML string-array, the target from an ArrayAdapter.",
+      "actions": [
+        {
+          "focus": 0
+        },
+        {
+          "type": "255"
+        },
+        {
+          "choose": [
+            1,
+            1
+          ]
+        },
+        {
+          "click": "Convert"
+        },
+        {
+          "expect": "ff"
+        },
+        {
+          "choose": [
+            1,
+            2
+          ]
+        },
+        {
+          "click": "Convert"
+        },
+        {
+          "expect": "11111111"
+        }
+      ],
+      "callbacks": [
+        "Lbyrne/utilities/converter/ConverterActivity;->onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V",
+        "Lbyrne/utilities/converter/ConverterActivity;->onClick(Landroid/view/View;)V"
+      ]
+    },
+    {
+      "package": "com.kkinder.charmap",
+      "title": "Charmap",
+      "version": "1.0.1",
+      "license": "MIT",
+      "source": "https://github.com/kkinder/Charmap",
+      "sha256": "0a6266e4a5a09b38e30eb005cbd6dd3a15540bc3eaa343ebc87b2883efcb9e01",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/com.kkinder.charmap_101.apk",
+      "file": "Charmap.apk",
+      "status": "interactive-subset",
+      "notes": "Choose Greek and Coptic, switch on Show Editor and compose Ωβ with grid buttons. The clipboard service is isolated to the VM.",
+      "actions": [
+        {
+          "choose": [
+            0,
+            7
+          ]
+        },
+        {
+          "menu": "Show Editor"
+        },
+        {
+          "click": "Ω"
+        },
+        {
+          "click": "β"
+        },
+        {
+          "expect": "Ωβ"
+        }
+      ],
+      "callbacks": [
+        "Lcom/kkinder/charmap/Charmap$3;->onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V",
+        "Lcom/kkinder/charmap/Charmap;->onOptionsItemSelected(Landroid/view/MenuItem;)Z",
+        "Lcom/kkinder/charmap/ButtonMapAdapter$1;->onClick(Landroid/view/View;)V"
+      ]
+    },
+    {
+      "package": "ch.fixme.cowsay",
+      "title": "Cowsay",
+      "version": "1.4",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/rorist/Cowsay-android",
+      "sha256": "e32225d820ae4af3fa7712576ce44fbe82cb37594b0bf022af3f06af2f9dd45b",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/ch.fixme.cowsay_5.apk",
+      "file": "Cowsay.apk",
+      "status": "interactive-subset",
+      "notes": "Type Droidless. Toggle Say to Think and select Paranoid. Match the balloon and expression generated from the APK's own cow asset.",
+      "actions": [
+        {
+          "focus": 0
+        },
+        {
+          "type": "Droidless"
+        },
+        {
+          "expect": "< Droidless >",
+          "contains": true
+        },
+        {
+          "click": "Say"
+        },
+        {
+          "expect": "( Droidless )",
+          "contains": true
+        },
+        {
+          "choose": [
+            1,
+            4
+          ]
+        },
+        {
+          "expect": "(@@)",
+          "contains": true
+        }
+      ],
+      "callbacks": [
+        "Lch/fixme/cowsay/Main$1;->onClick(Landroid/view/View;)V",
+        "Lch/fixme/cowsay/Main$2;->onTextChanged(Ljava/lang/CharSequence;III)V",
+        "Lch/fixme/cowsay/Main$4;->onItemSelected(Landroid/widget/AdapterView;Landroid/view/View;IJ)V",
+        "Lch/fixme/cowsay/Cow;->getCowFile()V",
+        "Lch/fixme/cowsay/Cow;->getFinalCow()Ljava/lang/String;"
+      ]
+    },
+    {
+      "package": "com.biotstoiq.hayago",
+      "title": "Hayago",
+      "version": "1.09",
+      "license": "MIT",
+      "source": "https://archive.softwareheritage.org/browse/origin/https://gitlab.com/biotstoiq/hayago/directory/",
+      "sha256": "c7f8e8b03ff8f99e99386408d159eaeadcfb1729ff86f6fed362dc719861492c",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/repo/com.biotstoiq.hayago_21.apk",
+      "file": "HayaGo.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Landroid/media/MediaPlayer;->create(Landroid/content/Context;I)Landroid/media/MediaPlayer;",
+      "location": "Lcom/biotstoiq/hayago/MainActivity;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x007d)"
+    },
+    {
+      "package": "com.ath0.rpn",
+      "title": "RPN",
+      "version": "2.0.4",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/lpar/RPN",
+      "sha256": "52e1f234710ebdf087e6760d0a0e4ff5d969f142b44ab61d1ce05ff526bd2bda",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/repo/com.ath0.rpn_18.apk",
+      "file": "Rpn.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V",
+      "location": "Lcom/ath0/rpn/Eula;->show(Landroid/app/Activity;)Z (DEX 1, pc 0x0012)"
+    },
+    {
+      "package": "io.github.buildsbyben.shoppinglistcalc",
+      "title": "Shopping List Calculator",
+      "version": "2.5",
+      "license": "MIT",
+      "source": "https://github.com/buildsbyben/shopping-list-calc",
+      "sha256": "9091c5cc6f544ba22af3c3bdd4144023e94672a63db56c55c832380fb2cc2096",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/repo/io.github.buildsbyben.shoppinglistcalc_34.apk",
+      "file": "Shopping.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Ljava/text/DecimalFormatSymbols;->getInstance(Ljava/util/Locale;)Ljava/text/DecimalFormatSymbols;",
+      "location": "La/p;-><init>(Ljava/lang/String;ZCCI)V (DEX 1, pc 0x0019)"
+    },
+    {
+      "package": "dubrowgn.microtimer",
+      "title": "Micro Timer",
+      "version": "1.9",
+      "license": "MIT",
+      "source": "https://github.com/dubrowgn/micro-timer",
+      "sha256": "48e6b8e1d297e7024685e899687bd36f332e60f4a1f43b09bc78e11c331b998a",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/repo/dubrowgn.microtimer_9.apk",
+      "file": "MicroTimer.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Ljava/lang/Class;->getCanonicalName()Ljava/lang/String;",
+      "location": "Ldubrowgn/microtimer/MainActivity;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x00aa)"
+    },
+    {
+      "package": "omegacentauri.mobi.simplestopwatch",
+      "title": "Giant Stopwatch",
+      "version": "1.31",
+      "license": "MIT",
+      "source": "https://github.com/arpruss/simplestopwatch",
+      "sha256": "a3634375d4455dc6dbb8f5347970f7e0362d52bc3da1a92d4f4ecf7f13a18e1f",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/repo/omegacentauri.mobi.simplestopwatch_31.apk",
+      "file": "Stopwatch.apk",
+      "status": "blocked",
+      "blocker": "classes.dex: format: DEX SHA-1 mismatch"
+    },
+    {
+      "package": "de.duenndns.gmdice",
+      "title": "GameMaster Dice",
+      "version": "1.1",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/ge0rg/gamemasterdice",
+      "sha256": "69d84a361ef1e9138a325870301e0295775d7d96dae97252ee00627075f7f54f",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/repo/de.duenndns.gmdice_10.apk",
+      "file": "GMDice.apk",
+      "status": "blocked",
+      "blocker": "classes.dex: format: DEX SHA-1 mismatch"
+    },
+    {
+      "package": "net.tapi.handynotes",
+      "title": "HandyNotes",
+      "version": "1.6",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/atd/HandyNotes",
+      "sha256": "956ae09bc52698aa6acdf93b28a340ad710759ea63356026579b6272ac699c41",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/net.tapi.handynotes_7.apk",
+      "file": "HandyNotes.apk",
+      "status": "blocked",
+      "blocker": "manifest has no enabled MAIN/LAUNCHER Activity"
+    },
+    {
+      "package": "eu.domob.shopt",
+      "title": "Shopt",
+      "version": "1.0",
+      "license": "GPL-3.0-only",
+      "source": "https://gitlab.com/shopt/shopt",
+      "sha256": "1bf6e6f7a9aec41f35e29bbd4044cbc651aabcf724ecf2e3c8967e657d410e8c",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/eu.domob.shopt_10000.apk",
+      "file": "Shopt.apk",
+      "status": "blocked",
+      "blocker": "unsupported widget Landroid/widget/AutoCompleteTextView;",
+      "location": "Leu/domob/shopt/ShoppingList;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x0006)"
+    },
+    {
+      "package": "com.ciarang.tallyphant",
+      "title": "Tallyphant",
+      "version": "0.4",
+      "license": "GPL-3.0-only",
+      "source": "https://gitlab.com/CiaranG/tallyphant/tree/HEAD",
+      "sha256": "32d362bdf4b2f6af3d191977225de7b1d21475a7e05e194dd045b21c5f11344f",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/com.ciarang.tallyphant_5.apk",
+      "file": "Tallyphant.apk",
+      "status": "blocked",
+      "blocker": "unsupported Activity Lcom/ciarang/tallyphant/TallyphantActivity;"
+    },
+    {
+      "package": "edu.killerud.kitchentimer",
+      "title": "OpenTimer",
+      "version": "2.2",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/wkillerud/hiofenigma-android",
+      "sha256": "750f4c5475291daf828e00bd489f6552da01527f13a78a0ac2f04f3152d4fddb",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/edu.killerud.kitchentimer_5.apk",
+      "file": "OpenTimer.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Landroid/content/BroadcastReceiver;-><init>()V",
+      "location": "Ledu/killerud/kitchentimer/OpenTimerActivity$4;-><init>(Ledu/killerud/kitchentimer/OpenTimerActivity;)V (DEX 1, pc 0x0002)"
+    },
+    {
+      "package": "An.stop",
+      "title": "Anstop",
+      "version": "1.5",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/jdmonin/anstop",
+      "sha256": "78ec7805f5a49b156fbd5f6af174c1cd8ae9900c9c7af2b2df021aca8cd5eae9",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/An.stop_10.apk",
+      "file": "Anstop.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Landroid/preference/PreferenceManager;->setDefaultValues(Landroid/content/Context;IZ)V",
+      "location": "LAn/stop/Anstop;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x000c)"
+    },
+    {
+      "package": "ivl.android.moneybalance",
+      "title": "MoneyBalance",
+      "version": "1.0",
+      "license": "Apache-2.0",
+      "source": "https://github.com/inguin/moneybalance",
+      "sha256": "05f40b2185f4df741ea0dd98a3dc4ae08331045930995b9a90b4f05b19b7bd56",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/ivl.android.moneybalance_1.apk",
+      "file": "MoneyBalance.apk",
+      "status": "blocked",
+      "blocker": "unsupported Activity Livl/android/moneybalance/CalculationListActivity;"
+    },
+    {
+      "package": "com.nauj27.android.colorpicker",
+      "title": "Color Picker",
+      "version": "2.2",
+      "license": "GPL-3.0-only",
+      "source": "https://code.google.com/p/colorpicker/source",
+      "sha256": "54bd8c5a0b19527e4529399880aacdf4bab4c66ee17b72f886a57a4a91b30ee8",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/com.nauj27.android.colorpicker_20120308.apk",
+      "file": "ColorPicker.apk",
+      "status": "blocked",
+      "blocker": "unsupported widget Landroid/widget/AbsoluteLayout;",
+      "location": "Lcom/nauj27/android/colorpicker/TakePhotoActivity;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x001f)"
+    },
+    {
+      "package": "de.delusions.measure",
+      "title": "DroidWeight",
+      "version": "1.5.4",
+      "license": "Apache-2.0",
+      "source": "https://github.com/yashima/droidweight",
+      "sha256": "ec0b04f68914d4745fb97707633d33d8e29d4d5b401fe11e0b19507c055f34c6",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/de.delusions.measure_17.apk",
+      "file": "DroidWeight.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;",
+      "location": "Lde/delusions/measure/tools/TopExceptionHandler;-><init>(Landroid/app/Activity;)V (DEX 1, pc 0x0006)"
+    },
+    {
+      "package": "com.notriddle.budget",
+      "title": "Budget",
+      "version": "3.0",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/notriddle/budget-envelopes",
+      "sha256": "0426a037c59c1a3725d6a0b1f410dd43bfc5217500f78505c97a71c276c7ec2d",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/com.notriddle.budget_30.apk",
+      "file": "Budget.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Landroid/app/Activity;->getLoaderManager()Landroid/app/LoaderManager;",
+      "location": "Lcom/notriddle/budget/EnvelopesActivity;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x001f)"
+    },
+    {
+      "package": "bander.notepad",
+      "title": "Notepad",
+      "version": "1.06",
+      "license": "Apache-2.0",
+      "source": "https://code.google.com/archive/p/banderlabs/source",
+      "sha256": "f10b04137a7d9968f65171d97c56d793e559a76584f388589f52def440cb7ae3",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/bander.notepad_12.apk",
+      "file": "Note.apk",
+      "status": "blocked",
+      "blocker": "unsupported Activity Lbander/notepad/NoteList;"
+    },
+    {
+      "package": "org.jessies.mathdroid",
+      "title": "Mathdroid",
+      "version": "2.9.3",
+      "license": "GPL-3.0-only",
+      "source": "https://archive.softwareheritage.org/browse/origin/http://enh.googlecode.com/svn//directory/",
+      "sha256": "d46230ffed391643775738f8e74916e5a6bab027e1d76520fc52673fefc2fb9e",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/org.jessies.mathdroid_293.apk",
+      "file": "Mathdroid.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Ljava/util/EnumMap;-><init>(Ljava/lang/Class;)V",
+      "location": "Lorg/jessies/calc/Calculator;-><init>()V (DEX 1, pc 0x0018)"
+    },
+    {
+      "package": "org.tengel.timescale",
+      "title": "Geological Time Scale",
+      "version": "0.7.1",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/tengel/GeologicalTimescale",
+      "sha256": "62db29f07db67aaed926cead82cf2db28035f55ce2e6e5998320d4ffa52d164e",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/repo/org.tengel.timescale_14.apk",
+      "file": "TimeScale.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Landroid/content/ContentResolver;->delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I",
+      "location": "Lorg/tengel/timescale/TimeScaleMain;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x0049)"
+    },
+    {
+      "package": "com.tastycactus.timesheet",
+      "title": "Timesheet",
+      "version": "1.5",
+      "license": "GPL-2.0-only",
+      "source": "https://github.com/ambrice/timesheet",
+      "sha256": "314ffbb634b4fa7a281e36260dcd368b91ce745bb24371cb5513668d01378bee",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/com.tastycactus.timesheet_6.apk",
+      "file": "Timesheet.apk",
+      "status": "blocked",
+      "blocker": "unsupported Activity Lcom/tastycactus/timesheet/TimesheetActivity;"
+    },
+    {
+      "package": "de.steinpfeffer.rdt",
+      "title": "Rule of Three",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "source": "https://github.com/jufickel/rdt",
+      "sha256": "b24ceb8f12ab00ba125a565cc01368f8f973035d019fedab50c97b15f2709629",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/de.steinpfeffer.rdt_1.apk",
+      "file": "RuleOfThree.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Ljava/text/DecimalFormat;->getInstance()Ljava/text/NumberFormat;",
+      "location": "Lde/steinpfeffer/rdt/MainActivity;-><init>()V (DEX 1, pc 0x0012)"
+    },
+    {
+      "package": "de.hoffmannsgimmickstaupunkt",
+      "title": "Dew Point",
+      "version": "1.06-21",
+      "license": "GPL-2.0-only",
+      "source": "https://codeberg.org/kollo/Taupunkt",
+      "sha256": "7b5582c69e84911cb5ac690d7a8e8f63eedbf2a9a610a6cb00efd6eb130c7a1f",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/de.hoffmannsgimmickstaupunkt_21.apk",
+      "file": "DewPoint.apk",
+      "status": "blocked",
+      "blocker": "classes.dex: format: DEX SHA-1 mismatch"
+    },
+    {
+      "package": "de.drhoffmannsoft.pizza",
+      "title": "Pizza Cost",
+      "version": "1.05-12",
+      "license": "GPL-2.0-or-later",
+      "source": "https://codeberg.org/kollo/PizzaCostCalculator",
+      "sha256": "2ff999a82355938116e741f0e556dcbc6569f841dd9fa1e1bffd33147f3ae1c3",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/de.drhoffmannsoft.pizza_12.apk",
+      "file": "PizzaCost.apk",
+      "status": "blocked",
+      "blocker": "classes.dex: format: DEX SHA-1 mismatch"
+    },
+    {
+      "package": "com.jorgecastillo.kanadrill",
+      "title": "KanaDrill",
+      "version": "1.1.0",
+      "license": "BSD-2-Clause",
+      "source": "https://archive.softwareheritage.org/browse/origin/https://github.com/jorgecastillo/KanaDrill/directory/",
+      "sha256": "d1dd02570f4fd18ed510081a85548c6b0e9b2b5a458adf20dc90182d3a13adff",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/com.jorgecastillo.kanadrill_10.apk",
+      "file": "Kanadrill.apk",
+      "status": "blocked",
+      "blocker": "unsupported Activity Lcom/jorgecastillo/kanadrill/SettingsActivity;"
+    },
+    {
+      "package": "jpf.android.diary",
+      "title": "Diary",
+      "version": "1.0",
+      "license": "GPL-3.0-only",
+      "source": "https://git.savannah.gnu.org/cgit/diary.git",
+      "sha256": "f1bfcfaf22ce902c9816fde6310bf162898271e15b46242a8411fa6fd2c67d3b",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/jpf.android.diary_1.apk",
+      "file": "Diary.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Ljava/util/GregorianCalendar;->getInstance()Ljava/util/Calendar;",
+      "location": "Ljpf/android/diary/Diary;->today()V (DEX 1, pc 0x0000)"
+    },
+    {
+      "package": "caldwell.ben.trolly",
+      "title": "Trolly",
+      "version": "1.4",
+      "license": "GPL-3.0-only",
+      "source": "https://archive.softwareheritage.org/browse/origin/http://trolly.googlecode.com/svn//directory/",
+      "sha256": "9375c01866e2e50851b92cb27d58d66cee3553130729fce2a5c569dc04339830",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/caldwell.ben.trolly_6.apk",
+      "file": "Trolly.apk",
+      "status": "blocked",
+      "blocker": "unsupported Activity Lcaldwell/ben/trolly/Trolly;"
+    },
+    {
+      "package": "net.xenotropic.quizznworldcap",
+      "title": "Quizz'n World Capitals",
+      "version": "1.0",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/xenotropic/quizzn",
+      "sha256": "2b196b62e97b6a176a6394dfb93021eca684fcc9e1f6f59b72be46ee0e55e34b",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/net.xenotropic.quizznworldcap_1.apk",
+      "file": "WorldCapitals.apk",
+      "status": "blocked",
+      "blocker": "unsupported API Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V",
+      "location": "Lcom/google/android/divideandconquer/Eula;->show(Landroid/app/Activity;)Z (DEX 1, pc 0x0012)"
+    },
+    {
+      "package": "com.gmail.altakey.effy",
+      "title": "Scribbler",
+      "version": "0.1.8",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/taky/effy",
+      "sha256": "aa76d0eb3f457275f9ce93a44266c2dfce9fab553b0a5a2d37e8c10b71066cc4",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/com.gmail.altakey.effy_9.apk",
+      "file": "Scribbler.apk",
+      "status": "blocked",
+      "trigger": "Start",
+      "blocker": "unsupported API Landroid/app/Activity;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;",
+      "location": "Lcom/gmail/altakey/effy/MainActivity$1;->onClick(Landroid/view/View;)V (DEX 1, pc 0x002d)"
+    },
+    {
+      "package": "com.hlidskialf.android.pomodoro",
+      "title": "Pomodoro",
+      "version": "1.2",
+      "license": "Apache-2.0",
+      "source": "https://github.com/lithium/pomodoro",
+      "sha256": "536433d4dd983646b5f3f52868f2e82fa79b1d7aece867cd6afc664ab6e39ea5",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/com.hlidskialf.android.pomodoro_102000.apk",
+      "file": "Pomodoro.apk",
+      "status": "blocked",
+      "trigger": "Start working",
+      "blocker": "unsupported API Landroid/app/PendingIntent;->getBroadcast(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;",
+      "location": "Lcom/hlidskialf/android/pomodoro/Pomodoro;->pendingAlert(Landroid/content/Context;IJJ)V (DEX 1, pc 0x0047)"
+    },
+    {
+      "package": "net.logomancy.diedroid",
+      "title": "DieDroid",
+      "version": "1.3.0",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/logomancer/diedroid",
+      "sha256": "ff005e9a2c9f49eca92e159c4faaf5c44ccfd591a1a3421561511b8617f1e3b5",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/net.logomancy.diedroid_8.apk",
+      "file": "DieDroid.apk",
+      "status": "blocked",
+      "blocker": "unsupported Activity Lnet/logomancy/diedroid/DieDroidMain;"
+    },
+    {
+      "package": "com.casimirlab.simpleDeadlines",
+      "title": "Simple Deadlines",
+      "version": "2.3.2",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/chibibi/simpleDeadlines",
+      "sha256": "677a95c4493a5c17511db944c4e49420e0efd6a3f45639823f058479a83e9c5a",
+      "origin": "third-party",
+      "artifact_url": "https://f-droid.org/archive/com.casimirlab.simpleDeadlines_10.apk",
+      "file": "Deadlines.apk",
+      "status": "blocked",
+      "blocker": "unsupported Activity Lcom/casimirlab/simpleDeadlines/Deadlines;"
     }
   ]
 }

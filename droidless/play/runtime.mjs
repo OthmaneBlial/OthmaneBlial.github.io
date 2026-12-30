@@ -2,7 +2,17 @@
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', {fatal: true});
 
-export function runtime(instance) {
+export async function instantiate(module, io = () => -1) {
+  function droidless_io(root, op, name, n, data, size, output, capacity) {
+    if (root !== 1) return -1;
+    const bytes = (p, len) => new Uint8Array(instance.exports.memory.buffer, p >>> 0, len >>> 0);
+    return io(op, decoder.decode(bytes(name, n)), bytes(data, size), bytes(output, capacity));
+  }
+  const instance = await WebAssembly.instantiate(module, {env: {droidless_io}});
+  return runtime(instance);
+}
+
+function runtime(instance) {
   const api = instance.exports;
   api.__wasm_call_ctors?.();
   let handle = 0n;
@@ -35,6 +45,23 @@ export function runtime(instance) {
 
   return {
     close,
+    image(id) {
+      const length = api.droidless_image(handle, BigInt(id), 0, 0);
+      if (!length || length > 16 * 1024 * 1024) throw Error('Invalid image size.');
+      const ptr = api.blood_alloc(length, 16) >>> 0;
+      if (!ptr) throw Error('Cannot allocate image buffer.');
+      try {
+        if (api.droidless_image(handle, BigInt(id), ptr, length) !== length) throw Error('Cannot copy the bitmap.');
+        const bytes = new Uint8Array(api.memory.buffer, ptr, length);
+        // Only icons serialized by Blood start with '<'. Raw input is limited to PNG, JPEG and WebP.
+        return new Blob([bytes], {type: bytes[0] === 60 ? 'image/svg+xml' : ''});
+      } finally {
+        api.blood_free(ptr, length);
+      }
+    },
+    clock(elapsed, focused = false) {
+      if (!api.droidless_time(handle, BigInt(Math.floor(elapsed)), focused)) throw Error('Clock update failed.');
+    },
     open(bytes, width, height, trace = false) {
       close();
       handle = buffer(bytes, (ptr, n) => api.droidless_open(ptr, n, width, height, +trace));

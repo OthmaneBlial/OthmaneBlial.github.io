@@ -1,8 +1,10 @@
 const $ = id => document.getElementById(id);
 const screen = $('screen');
+const main = $('main-window'), dialog = $('dialog'), shade = $('shade');
 const width = 390, height = 620;
 const controls = new Map();
-let engine, apk, started, watchdog;
+const images = new Map();
+let engine, apk, started, watchdog, clock;
 let seq = 0, pending = 0;
 
 const color = value => '#' + (value & 0xffffff).toString(16).padStart(6, '0') +
@@ -18,14 +20,25 @@ screen.style.width = width + 'px';
 screen.style.height = height + 'px';
 
 function stop(message, error = false) {
+  clearTimeout(clock);
   engine?.terminate();
   engine = null;
   pending = seq = 0;
+  pointer = null;
+  screen.classList.remove('touch');
   clearTimeout(watchdog);
-  screen.replaceChildren();
+  $('options').open = false;
+  main.replaceChildren();
+  main.inert = false;
+  dialog.replaceChildren();
+  dialog.hidden = shade.hidden = true;
+  shade.onclick = null;
   controls.clear();
+  for (const url of images.values()) URL.revokeObjectURL(url);
+  images.clear();
   document.body.classList.remove('loaded');
-  $('running').hidden = $('device').hidden = true;
+  $('running').hidden = $('device').hidden = $('picker').hidden = true;
+  $('viewport').hidden = false;
   $('help').hidden = $('empty').hidden = false;
   $('trace').textContent = $('time').textContent = '';
   $('status').classList.toggle('error', error);
@@ -36,8 +49,11 @@ function stop(message, error = false) {
 function send(op, id, text) {
   if (!engine) return;
   if (pending >= 128) return stop('Input queue full. Please reopen the APK.', true);
-  engine.postMessage({op, id, text});
-  if (!pending++) arm();
+  engine.postMessage({op, id, text, focused: document.hasFocus()});
+  if (!pending++) {
+    $('stage').setAttribute('aria-busy', 'true');
+    arm();
+  }
 }
 
 function arm() {
@@ -46,20 +62,23 @@ function arm() {
 }
 
 // Snapshot positions are absolute. Keep live editors in place across frames.
-function draw(node, active, inherited = 0) {
+function draw(node, active, parent = main, inherited = 0, alpha = 1) {
   const {handle, control, rect, view: v} = node;
   if (v.visible) return;
   const target = node.target || inherited;
-  const tag = ['div', 'button', 'output', 'input', 'img'][control];
+  const tag = ['div', 'button', 'output', 'input', 'img', 'input', 'select'][control];
   let el = controls.get(handle);
   if (!el) {
     el = document.createElement(tag);
     el.dataset.id = String(v.id);
-    if (tag === 'input') {
+    if (control === 5 || control === 6) {
+      if (control === 5) el.type = 'range';
+      el.onchange = () => send('choose', handle, el.value);
+    } else if (tag === 'input') {
       el.onfocus = () => send('focus', handle);
       el.oninput = () => send('input', handle, el.value);
     }
-    screen.append(el);
+    parent.append(el);
     controls.set(handle, el);
   }
   active.add(handle);
@@ -67,26 +86,57 @@ function draw(node, active, inherited = 0) {
   el.style.top = rect.y + 'px';
   el.style.width = rect.width + 'px';
   el.style.height = rect.height + 'px';
-  el.style.opacity = v.alpha;
-  el.style.color = v.text_color ? color(v.text_color) : '';
-  el.style.backgroundColor = v.background ? color(v.background) : '';
+  el.style.opacity = alpha * v.alpha;
+  el.style.color = color(node.foreground);
+  el.style.borderRadius = v.radius ? v.radius + 'px' : '';
+  el.style.backgroundColor = v.has_background || v.background ? color(v.background) : '';
+  el.style.fontFamily = ['', 'serif', 'monospace'][v.font_family] || '';
+  el.style.fontWeight = v.font_style & 1 ? 'bold' : '';
+  el.style.fontStyle = v.font_style & 2 ? 'italic' : '';
+  el.classList.toggle('scroll-text', v.scroll_text);
   el.style.fontSize = Math.min(256, Math.max(1, v.text_size)) + 'px';
   el.style.textAlign = (v.gravity & 7) === 5 ? 'right' : (v.gravity & 7) === 1 ? 'center' : '';
   el.style.justifyContent = el.style.textAlign === 'right' ? 'flex-end' : el.style.textAlign;
+  if (node.live) el.setAttribute('aria-live', node.live === 2 ? 'assertive' : 'polite');
+  else if (node.live === 0) el.removeAttribute('aria-live');
   const description = v.content_description || v.hint;
   if (description) el.setAttribute('aria-label', description);
   else el.removeAttribute('aria-label');
-  if (tag === 'input') {
+  if (node.choice) {
+    const {min, max, current, labels} = node.choice;
+    el.disabled = !v.enabled;
+    el.setAttribute('aria-label', description || v.kind);
+    if (control === 5) {
+      el.min = min;
+      el.max = max;
+    } else if (el.options.length !== labels.length || labels.some((label, i) =>
+      el.options[i].textContent !== label || el.options[i].value !== String(min + i))) {
+      el.replaceChildren(...labels.map((label, i) => new Option(label, String(min + i))));
+    }
+    if (!el.matches(':active')) el.value = current;
+  } else if (tag === 'input') {
     el.placeholder = v.hint;
     el.readOnly = !v.editable;
     el.disabled = !v.enabled;
     if (el.value !== v.text && (!pending || document.activeElement !== el)) el.value = v.text;
   } else {
-    if (tag === 'img') el.alt = description;
+    if (tag === 'img') {
+      el.alt = description;
+      const source = images.get(v.image);
+      if (source && el.src !== source) el.src = source;
+      if (!source) el.removeAttribute('src');
+      el.style.objectFit = ['none', 'fill', 'contain', 'contain', 'contain', 'none', 'cover', 'scale-down'][v.image_scale] || 'contain';
+      el.style.objectPosition = v.image_scale === 2 ? 'left top' : v.image_scale === 4 ? 'right bottom' : 'center';
+    }
     else if (el.textContent !== v.text) el.textContent = v.text;
     if (tag === 'button') {
-      el.disabled = !v.enabled || !target;
+      el.disabled = !v.enabled || (!target && !screen.classList.contains('touch'));
       el.dataset.key = v.text;
+      el.style.borderColor = v.has_background ? 'transparent' : '';
+      el.style.backgroundImage = images.has(v.image) ? 'url(' + images.get(v.image) + ')' : '';
+      el.style.backgroundSize = 'contain';
+      el.style.backgroundRepeat = 'no-repeat';
+      el.style.backgroundPosition = 'center';
     } else if (target && v.enabled) {
       el.setAttribute('role', 'button');
       el.tabIndex = 0;
@@ -101,16 +151,21 @@ function draw(node, active, inherited = 0) {
       el.removeAttribute('tabindex');
       el.onkeydown = null;
     }
-    el.onclick = target && v.enabled ? () => send('click', target) : null;
+    el.onclick = target && v.enabled ? event => {
+      if (!event.detail || !screen.classList.contains('touch')) send('click', target);
+    } : null;
   }
-  for (const child of node.children) draw(child, active, target);
+  for (const child of node.children) draw(child, active, parent, target, alpha * v.alpha);
 }
 
-function show({frame, timing, error}) {
+function show({op, frame, timing, error, images: added, activeImages}) {
   clearTimeout(watchdog);
   if (error) return stop(apk.name + ' · ' + error, true);
-  if (!frame.tree) return stop('The app closed. Choose a file to start again.');
+  if (frame.exit !== undefined) return stop(`The app exited with code ${frame.exit}. Reopen the APK to restart.`, frame.exit !== 0);
+  if (!frame.tree && !frame.picker) return stop('The app closed. Choose a file to start again.');
+  clearTimeout(clock);
   if (--pending) arm();
+  else if (frame.wake >= 0) clock = setTimeout(() => send('tick'), Math.min(frame.wake, 2147483647));
   if (timing) {
     document.body.classList.add('loaded');
     $('running').hidden = $('device').hidden = false;
@@ -122,7 +177,51 @@ function show({frame, timing, error}) {
     screen.focus({preventScroll: true});
   }
   const active = new Set();
-  draw(frame.tree, active);
+  const ids = new Set(activeImages);
+  for (const [id, url] of images) {
+    if (!ids.has(id)) { URL.revokeObjectURL(url); images.delete(id); }
+  }
+  for (const [id, blob] of added) images.set(id, URL.createObjectURL(blob));
+  $('options').hidden = !frame.options;
+  if (!frame.options || op === 'select') $('options').open = false;
+  if (op === 'menu' && $('options').open) {
+    $('choices').replaceChildren();
+    for (const item of frame.menu) {
+      const button = document.createElement('button');
+      button.disabled = !item.enabled;
+      button.textContent = (item.checked ? '✓ ' : '') + item.title;
+      button.onclick = () => {
+        $('options').open = false;
+        send('select', item.handle);
+      };
+      $('choices').append(button);
+    }
+    if (!frame.menu.length) $('choices').textContent = 'No options';
+  }
+  screen.classList.toggle('touch', frame.touch);
+  $('picker').hidden = !frame.picker;
+  $('viewport').hidden = frame.picker;
+  if (frame.picker) {
+    $('select').focus({preventScroll: true});
+  } else {
+    fit();
+    const modal = frame.dialog;
+    const wasOpen = !dialog.hidden;
+    main.inert = Boolean(modal);
+    dialog.hidden = shade.hidden = !modal;
+    if (modal) {
+      if (frame.underlay) draw(frame.underlay, active);
+      dialog.style.width = modal.width + 'px';
+      dialog.style.height = modal.height + 'px';
+      dialog.setAttribute('aria-label', modal.title || 'Dialog');
+      shade.onclick = () => send('outside', modal.handle);
+      draw(frame.tree, active, dialog);
+      if (!wasOpen) dialog.focus({preventScroll: true});
+    } else {
+      draw(frame.tree, active);
+      if (wasOpen) screen.focus({preventScroll: true});
+    }
+  }
   for (const [handle, el] of controls) {
     if (!active.has(handle)) { el.remove(); controls.delete(handle); }
   }
@@ -130,7 +229,7 @@ function show({frame, timing, error}) {
   $('trace').textContent = frame.trace || 'Tracing is off. Enable tracing and restart the APK.';
   $('count').textContent = frame.instructions;
   screen.dataset.frame = ++seq;
-  $('stage').setAttribute('aria-busy', 'false');
+  if (!pending) $('stage').setAttribute('aria-busy', 'false');
   if (timing) {
     const current = engine;
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -152,9 +251,39 @@ function open(file) {
   current.onmessage = event => { if (engine === current) show(event.data); };
   pending = 1;
   arm();
-  current.postMessage({op: 'open', file, width, height, trace: $('tracing').checked});
+  current.postMessage({op: 'open', file, width, height, trace: $('tracing').checked, persist: $('persist').checked});
 }
 
+let pointer = null;
+for (const [type, action] of [['pointerdown', 0], ['pointerup', 1], ['pointermove', 2], ['pointercancel', 3]]) {
+  screen.addEventListener(type, event => {
+    if (!screen.classList.contains('touch') || !event.isPrimary) return;
+    if (event.target === shade) return;
+    if (action === 0) {
+      if (event.button !== 0 || event.target.matches('input, textarea, select')) return;
+      pointer = event.pointerId;
+      screen.setPointerCapture(pointer);
+    }
+    if (pointer !== event.pointerId) return;
+    event.preventDefault();
+    const box = (dialog.hidden ? screen : dialog).getBoundingClientRect();
+    const scale = width / screen.getBoundingClientRect().width;
+    const x = (event.clientX - box.left) * scale;
+    const y = (event.clientY - box.top) * scale;
+    send('touch', action, x + ',' + y);
+    if (action === 1 || action === 3) pointer = null;
+  });
+}
+screen.ondragstart = () => false;
+
+$('options').ontoggle = () => {
+  if (!$('options').open) return;
+  $('choices').textContent = 'Loading…';
+  send('menu');
+};
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('#options')) $('options').open = false;
+});
 $('open').onclick = () => $('apk').click();
 $('apk').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
 $('sample').onclick = async () => {
@@ -164,7 +293,14 @@ $('sample').onclick = async () => {
     open(new File([await response.blob()], 'counter.apk'));
   } catch { stop('Could not load the sample. Choose a local APK.', true); }
 };
-$('back').onclick = () => send('--back');
+$('select').onclick = () => $('folder').click();
+$('folder').onchange = e => {
+  const files = Array.from(e.target.files);
+  e.target.value = '';
+  if (files.length && !$('picker').hidden) send('--documents', 1, files);
+};
+$('cancel').onclick = () => send('--cancel-documents');
+$('back').onclick = () => send($('picker').hidden ? '--back' : '--cancel-documents');
 $('restart').onclick = () => open(apk);
 document.ondragover = event => { event.preventDefault(); $('stage').classList.add('over'); };
 document.ondragleave = () => $('stage').classList.remove('over');
@@ -175,10 +311,15 @@ document.ondrop = event => {
 };
 document.onkeydown = event => {
   if (!engine || !seq || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-  if (event.key === 'Escape') { event.preventDefault(); return send('--back'); }
-  if (event.target.matches('input, textarea, summary') || event.target.closest('button:not(#screen button)')) return;
+  if ($('options').open) {
+    if (event.key === 'Escape') { event.preventDefault(); $('options').open = false; }
+    return;
+  }
+  if (event.key === 'Escape') { event.preventDefault(); return $('back').click(); }
+  if (!$('picker').hidden) return;
+  if (event.target.matches('input, textarea, select, summary') || event.target.closest('button:not(#screen button)')) return;
   const label = ({Enter: '=', '*': 'x'})[event.key] || event.key;
-  const button = [...screen.querySelectorAll('button:enabled')].find(el => el.textContent === label);
+  const button = [...(dialog.hidden ? main : dialog).querySelectorAll('button:enabled')].find(el => el.textContent === label);
   if (button) { event.preventDefault(); button.click(); }
 };
 

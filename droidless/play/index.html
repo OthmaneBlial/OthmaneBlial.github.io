@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffdf7">
   <meta name="description" content="Open an Android APK in your browser. Run its DEX bytecode locally with Droidless, a Blood runtime compiled to WebAssembly.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="canonical" href="https://othmaneblial.github.io/droidless/play/">
   <title>Android APK in browser · Droidless</title>
   <link rel="icon" href="favicon.svg">
@@ -30,7 +30,8 @@
       <p id="status" role="status">Your file stays on this device.</p>
       <section id="help">
         <h2>Which apps work?</h2>
-        <p>Droidless implements a small part of Android. Try Simple Calculator or KasCalc from the <a href="https://github.com/OthmaneBlial/droidless/tree/main/compatibility">compatibility list</a>.</p>
+        <p>Get <a href="https://github.com/KasRoudra/simplecalculator/releases/download/v1.0/KasCalc.apk" rel="noreferrer">KasCalc 1.0 ↗</a> and open it here. Press 9 then √ to see 3.0. Use only APKs you trust.</p>
+        <p><a href="https://othmaneblial.github.io/droidless/apps.html">Explore tested apps and limits →</a></p>
       </section>
       <section id="running" hidden aria-label="Execution">
         <dl>
@@ -41,6 +42,7 @@
         </dl>
         <details><summary>Last DEX trace</summary><pre id="trace" tabindex="0"></pre></details>
       </section>
+      <label id="persist-label" title="Only enable this for APKs you trust. Apps with the same package name share storage."><input type="checkbox" id="persist"> Keep app data on this device</label>
       <label id="debug"><input type="checkbox" id="tracing"> Trace instructions on next launch</label>
     </section>
     <section id="stage" aria-label="Android app">
@@ -53,9 +55,25 @@
         <div class="plate">
           <button type="button" id="back" title="Android Back (Esc)" aria-label="Back">←</button>
           <b id="name"></b>
+          <details id="options" hidden>
+            <summary aria-label="App options" title="App options">⋮</summary>
+            <div id="choices"></div>
+          </details>
           <button type="button" id="restart" title="Restart the APK" aria-label="Restart">↻</button>
         </div>
-        <div id="viewport"><div id="screen" role="group" aria-label="App controls" tabindex="-1"></div></div>
+        <div id="picker" hidden role="group" aria-labelledby="grant">
+          <strong id="grant">Open a local folder?</strong>
+          <p>The APK can read files in this folder for this session. Choose a folder you trust. Subfolders and hidden files are skipped.</p>
+          <small>256 files · 16 MiB per file · 64 MiB total</small>
+          <input type="file" id="folder" webkitdirectory multiple hidden>
+          <button type="button" id="select">Choose folder</button>
+          <button type="button" id="cancel">Cancel</button>
+        </div>
+        <div id="viewport"><div id="screen" role="group" aria-label="App controls" tabindex="-1">
+          <div class="surface" id="main-window"></div>
+          <div id="shade" hidden></div>
+          <div class="surface" id="dialog" role="dialog" aria-modal="true" tabindex="-1" hidden></div>
+        </div></div>
       </div>
     </section>
   </main>
