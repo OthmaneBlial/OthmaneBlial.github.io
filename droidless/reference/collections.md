@@ -5,8 +5,8 @@ The [Blood implementation](https://github.com/OthmaneBlial/droidless/blob/main/r
 | Contract | Check |
 |:--|:--|
 | Lists and snapshots | Indexed changes, order, duplicate and null elements, read-only views and iterator lifetime |
-| Sets and maps | Equality, replacement, copying, key and value reachability, Hashtable monitor behavior |
-| Queues | FIFO order, capacity, immediate results and [cooperative waits](threading.md) |
+| Sets and maps | Equality, replacement, copying, key and value reachability, Hashtable monitor behavior, identity maps and map-backed set removal |
+| Queues | ArrayDeque FIFO operations, FIFO order, capacity, immediate results and [cooperative waits](threading.md) |
 | Arrays | [Overlap, array-backed lists, sorting](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/java_arrays.blood) and comparator failure |
 | Weak references | [Collection](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/heap.blood) preserves reachable objects and clears released referents |
 
