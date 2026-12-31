@@ -8,12 +8,14 @@
 
 - Moved APK loading, binary XML, resources, DEX execution, guest objects, Android services and the CLI to one [Blood package](https://github.com/OthmaneBlial/droidless/blob/main/runtime/). The desktop and WebAssembly builds use the same event and view model.
 - Replaced the calculator-specific browser demo with a local APK picker, background worker, keyboard input, Back, menus, dialogs and error recovery. Browser persistence is optional and per package.
-- Verified 32 multi-step paths across 43 public APKs on the CLI, AppKit and Chrome. Two more APKs reached a screen. Nine have reproducible blockers in the [compatibility matrix](https://github.com/OthmaneBlial/droidless/blob/main/compatibility/README.md).
+- Verified 33 multi-step paths across 43 public APKs on the CLI, AppKit and Chrome. Two more APKs reached a screen. Eight have reproducible blockers in the [compatibility matrix](https://github.com/OthmaneBlial/droidless/blob/main/compatibility/README.md).
 - Added real APK interactions across calculators, text editing, local files, images, menus, pickers and timers. Calculator tests compare every recorded display and complete instruction traces. Notepad tests verify restart, backup and restore. SwpieView checks use explicitly selected files.
+- Added a bounded Canvas for custom views and bitmaps. Scribbler draws strokes from guest touch events. DroidWeight redraws its History graph when the date range changes.
 - Reclaimed view storage when detached controls become unreachable. Simplified method, field and type lookup for common classes. AppKit reuses decoded images while controls display them. [Release measurements](https://github.com/OthmaneBlial/droidless/blob/main/benchmarks/README.md) and [profiling results](https://github.com/OthmaneBlial/droidless/blob/main/benchmarks/profiling.md)
 
 ### Developer tools and delivery
 
+- Kept DEX locations in Mac error alerts. The picker can open another APK after a failure, and terminal launches still return an error status without prompting.
 - Added local [Apple Silicon app packaging](https://github.com/OthmaneBlial/droidless/blob/main/docs/build.md#app-bundle-and-release-archive) with an APK picker and clean extraction checks. The bundle is ad hoc signed. There is no notarized release for this version.
 - Replaced the former build with frozen Blood dependencies and [local checks](https://github.com/OthmaneBlial/droidless/blob/main/tools/ci.sh). The [historical reference](https://github.com/OthmaneBlial/droidless/blob/main/benchmarks/rust-reference.md) remains available by commit for comparison.
 - Added a [76-second demo](https://othmaneblial.github.io/droidless/#demo) with English captions. Follow a click in Simple Calculator and reopen a saved note in Chrome.

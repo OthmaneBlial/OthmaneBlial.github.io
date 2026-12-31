@@ -90,9 +90,9 @@ function arm() {
 }
 
 // Snapshot positions are absolute. Keep live editors in place across frames.
-function draw(node, active, parent = main, inherited = 0, alpha = 1) {
+function draw(node, active, parent = main, inherited = 0, alpha = 1, next = parent.firstElementChild) {
   const {handle, control, rect, view: v} = node;
-  if (v.visible) return;
+  if (v.visible) return next;
   if (node.scroll && !parent.inert) scrollAreas.push({bounds: node.clips?.input || rect, axis: node.scroll});
   const target = node.target || inherited;
   const tag = ['div', 'button', 'output', 'input', 'img', 'input', 'select'][control];
@@ -110,8 +110,12 @@ function draw(node, active, parent = main, inherited = 0, alpha = 1) {
       };
       el.oninput = () => send('input', handle, el.value);
     }
-    parent.append(el);
     controls.set(handle, el);
+  }
+  // An APK may reveal a field between two existing ones. Keep paint and tab order in sync.
+  if (el !== next) {
+    if (el.isConnected && parent.moveBefore) parent.moveBefore(el, next);
+    else parent.insertBefore(el, next);
   }
   active.add(handle);
   el.style.left = rect.x + 'px';
@@ -138,6 +142,13 @@ function draw(node, active, parent = main, inherited = 0, alpha = 1) {
   el.style.fontStyle = v.font_style & 2 ? 'italic' : '';
   el.style.textDecorationLine = ['', 'underline', 'line-through', 'underline line-through'][(v.paint_flags >>> 3) & 3];
   el.classList.toggle('scroll-text', v.scroll_text);
+  el.style.tabSize = node.tabStop ? node.tabStop + 'px' : '';
+  if (tag === 'output') {
+    el.classList.toggle('tabbed', Boolean(node.tabStop));
+    const gravity = v.gravity & 112;
+    el.style.alignItems = gravity === 80 ? 'flex-end' :
+      gravity === 48 || (!gravity && v.text.includes('\n')) ? 'flex-start' : '';
+  }
   el.style.fontSize = Math.min(256, Math.max(1, v.text_size)) + 'px';
   el.style.textAlign = (v.gravity & 7) === 5 ? 'right' : (v.gravity & 7) === 1 ? 'center' : '';
   el.style.justifyContent = el.style.textAlign === 'right' ? 'flex-end' : el.style.textAlign;
@@ -166,7 +177,8 @@ function draw(node, active, parent = main, inherited = 0, alpha = 1) {
       el.options[i].textContent !== label || el.options[i].value !== String(min + i))) {
       el.replaceChildren(...labels.map((label, i) => new Option(label, String(min + i))));
     }
-    if (!el.matches(':active')) el.value = current;
+    // An earlier SeekBar reply must not undo newer arrow keys still queued in the worker.
+    if (!el.matches(':active') && (!pending || document.activeElement !== el)) el.value = current;
   } else if (tag === 'input') {
     el.placeholder = v.hint;
     el.inputMode = node.input?.mode || 'text';
@@ -216,7 +228,9 @@ function draw(node, active, parent = main, inherited = 0, alpha = 1) {
       if (!event.detail || !screen.classList.contains('touch')) send('click', target);
     } : null;
   }
-  for (const child of node.children) draw(child, active, parent, target, alpha * v.alpha);
+  next = el.nextElementSibling;
+  for (const child of node.children) next = draw(child, active, parent, target, alpha * v.alpha, next);
+  return next;
 }
 
 function show({op, frame, timing, error, images: added, activeImages, effects}) {
