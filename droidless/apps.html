@@ -114,7 +114,7 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Bodha</
   </div>
 </details>
 <details data-status="interactive">
-  <summary><span class="kind">Interactive</span><strong>Charmap<small>1.0.1</small></strong><span>Choose Greek and Coptic, switch on Show Editor and compose Ωβ with grid buttons. The clipboard service is isolated to the VM.</span></summary>
+  <summary><span class="kind">Interactive</span><strong>Charmap<small>1.0.1</small></strong><span>Choose Greek and Coptic and Show Editor. Enter Ωβ, scroll to the last row, then tap Ͽ to get ΩβϿ.</span></summary>
   <div class="detail">
     <div><code>com.kkinder.charmap</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 0a6266e4a5a09b38e30eb005cbd6dd3a15540bc3eaa343ebc87b2883efcb9e01</code></p><a href="https://f-droid.org/archive/com.kkinder.charmap_101.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
     <div class="code"><div>From the repo root <button data-copy="com.kkinder.charmap">Copy</button></div><pre><code id="com.kkinder.charmap">python3 tools/catalog.py Charmap
@@ -154,6 +154,14 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus MoneyBa
   </div>
 </details>
 <details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Notepad<small>1.06</small></strong><span>Create Paper lantern, discard a second note and reopen the saved text through the APK&#x27;s own provider.</span></summary>
+  <div class="detail">
+    <div><code>bander.notepad</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · f10b04137a7d9968f65171d97c56d793e559a76584f388589f52def440cb7ae3</code></p><a href="https://f-droid.org/archive/bander.notepad_12.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="bander.notepad">Copy</button></div><pre><code id="bander.notepad">python3 tools/catalog.py Note
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Note</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
   <summary><span class="kind">Interactive</span><strong>Timesheet<small>1.5</small></strong><span>Add a billable task, start it from the list and stop it. Widget updates stay inside the guest session.</span></summary>
   <div class="detail">
     <div><code>com.tastycactus.timesheet</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 314ffbb634b4fa7a281e36260dcd368b91ce745bb24371cb5513668d01378bee</code></p><a href="https://f-droid.org/archive/com.tastycactus.timesheet_6.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
@@ -167,6 +175,14 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Timeshe
     <div><code>de.steinpfeffer.rdt</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · b24ceb8f12ab00ba125a565cc01368f8f973035d019fedab50c97b15f2709629</code></p><a href="https://f-droid.org/archive/de.steinpfeffer.rdt_1.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
     <div class="code"><div>From the repo root <button data-copy="de.steinpfeffer.rdt">Copy</button></div><pre><code id="de.steinpfeffer.rdt">python3 tools/catalog.py RuleOfThree
 python3 tools/check-contract.py --binary target/blood/droidless --corpus RuleOfThree</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Trolly<small>1.4</small></strong><span>Add Milk and Apples, strike through Milk and check out only that item. Type Mi to find Milk again through the APK&#x27;s cursor adapter.</span></summary>
+  <div class="detail">
+    <div><code>caldwell.ben.trolly</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 9375c01866e2e50851b92cb27d58d66cee3553130729fce2a5c569dc04339830</code></p><a href="https://f-droid.org/archive/caldwell.ben.trolly_6.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="caldwell.ben.trolly">Copy</button></div><pre><code id="caldwell.ben.trolly">python3 tools/catalog.py Trolly
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Trolly</code></pre></div>
   </div>
 </details>
 <details data-status="interactive">
@@ -282,14 +298,6 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Budget<
   </div>
 </details>
 <details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Notepad<small>1.06</small></strong><span>Open · Landroid/app/ListActivity;.managedQuery</span></summary>
-  <div class="detail">
-    <div><code>bander.notepad</code><p><code>unsupported API Landroid/app/ListActivity;-&gt;managedQuery(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;<br>Lbander/notepad/NoteList;-&gt;onResume()V (DEX 1, pc 0x004c)</code></p><p><code>SHA-256 · f10b04137a7d9968f65171d97c56d793e559a76584f388589f52def440cb7ae3</code></p></div>
-    <div class="code"><div>From the repo root <button data-copy="bander.notepad">Copy</button></div><pre><code id="bander.notepad">python3 tools/catalog.py Note
-python3 tools/check-contract.py --binary target/blood/droidless --corpus Note</code></pre></div>
-  </div>
-</details>
-<details data-status="blocked">
   <summary><span class="kind">Blocked</span><strong>Mathdroid<small>2.9.3</small></strong><span>Open · Ljava/util/EnumMap;.&lt;init&gt;</span></summary>
   <div class="detail">
     <div><code>org.jessies.mathdroid</code><p><code>unsupported API Ljava/util/EnumMap;-&gt;&lt;init&gt;(Ljava/lang/Class;)V<br>Lorg/jessies/calc/Calculator;-&gt;&lt;init&gt;()V (DEX 1, pc 0x0018)</code></p><p><code>SHA-256 · d46230ffed391643775738f8e74916e5a6bab027e1d76520fc52673fefc2fb9e</code></p></div>
@@ -298,9 +306,9 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Mathdro
   </div>
 </details>
 <details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Geological Time Scale<small>0.7.1</small></strong><span>Open · Landroid/content/ContentResolver;.delete</span></summary>
+  <summary><span class="kind">Blocked</span><strong>Geological Time Scale<small>0.7.1</small></strong><span>Open · Ljavax/xml/parsers/DocumentBuilderFactory;.newInstance</span></summary>
   <div class="detail">
-    <div><code>org.tengel.timescale</code><p><code>unsupported API Landroid/content/ContentResolver;-&gt;delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I<br>Lorg/tengel/timescale/TimeScaleMain;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x0049)</code></p><p><code>SHA-256 · 62db29f07db67aaed926cead82cf2db28035f55ce2e6e5998320d4ffa52d164e</code></p></div>
+    <div><code>org.tengel.timescale</code><p><code>unsupported API Ljavax/xml/parsers/DocumentBuilderFactory;-&gt;newInstance()Ljavax/xml/parsers/DocumentBuilderFactory;<br>Lorg/tengel/timescale/TreeReader;-&gt;&lt;init&gt;(Ljava/io/InputStream;)V (DEX 1, pc 0x0014)</code></p><p><code>SHA-256 · 62db29f07db67aaed926cead82cf2db28035f55ce2e6e5998320d4ffa52d164e</code></p></div>
     <div class="code"><div>From the repo root <button data-copy="org.tengel.timescale">Copy</button></div><pre><code id="org.tengel.timescale">python3 tools/catalog.py TimeScale
 python3 tools/check-contract.py --binary target/blood/droidless --corpus TimeScale</code></pre></div>
   </div>
@@ -335,14 +343,6 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Kanadri
     <div><code>jpf.android.diary</code><p><code>unsupported field Ljava/io/File;-&gt;separator:Ljava/lang/String;<br>Ljpf/android/diary/Diary;-&gt;getHome()Ljava/io/File; (DEX 1, pc 0x0013)</code></p><p><code>SHA-256 · f1bfcfaf22ce902c9816fde6310bf162898271e15b46242a8411fa6fd2c67d3b</code></p></div>
     <div class="code"><div>From the repo root <button data-copy="jpf.android.diary">Copy</button></div><pre><code id="jpf.android.diary">python3 tools/catalog.py Diary
 python3 tools/check-contract.py --binary target/blood/droidless --corpus Diary</code></pre></div>
-  </div>
-</details>
-<details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Trolly<small>1.4</small></strong><span>Open · Landroid/widget/ListView;.setOnCreateContextMenuListener</span></summary>
-  <div class="detail">
-    <div><code>caldwell.ben.trolly</code><p><code>unsupported API Landroid/widget/ListView;-&gt;setOnCreateContextMenuListener(Landroid/view/View$OnCreateContextMenuListener;)V<br>Lcaldwell/ben/trolly/Trolly;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x001c)</code></p><p><code>SHA-256 · 9375c01866e2e50851b92cb27d58d66cee3553130729fce2a5c569dc04339830</code></p></div>
-    <div class="code"><div>From the repo root <button data-copy="caldwell.ben.trolly">Copy</button></div><pre><code id="caldwell.ben.trolly">python3 tools/catalog.py Trolly
-python3 tools/check-contract.py --binary target/blood/droidless --corpus Trolly</code></pre></div>
   </div>
 </details>
 <details data-status="blocked">
