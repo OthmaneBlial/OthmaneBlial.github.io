@@ -21,7 +21,7 @@ The [local script](https://github.com/OthmaneBlial/droidless/blob/main/tools/ci.
 | [AppKit](https://github.com/OthmaneBlial/droidless/blob/main/tools/check-native.py) | Actual native controls, field editing, window events, dialogs and screen state | Automated Mac tests |
 | [WASM module](https://github.com/OthmaneBlial/droidless/blob/main/tools/check-engine.mjs) | Single platform import, standalone load, callback and restart | Node, without the DOM |
 | [Chrome](https://github.com/OthmaneBlial/droidless/blob/main/tools/check-web.cjs) | File selection, input, clicks, gestures, reload, image bytes, DEX traces and recovery | Installed Chrome driven by Playwright |
-| [Site](https://github.com/OthmaneBlial/droidless/blob/main/tools/check-site.cjs) | Player, embedded sample, guide and catalog at four widths, plus video seeking and English captions | Separate from Android behavior |
+| [Site](https://github.com/OthmaneBlial/droidless/blob/main/tools/check-site.cjs) | Player, embedded sample, guide and catalog at four widths, plus video seeking and synchronized English and French text tracks | Separate from Android behavior |
 | [Archive](https://github.com/OthmaneBlial/droidless/blob/main/tools/package-macos.py) | Signed app, executable hashes and extracted CLI in a new directory | Local build, without notarization |
 
 ## Compare one trace
