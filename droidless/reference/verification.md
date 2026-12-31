@@ -39,10 +39,22 @@ The [twelve authored APKs](https://github.com/OthmaneBlial/droidless/blob/main/f
 
 The native tests create background windows with their own event queue. A locked Mac uses programmatic control actions and the field editor. Folder grants and some setup steps can be supplied before showing the window. No physical input or approval of a system file dialog is implied. Chrome runs headless by default, using browser pointer and keyboard events. The tests use a fresh browser context with opt-in package storage for restart cases.
 
+### Work through a full timer
+
+The default Pomodoro path starts and cancels a focus session twice. The headless check also jumps the virtual clock through work and rest, asserts both alert screens and checks that the original receiver and button listeners ran. The two optional host runs below each wait about 30 minutes on a real clock. Start the local player server first, as described in the [build guide](build.md).
+
+```sh
+python3 tools/catalog.py Pomodoro
+python3 tools/check-contract.py --corpus Pomodoro
+python3 tools/check-native.py --long-timers
+node tools/check-web.cjs --long-timers
+```
+
 ## Differences from the historical reference
 
 - The [pinned baseline](https://github.com/OthmaneBlial/droidless/blob/main/benchmarks/rust-reference.md) records the pre-migration commands and results. Its [verification history](https://github.com/OthmaneBlial/droidless/blob/cf809ff87f694e3a598e749faff1e103109adf25/docs/verification.md) applies to that checkout.
 - The previous runtime explicitly disabled the support RecyclerView item animator during measurement. Blood keeps the app's animator. The [Counter layout contract](https://github.com/OthmaneBlial/droidless/blob/main/examples/counter/TextLayoutContract.java) guards against clearing it. The Notepad replay advances the guest animation clock before checking that outgoing rows have disappeared.
+- Blood now invokes `onPostCreate` after the first `onStart`. SwpieView 1.3.2 uses that callback to schedule its own fullscreen transition. The [headless replay](https://github.com/OthmaneBlial/droidless/blob/main/tools/compatibility.py) requires visible controls at 99 ms and hidden controls at 100 ms. The first confirmed tap now restores the controls and the second hides them. The original tap sequence started with visible controls. KanaDrill also creates its settings from this callback.
 - The current [reflection tests](reflection.md) cover selected primitive constructor arguments and declared field access. These contracts remain limited to the supported signatures.
 
 For timing boundaries, warm-up, sample counts and dispersion, see [benchmarks](https://github.com/OthmaneBlial/droidless/blob/main/benchmarks/README.md).

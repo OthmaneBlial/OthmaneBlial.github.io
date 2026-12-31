@@ -664,7 +664,9 @@
       "artifact_url": "https://f-droid.org/repo/com.ath0.rpn_18.apk",
       "file": "Rpn.apk",
       "status": "blocked",
-      "trigger": "Refuse",
+      "trigger": [
+        "Refuse"
+      ],
       "blocker": "unsupported API Ljava/io/ObjectOutputStream;-><init>(Ljava/io/OutputStream;)V",
       "location": "Lcom/ath0/rpn/Main;->saveState()V (DEX 1, pc 0x0012)"
     },
@@ -678,9 +680,66 @@
       "origin": "third-party",
       "artifact_url": "https://f-droid.org/repo/io.github.buildsbyben.shoppinglistcalc_34.apk",
       "file": "Shopping.apk",
-      "status": "blocked",
-      "blocker": "unsupported API Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V",
-      "location": "Lio/github/buildsbyben/shoppinglistcalc/MainActivity;->w()V (DEX 1, pc 0x006d)"
+      "status": "interactive-subset",
+      "notes": "Add Tea at $3.25, raise quantity to two, check it off, then reopen the JSON-backed list at $6.50.",
+      "actions": [
+        {
+          "click": "+ Item"
+        },
+        {
+          "focus": 0
+        },
+        {
+          "type": "Tea"
+        },
+        {
+          "focus": 1
+        },
+        {
+          "type": "3.25"
+        },
+        {
+          "expect": "$3.25",
+          "font": 26
+        },
+        {
+          "click": "+"
+        },
+        {
+          "expect": "$6.50",
+          "font": 26
+        },
+        {
+          "click": "☐"
+        },
+        {
+          "expect": "Tea"
+        },
+        {
+          "expect": "2 × $3.25 = $6.50"
+        }
+      ],
+      "callbacks": [
+        "La/q;->filter(Ljava/lang/CharSequence;IILandroid/text/Spanned;II)Ljava/lang/CharSequence;",
+        "La/j0;->afterTextChanged(Landroid/text/Editable;)V",
+        "La/w;->onClick(Landroid/view/View;)V",
+        "La/E;->onClick(Landroid/view/View;)V",
+        "La/J;->onClick(Landroid/view/View;)V"
+      ],
+      "reopen": [
+        {
+          "expect": "Tea"
+        },
+        {
+          "expect": "2 × $3.25 = $6.50"
+        },
+        {
+          "click": "☑"
+        },
+        {
+          "expect": "☐"
+        }
+      ]
     },
     {
       "package": "dubrowgn.microtimer",
@@ -963,9 +1022,94 @@
       "origin": "third-party",
       "artifact_url": "https://f-droid.org/archive/edu.killerud.kitchentimer_5.apk",
       "file": "OpenTimer.apk",
-      "status": "blocked",
-      "blocker": "unsupported API Landroid/content/BroadcastReceiver;-><init>()V",
-      "location": "Ledu/killerud/kitchentimer/OpenTimerActivity$4;-><init>(Ledu/killerud/kitchentimer/OpenTimerActivity;)V (DEX 1, pc 0x0002)"
+      "status": "interactive-subset",
+      "notes": "Set six seconds with the APK picker, start the first countdown, watch it tick and hold the row to reset it.",
+      "actions": [
+        {
+          "icons": 6
+        },
+        {
+          "expect": "00",
+          "count": 12
+        },
+        {
+          "tap": [
+            130,
+            45
+          ]
+        },
+        {
+          "tap": [
+            130,
+            45
+          ]
+        },
+        {
+          "tap": [
+            130,
+            45
+          ]
+        },
+        {
+          "tap": [
+            130,
+            45
+          ]
+        },
+        {
+          "tap": [
+            130,
+            45
+          ]
+        },
+        {
+          "tap": [
+            130,
+            45
+          ]
+        },
+        {
+          "expect": "06"
+        },
+        {
+          "tap": [
+            92,
+            286
+          ],
+          "wait_ms": 1250
+        },
+        {
+          "expect": [
+            "04",
+            "05"
+          ]
+        },
+        {
+          "hold": [
+            92,
+            286,
+            680
+          ],
+          "wait_ms": 1150
+        },
+        {
+          "expect": "00",
+          "count": 11
+        },
+        {
+          "expect": "06"
+        }
+      ],
+      "callbacks": [
+        "Lcom/quietlycoding/android/picker/NumberPicker;->onClick(Landroid/view/View;)V",
+        "Ledu/killerud/kitchentimer/CountdownService$Timer$CountdownTimer;->onTick(J)V",
+        "Ledu/killerud/kitchentimer/CountdownService;->onStartCommand(Landroid/content/Intent;II)I",
+        "Ledu/killerud/kitchentimer/CountdownService;->stopTimer(I)V",
+        "Ledu/killerud/kitchentimer/OpenTimerActivity$1;->onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V",
+        "Ledu/killerud/kitchentimer/OpenTimerActivity$4;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+        "Ledu/killerud/kitchentimer/TimerView$1;->onClick(Landroid/view/View;)V",
+        "Ledu/killerud/kitchentimer/TimerView$2;->onLongClick(Landroid/view/View;)Z"
+      ]
     },
     {
       "package": "An.stop",
@@ -978,8 +1122,8 @@
       "artifact_url": "https://f-droid.org/archive/An.stop_10.apk",
       "file": "Anstop.apk",
       "status": "blocked",
-      "blocker": "unsupported API Landroid/preference/PreferenceManager;->setDefaultValues(Landroid/content/Context;IZ)V",
-      "location": "LAn/stop/Anstop;->onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x000c)"
+      "blocker": "unsupported API Ljava/text/DecimalFormat;->setMinimumIntegerDigits(I)V",
+      "location": "LAn/stop/Clock$LapFormatter;-><init>()V (DEX 1, pc 0x000f)"
     },
     {
       "package": "ivl.android.moneybalance",
@@ -1454,8 +1598,87 @@
       "origin": "third-party",
       "artifact_url": "https://f-droid.org/archive/com.jorgecastillo.kanadrill_10.apk",
       "file": "Kanadrill.apk",
-      "status": "blocked",
-      "blocker": "unsupported Activity Lcom/jorgecastillo/kanadrill/SettingsActivity;"
+      "status": "interactive-subset",
+      "notes": "Turn off Katakana, choose linear order and train on あ → い → う. Reopen to check the saved order and repeat the first transition.",
+      "actions": [
+        {
+          "expect": "Katakana too",
+          "checked": true
+        },
+        {
+          "click": "Katakana too"
+        },
+        {
+          "expect": "Katakana too",
+          "checked": false
+        },
+        {
+          "choose": [
+            1,
+            1
+          ]
+        },
+        {
+          "back": true
+        },
+        {
+          "expect": "Train"
+        },
+        {
+          "click": "Train"
+        },
+        {
+          "expect": "あ"
+        },
+        {
+          "expect": "a"
+        },
+        {
+          "click": "Next"
+        },
+        {
+          "expect": "い"
+        },
+        {
+          "expect": "i"
+        },
+        {
+          "click": "Next"
+        },
+        {
+          "expect": "う"
+        },
+        {
+          "expect": "u"
+        }
+      ],
+      "callbacks": [
+        "Lcom/jorgecastillo/kanadrill/SettingsActivity;->onPostCreate(Landroid/os/Bundle;)V",
+        "Lcom/jorgecastillo/kanadrill/MainActivity;->onClickButtonTrain(Landroid/view/View;)V",
+        "Lcom/jorgecastillo/kanadrill/TrainingActivity;->onCreate(Landroid/os/Bundle;)V",
+        "Lcom/jorgecastillo/kanadrill/CommonCode;->orderLinear(I[I)V",
+        "Lcom/jorgecastillo/kanadrill/TrainingActivity;->onClickButtonNext(Landroid/view/View;)V"
+      ],
+      "reopen": [
+        {
+          "expect": "Train"
+        },
+        {
+          "click": "Train"
+        },
+        {
+          "expect": "あ"
+        },
+        {
+          "click": "Next"
+        },
+        {
+          "expect": "い"
+        },
+        {
+          "expect": "i"
+        }
+      ]
     },
     {
       "package": "jpf.android.diary",
@@ -1709,9 +1932,12 @@
       "artifact_url": "https://f-droid.org/archive/com.gmail.altakey.effy_9.apk",
       "file": "Scribbler.apk",
       "status": "blocked",
-      "trigger": "Start",
-      "blocker": "unsupported API Landroid/os/Binder;-><init>()V",
-      "location": "Lcom/gmail/altakey/effy/MainService$MainBinder;-><init>(Lcom/gmail/altakey/effy/MainService;)V (DEX 1, pc 0x0002)"
+      "trigger": [
+        "Start",
+        "Notification · Scribbler · Tap to start scribbling"
+      ],
+      "blocker": "unsupported API Landroid/graphics/Paint;->setAntiAlias(Z)V",
+      "location": "Lcom/gmail/altakey/effy/DrawActivity;->initialSetup()V (DEX 1, pc 0x0008)"
     },
     {
       "package": "com.hlidskialf.android.pomodoro",
@@ -1723,10 +1949,91 @@
       "origin": "third-party",
       "artifact_url": "https://f-droid.org/archive/com.hlidskialf.android.pomodoro_102000.apk",
       "file": "Pomodoro.apk",
-      "status": "blocked",
-      "trigger": "Start working",
-      "blocker": "unsupported API Landroid/app/PendingIntent;->getBroadcast(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;",
-      "location": "Lcom/hlidskialf/android/pomodoro/Pomodoro;->pendingAlert(Landroid/content/Context;IJJ)V (DEX 1, pc 0x0047)"
+      "status": "interactive-subset",
+      "notes": "Start a 25-minute focus session, watch the guest countdown change, stop it and start another session. No system alarm or notification.",
+      "actions": [
+        {
+          "expect": "0:0"
+        },
+        {
+          "click": "Start working",
+          "wait_ms": 1250
+        },
+        {
+          "expect": "Working"
+        },
+        {
+          "expect": "24:",
+          "contains": true
+        },
+        {
+          "click": "Stop working"
+        },
+        {
+          "expect": "0:0"
+        },
+        {
+          "click": "Start working"
+        },
+        {
+          "expect": "Working"
+        },
+        {
+          "click": "Stop working"
+        },
+        {
+          "expect": "0:0"
+        }
+      ],
+      "callbacks": [
+        "Lcom/hlidskialf/android/pomodoro/PomodoroActivity$1;->onClick(Landroid/view/View;)V",
+        "Lcom/hlidskialf/android/pomodoro/PomodoroActivity$2;->onClick(Landroid/view/View;)V",
+        "Lcom/hlidskialf/android/widget/CountDownView;->tick()V",
+        "Lcom/hlidskialf/android/pomodoro/Pomodoro$CountDownNotification;->tick()V",
+        "Lcom/hlidskialf/android/pomodoro/Pomodoro$CountDownNotification;->cancel()V"
+      ],
+      "long_run": {
+        "actions": [
+          {
+            "click": "Start working"
+          },
+          {
+            "expect": "Working",
+            "wait_ms": 1503000
+          },
+          {
+            "expect": "Your tomato is up!",
+            "contains": true
+          },
+          {
+            "click": "Silence alarm"
+          },
+          {
+            "click": "Start resting"
+          },
+          {
+            "expect": "Break",
+            "wait_ms": 303000
+          },
+          {
+            "expect": "Break is over",
+            "contains": true
+          },
+          {
+            "click": "Stop working"
+          },
+          {
+            "expect": "0:0"
+          }
+        ],
+        "callbacks": [
+          "Lcom/hlidskialf/android/pomodoro/PomodoroReceiver;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+          "Lcom/hlidskialf/android/pomodoro/PomodoroAlert;->onCreate(Landroid/os/Bundle;)V",
+          "Lcom/hlidskialf/android/pomodoro/PomodoroAlert$1;->onClick(Landroid/view/View;)V",
+          "Lcom/hlidskialf/android/pomodoro/PomodoroAlert$2;->onClick(Landroid/view/View;)V",
+          "Lcom/hlidskialf/android/pomodoro/PomodoroAlert$3;->onClick(Landroid/view/View;)V"
+        ]
+      }
     },
     {
       "package": "net.logomancy.diedroid",

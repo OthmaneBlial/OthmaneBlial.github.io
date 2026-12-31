@@ -104,7 +104,10 @@ function draw(node, active, parent = main, inherited = 0, alpha = 1) {
       if (control === 5) el.type = 'range';
       el.onchange = () => send('choose', handle, el.value);
     } else if (tag === 'input') {
-      el.onfocus = () => send('focus', handle);
+      el.onfocus = () => {
+        if (el.dataset.select) el.select();
+        send('focus', handle);
+      };
       el.oninput = () => send('input', handle, el.value);
     }
     parent.append(el);
@@ -128,6 +131,7 @@ function draw(node, active, parent = main, inherited = 0, alpha = 1) {
   el.style.opacity = alpha * v.alpha;
   el.style.color = color(node.foreground);
   el.style.borderRadius = v.radius ? v.radius + 'px' : '';
+  el.style.boxShadow = v.stroke_width ? 'inset 0 0 0 ' + v.stroke_width + 'px ' + color(v.stroke) : '';
   el.style.backgroundColor = v.has_background || v.background ? color(v.background) : '';
   el.style.fontFamily = ['', 'serif', 'monospace'][v.font_family] || '';
   el.style.fontWeight = v.font_style & 1 ? 'bold' : '';
@@ -165,6 +169,10 @@ function draw(node, active, parent = main, inherited = 0, alpha = 1) {
     if (!el.matches(':active')) el.value = current;
   } else if (tag === 'input') {
     el.placeholder = v.hint;
+    el.inputMode = node.input?.mode || 'text';
+    el.dataset.select = node.input?.select ? 'all' : '';
+    el.style.setProperty('--hint', node.input?.hint ? color(node.input.hint) : '');
+    el.style.setProperty('--highlight', node.input?.highlight ? color(node.input.highlight) : '');
     el.readOnly = !v.editable;
     el.disabled = !v.enabled;
     if (el.value !== v.text && (!pending || document.activeElement !== el)) el.value = v.text;
