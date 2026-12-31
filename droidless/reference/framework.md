@@ -33,9 +33,17 @@ A [CursorAdapter](https://github.com/OthmaneBlial/droidless/blob/main/runtime/sr
 
 [Scrolling](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/scrolling.blood) uses the same offsets for drawing and hit testing. ScrollView and HorizontalScrollView accept one child. Lists and grids use the dimensions of materialized rows. Wheel input is supported on AppKit and Chrome. In Chrome, Page Up and Page Down target the first scrolling container and touch panning works on screens without guest touch handlers. The Charmap test scrolls to the final Greek character, taps that cell and verifies the APK's editor. There is no inertial fling.
 
-[Expandable lists](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/expandable.blood) call the APK's group and child view factories. The [group fixture](https://github.com/OthmaneBlial/droidless/blob/main/examples/grids/Groups.java) checks expansion, selection with a 64-bit child ID and collapse. [GridLayout](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/grid_layout.blood) places single-cell children and rejects spans.
+[Expandable lists](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/expandable.blood) call the APK's group and child view factories. The [group fixture](https://github.com/OthmaneBlial/droidless/blob/main/examples/grids/Groups.java) checks expansion, selection with a 64-bit child ID and collapse. [GridLayout](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/grid_layout.blood) places explicit and automatic children, including bounded row and column spans. Its tests cover a tall key and a wide key in opposite layout directions.
 
 The [decimal bridge](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/decimal_math.blood) uses Blood's decimal package with a 96-bit coefficient and scale from 0 to 28. The tested BigDecimal path multiplies, divides with DECIMAL64 rounding and removes trailing zeros. [NumberFormat](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/number_format.blood) covers a subset of English decimal and currency formatting up to 18 fractional digits.
+
+## Dialogs
+
+[AlertDialog and its builder](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/alerts.blood) support titles, messages, embedded views and up to three action buttons. A press queues the original listener before dismissal. The Activity dialog registry reuses the same instance and prepares it on every presentation. Trolly tests the negative and positive callbacks by cancelling and reopening **Clear List**. List-style alerts are outside this path.
+
+[DatePickerDialog](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/date_picker.blood) uses three number pickers for years 1900–2100, months and days. The day range follows the selected month, including leap years. OK delivers the Android zero-based month to the original `onDateSet` listener. Diary updates its Activity title with the selected date, which both hosts display. Its [restart test](storage.md#open-a-dated-entry) exercises the result.
+
+The RPN check chooses **Refuse** in a disposable session. It reaches the missing `ObjectOutputStream` call during `onPause`. A license prompt or its dismissal never counts as a working app.
 
 ## Actions and callbacks
 
@@ -54,6 +62,12 @@ The [decimal bridge](https://github.com/OthmaneBlial/droidless/blob/main/runtime
 | Back | `--back` | Topmost [dialog](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/dialogs.blood) or foreground Activity |
 
 Indices start at zero. Use `--trace-framework` to inspect calls and `--trace-bytecode` to prove the app entered its own listener. The hosts connect real controls to this interface. The browser does not implement application arithmetic or note editing rules.
+
+## Packaged effects
+
+[`MediaPlayer.create(context, resourceId)`](https://github.com/OthmaneBlial/droidless/blob/main/runtime/src/effects.blood) resolves an APK resource. It accepts short untagged MPEG-1 Layer III clips up to three seconds and 128 KiB. Blood checks the frame lengths and sample rate. Only a guest `start()` event exposes that clip to the host. There is no URL or ambient file input.
+
+Hayago's one-minute preset exercises its DEX countdown, turn switch and reset dialog. The Chrome test starts muted playback and checks the three clip hashes against the original APK. AppKit background tests decode with NSSound and suppress output. Headless checks do not play audio. Streaming, seeking, looping and external links are outside this subset.
 
 ## State and time
 

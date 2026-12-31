@@ -130,6 +130,14 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Cowsay<
   </div>
 </details>
 <details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Hayago<small>1.09</small></strong><span>Select Bullet (1 min), save, go Back, run and switch both clocks, pause, confirm Reset and reopen with the saved preset.</span></summary>
+  <div class="detail">
+    <div><code>com.biotstoiq.hayago</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · c7f8e8b03ff8f99e99386408d159eaeadcfb1729ff86f6fed362dc719861492c</code></p><a href="https://f-droid.org/repo/com.biotstoiq.hayago_21.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="com.biotstoiq.hayago">Copy</button></div><pre><code id="com.biotstoiq.hayago">python3 tools/catalog.py HayaGo
+python3 tools/check-contract.py --binary target/blood/droidless --corpus HayaGo</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
   <summary><span class="kind">Interactive</span><strong>Shopt<small>1.0</small></strong><span>Create two shops, set Tea at $3.25, select the saved title from suggestions and tag it Breakfast. Expand Market and check the item.</span></summary>
   <div class="detail">
     <div><code>eu.domob.shopt</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 1bf6e6f7a9aec41f35e29bbd4044cbc651aabcf724ecf2e3c8967e657d410e8c</code></p><a href="https://f-droid.org/archive/eu.domob.shopt_10000.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
@@ -178,7 +186,15 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus RuleOfT
   </div>
 </details>
 <details data-status="interactive">
-  <summary><span class="kind">Interactive</span><strong>Trolly<small>1.4</small></strong><span>Add Milk and Apples, strike through Milk and check out only that item. Type Mi to find Milk again through the APK&#x27;s cursor adapter.</span></summary>
+  <summary><span class="kind">Interactive</span><strong>Diary<small>1.0</small></strong><span>Write two entries, choose February 29, 2024, then navigate to Today, Previous and Next. Reopen the APK and retrieve both texts.</span></summary>
+  <div class="detail">
+    <div><code>jpf.android.diary</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · f1bfcfaf22ce902c9816fde6310bf162898271e15b46242a8411fa6fd2c67d3b</code></p><a href="https://f-droid.org/archive/jpf.android.diary_1.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
+    <div class="code"><div>From the repo root <button data-copy="jpf.android.diary">Copy</button></div><pre><code id="jpf.android.diary">python3 tools/catalog.py Diary
+python3 tools/check-contract.py --binary target/blood/droidless --corpus Diary</code></pre></div>
+  </div>
+</details>
+<details data-status="interactive">
+  <summary><span class="kind">Interactive</span><strong>Trolly<small>1.4</small></strong><span>Add Milk and Apples, strike through Milk and check out only that item. Type Mi to find Milk again through the APK&#x27;s cursor adapter. Cancel Clear List, reopen it and confirm the empty state.</span></summary>
   <div class="detail">
     <div><code>caldwell.ben.trolly</code><p>Download the original APK and open it locally in the player.</p><p><code>SHA-256 · 9375c01866e2e50851b92cb27d58d66cee3553130729fce2a5c569dc04339830</code></p><a href="https://f-droid.org/archive/caldwell.ben.trolly_6.apk" rel="noreferrer">Get upstream APK ↗</a><a href="play/">Open player →</a></div>
     <div class="code"><div>From the repo root <button data-copy="caldwell.ben.trolly">Copy</button></div><pre><code id="caldwell.ben.trolly">python3 tools/catalog.py Trolly
@@ -202,17 +218,9 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Smalles
   </div>
 </details>
 <details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Hayago<small>1.09</small></strong><span>Open · Landroid/media/MediaPlayer;.create</span></summary>
+  <summary><span class="kind">Blocked</span><strong>RPN<small>2.0.4</small></strong><span>Click Refuse · Ljava/io/ObjectOutputStream;.&lt;init&gt;</span></summary>
   <div class="detail">
-    <div><code>com.biotstoiq.hayago</code><p><code>unsupported API Landroid/media/MediaPlayer;-&gt;create(Landroid/content/Context;I)Landroid/media/MediaPlayer;<br>Lcom/biotstoiq/hayago/MainActivity;-&gt;onCreate(Landroid/os/Bundle;)V (DEX 1, pc 0x007d)</code></p><p><code>SHA-256 · c7f8e8b03ff8f99e99386408d159eaeadcfb1729ff86f6fed362dc719861492c</code></p></div>
-    <div class="code"><div>From the repo root <button data-copy="com.biotstoiq.hayago">Copy</button></div><pre><code id="com.biotstoiq.hayago">python3 tools/catalog.py HayaGo
-python3 tools/check-contract.py --binary target/blood/droidless --corpus HayaGo</code></pre></div>
-  </div>
-</details>
-<details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>RPN<small>2.0.4</small></strong><span>Open · Landroid/app/AlertDialog$Builder;.&lt;init&gt;</span></summary>
-  <div class="detail">
-    <div><code>com.ath0.rpn</code><p><code>unsupported API Landroid/app/AlertDialog$Builder;-&gt;&lt;init&gt;(Landroid/content/Context;)V<br>Lcom/ath0/rpn/Eula;-&gt;show(Landroid/app/Activity;)Z (DEX 1, pc 0x0012)</code></p><p><code>SHA-256 · 52e1f234710ebdf087e6760d0a0e4ff5d969f142b44ab61d1ce05ff526bd2bda</code></p></div>
+    <div><code>com.ath0.rpn</code><p><code>unsupported API Ljava/io/ObjectOutputStream;-&gt;&lt;init&gt;(Ljava/io/OutputStream;)V<br>Lcom/ath0/rpn/Main;-&gt;saveState()V (DEX 1, pc 0x0012)</code></p><p><code>SHA-256 · 52e1f234710ebdf087e6760d0a0e4ff5d969f142b44ab61d1ce05ff526bd2bda</code></p></div>
     <div class="code"><div>From the repo root <button data-copy="com.ath0.rpn">Copy</button></div><pre><code id="com.ath0.rpn">python3 tools/catalog.py Rpn
 python3 tools/check-contract.py --binary target/blood/droidless --corpus Rpn</code></pre></div>
   </div>
@@ -338,17 +346,9 @@ python3 tools/check-contract.py --binary target/blood/droidless --corpus Kanadri
   </div>
 </details>
 <details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Diary<small>1.0</small></strong><span>Open · unsupported field Ljava/io/File;.separator:Ljava/lang/String;</span></summary>
+  <summary><span class="kind">Blocked</span><strong>Quizz&#x27;n World Capitals<small>1.0</small></strong><span>Open · Ljava/util/Random;.&lt;init&gt;</span></summary>
   <div class="detail">
-    <div><code>jpf.android.diary</code><p><code>unsupported field Ljava/io/File;-&gt;separator:Ljava/lang/String;<br>Ljpf/android/diary/Diary;-&gt;getHome()Ljava/io/File; (DEX 1, pc 0x0013)</code></p><p><code>SHA-256 · f1bfcfaf22ce902c9816fde6310bf162898271e15b46242a8411fa6fd2c67d3b</code></p></div>
-    <div class="code"><div>From the repo root <button data-copy="jpf.android.diary">Copy</button></div><pre><code id="jpf.android.diary">python3 tools/catalog.py Diary
-python3 tools/check-contract.py --binary target/blood/droidless --corpus Diary</code></pre></div>
-  </div>
-</details>
-<details data-status="blocked">
-  <summary><span class="kind">Blocked</span><strong>Quizz&#x27;n World Capitals<small>1.0</small></strong><span>Open · Landroid/app/AlertDialog$Builder;.&lt;init&gt;</span></summary>
-  <div class="detail">
-    <div><code>net.xenotropic.quizznworldcap</code><p><code>unsupported API Landroid/app/AlertDialog$Builder;-&gt;&lt;init&gt;(Landroid/content/Context;)V<br>Lcom/google/android/divideandconquer/Eula;-&gt;show(Landroid/app/Activity;)Z (DEX 1, pc 0x0012)</code></p><p><code>SHA-256 · 2b196b62e97b6a176a6394dfb93021eca684fcc9e1f6f59b72be46ee0e55e34b</code></p></div>
+    <div><code>net.xenotropic.quizznworldcap</code><p><code>unsupported API Ljava/util/Random;-&gt;&lt;init&gt;()V<br>Lnet/xenotropic/quizznworldcap/MyDB;-&gt;&lt;init&gt;(Landroid/content/Context;)V (DEX 1, pc 0x0005)</code></p><p><code>SHA-256 · 2b196b62e97b6a176a6394dfb93021eca684fcc9e1f6f59b72be46ee0e55e34b</code></p></div>
     <div class="code"><div>From the repo root <button data-copy="net.xenotropic.quizznworldcap">Copy</button></div><pre><code id="net.xenotropic.quizznworldcap">python3 tools/catalog.py WorldCapitals
 python3 tools/check-contract.py --binary target/blood/droidless --corpus WorldCapitals</code></pre></div>
   </div>
